@@ -15,6 +15,8 @@ A figure is a dict: :code:`title` (tab label), :code:`y` (quantity),
 (both :code:`(level, index)`, the facet gives one figure per value),
 :code:`order` (:code:`(level, index)`, the order of the points of a line,
 default the x value), :code:`table` (only the rows of this table),
+:code:`design` (x value of the design point, which closes the curve) with
+:code:`design_input` (its y value where it is an input of the model),
 :code:`series_label`, :code:`x_label`, :code:`y_label`.
 """
 import sys
@@ -197,10 +199,12 @@ PAGES = [
         "figures": {
             case: [
                 {"title": f"{figure} {y}", "x": ("point", 1), "y": y, "table": "part_load", "x_label": "load in %",
-                 "y_label": label}
-                for figure, y, label in (
-                    ("Fig. 12", "pr", "compressor pressure ratio"), ("Fig. 13", "m_in", "inlet mass flow in kg/s"),
-                    ("Fig. 14", "eta_th", "thermal efficiency in %"), ("Fig. 15", "T_exh", "exhaust temperature in degC"),
+                 "y_label": label, "design": 100, "design_input": design_input}
+                for figure, y, label, design_input in (
+                    ("Fig. 12", "pr", "compressor pressure ratio", 23.54),
+                    ("Fig. 13", "m_in", "inlet mass flow in kg/s", 88.4),
+                    ("Fig. 14", "eta_th", "thermal efficiency in %", None),
+                    ("Fig. 15", "T_exh", "exhaust temperature in degC", None),
                 )
             ]
             for case in ("lm2500_simple", "lm2500_complex", "lm2500_simple_maps", "lm2500_complex_maps")

@@ -125,9 +125,11 @@ SIMPLE_MAP_NOTE = (
     "humidity and the rounding of the printed efficiencies change it by less than 0.1 percentage points."
 )
 MAP_NOTES = [
-    "Between 40 and 90 % load the exhaust temperature is 22 to 43 K higher, the inlet mass flow 1.9 to 4.0 kg/s and "
-    "the pressure ratio 0.4 to 0.8 lower and the thermal efficiency 0.5 to 0.9 percentage points lower than in the "
-    "paper. Our reading of the maps does not fit together with the text: in Fig. 8 the compressor turbine loses 2.8 "
+    "The maps do not change the full load point, it has the same small differences as with turbine constants.",
+    "Between 20 and 90 % load the exhaust temperature is 21 to 43 K higher, the inlet mass flow 1.9 to 4.0 kg/s and "
+    "the pressure ratio 0.4 to 0.8 lower than in the paper. The thermal efficiency is 0.5 to 0.9 percentage points "
+    "lower between 40 and 90 % load. The difference builds up between 100 and 93 % load, where the gas generator "
+    "slows down to 90 % speed. Our reading of the maps does not fit together with the text: in Fig. 8 the compressor turbine loses 2.8 "
     "percentage points of efficiency between 100 and 90 % speed, the text calls this efficiency more or "
     "less unaffected by the load.",
     "With a compressor turbine efficiency that does not depend on the speed, the pressure ratio agrees within 0.35 "

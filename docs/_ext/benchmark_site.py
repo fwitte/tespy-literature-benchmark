@@ -164,6 +164,13 @@ def sweep_points(rows, spec):
         name = word(y, spec["series"]) if "series" in spec else ""
         order = float(word(y, spec["order"])) if "order" in spec else x_ref
         series.setdefault(name, []).append((order, x_ref, y["reference"], x_tespy, y["tespy"]))
+    if "design" in spec:
+        x, value = spec["design"], spec["design_input"]
+        if value is None:
+            y = next(r for r in rows if r["key"]["table"] == "design" and quantity(r) == spec["y"])
+            series[""].append((x, x, y["reference"], x, y["tespy"]))
+        else:
+            series[""].append((x, x, value, x, value))
     return {
         spec.get("series_label", "{}").format(name) if name else "": [p[1:] for p in sorted(series[name])]
         for name in sorted(series, key=lambda n: float(n) if n.replace(".", "", 1).isdigit() else n)
