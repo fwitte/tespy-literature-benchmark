@@ -1,9 +1,15 @@
 # TESPy literature benchmark
 
-Published thermal plant models rebuilt with [TESPy](https://github.com/oemof/tespy)
-and compared value by value with the published results. Differences larger than
-the rounding of the publication are documented with their reason, as far as it
-is known.
+This project is an experiment with two goals: to show the variety of thermal
+plants that can be modelled with [TESPy](https://github.com/oemof/tespy), and to
+benchmark TESPy against results from the literature.
+
+For this, published models are rebuilt in TESPy, from heat pumps, ORC and Kalina
+cycles to gas turbines, steam power plants, sCO2 and oxy-fuel cycles and energy
+storage. Each model gets the inputs given in the publication, and its results are
+compared value by value with the published ones. Differences larger than the
+rounding of the publication are documented with their reason, as far as it is
+known.
 
 ```{benchmark-overview}
 ```
