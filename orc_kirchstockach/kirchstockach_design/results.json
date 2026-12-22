@@ -1,0 +1,606 @@
+{
+ "name": "kirchstockach_design",
+ "family": "orc_kirchstockach",
+ "title": "Design",
+ "source": "F. Heberle, T. Jahrfeld, D. Brüggemann (2015), Thermodynamic Analysis of Double-Stage Organic Rankine Cycles for Low-Enthalpy Sources Based on a Case Study for 5.5 MWe Power Plant Kirchstockach (Germany), Proceedings World Geothermal Congress 2015, Melbourne",
+ "notes": [
+  "LHT and HHT preheater are the low and the high temperature preheater of the high temperature (HT) module. LT is the low temperature module.",
+  "The paper does not print the turbine efficiencies of its simulation with RefProp. The printed outlet temperatures of both turbines are inputs instead.",
+  "The gross power is not compared, because the paper does not print the efficiency of the generators. The turbine shaft power of the model is 5507 kW, the printed gross power is 5289 kW.",
+  "The second law efficiencies are not compared. In our calculation, the equations of the paper with its ambient temperature of 8.67 degC do not give the printed values."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 17,
+  "connections": 22,
+  "variables": 10
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "HeatExchanger",
+     "label": "HHT preheater",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HHT preheater",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.46333333333333354,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "HT condenser",
+     "parameter": "dp",
+     "unit": "bar",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HT evaporator",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HT evaporator",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.46333333333333354,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "HT pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.52,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LHT preheater",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LHT preheater",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.46333333333333354,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "LT condenser",
+     "parameter": "dp",
+     "unit": "bar",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "LT evaporator",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "LT evaporator",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LT preheater",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.7800000000000002,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "LT pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.5,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.49,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 23.04,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "R245fa 1"
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "10a",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 37.46,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "2",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 15.24,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "4",
+     "parameter": "td_bubble",
+     "unit": "Δ°C",
+     "description": "subcooling temperature difference to bubble line temperature",
+     "value": 2.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5a",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 44.09,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.55,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 23.24,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "R245fa 1"
+    },
+    {
+     "class": "Connection",
+     "label": "8",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 6.75,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "9",
+     "parameter": "td_bubble",
+     "unit": "Δ°C",
+     "description": "subcooling temperature difference to bubble line temperature",
+     "value": 2.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 122.37,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 135.14,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "C",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 92.95,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "D",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 70.37,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "D2",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 67.89,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "G",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 51.66,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "performance",
+    "item": "plant",
+    "quantity": "P_pump_HT"
+   },
+   "name": "performance plant P_pump_HT",
+   "reference": 225.96,
+   "unit": "kW",
+   "source": "Table 3 (RefProp)",
+   "note": "The text gives a pump efficiency of 52 %, which is used here. The printed power corresponds to 50 % at the printed pressures and mass flow.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 217.25834795038244,
+   "diff": -8.701652049617564
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "plant",
+    "quantity": "P_pump_LT"
+   },
+   "name": "performance plant P_pump_LT",
+   "reference": 59.76,
+   "unit": "kW",
+   "source": "Table 3 (RefProp)",
+   "note": "The text gives a pump efficiency of 50 %, which is used here. The printed power corresponds to 46 % at the printed pressures and mass flow.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 54.29824064149298,
+   "diff": -5.461759358507017
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "1",
+    "quantity": "m"
+   },
+   "name": "states 1 m",
+   "reference": 111.01,
+   "unit": "kg/s",
+   "source": "Table 3 (RefProp)",
+   "note": "TESPy uses the equation of state of R245fa by Akasaka et al. (2015), RefProp contained the one of Lemmon and Span (2006) when the paper was written. With the older one this value agrees within 0.05 %.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 110.53281095632721,
+   "diff": -0.47718904367279436
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "10",
+    "quantity": "T"
+   },
+   "name": "states 10 T",
+   "reference": 69.22,
+   "unit": "degC",
+   "source": "Table 3 (RefProp)",
+   "note": "TESPy uses the equation of state of R245fa by Akasaka et al. (2015), RefProp contained the one of Lemmon and Span (2006) when the paper was written. With the older one this value agrees within 0.01 K.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 69.23548464092727,
+   "diff": 0.01548464092726931
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "2",
+    "quantity": "T"
+   },
+   "name": "states 2 T",
+   "reference": 24.22,
+   "unit": "degC",
+   "source": "Table 3 (RefProp)",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 24.222442820263723,
+   "diff": 0.0024428202637238883
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "3",
+    "quantity": "T"
+   },
+   "name": "states 3 T",
+   "reference": 59.47,
+   "unit": "degC",
+   "source": "Table 3 (RefProp)",
+   "note": "TESPy uses the equation of state of R245fa by Akasaka et al. (2015), RefProp contained the one of Lemmon and Span (2006) when the paper was written. With the older one this value agrees within 0.03 K.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 59.70030957359893,
+   "diff": 0.23030957359893023
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "4",
+    "quantity": "T"
+   },
+   "name": "states 4 T",
+   "reference": 103.08,
+   "unit": "degC",
+   "source": "Table 3 (RefProp)",
+   "note": "The paper does not print how the pressure loss of the high temperature module is distributed. Equal parts on its three heat exchangers are assumed here. Another distribution changes this temperature by -1.0 to 3.5 K.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 103.63686612006461,
+   "diff": 0.5568661200646119
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "5",
+    "quantity": "T"
+   },
+   "name": "states 5 T",
+   "reference": 104.15,
+   "unit": "degC",
+   "source": "Table 3 (RefProp)",
+   "note": "TESPy uses the equation of state of R245fa by Akasaka et al. (2015), RefProp contained the one of Lemmon and Span (2006) when the paper was written. With the older one this value agrees within 0.01 K.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 104.11952434801702,
+   "diff": -0.0304756519829823
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "7",
+    "quantity": "m"
+   },
+   "name": "states 7 m",
+   "reference": 70.72,
+   "unit": "kg/s",
+   "source": "Table 3 (RefProp)",
+   "note": "TESPy uses the equation of state of R245fa by Akasaka et al. (2015), RefProp contained the one of Lemmon and Span (2006) when the paper was written. With the older one this value agrees within 0.05 %.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 70.16170836020211,
+   "diff": -0.5582916397978863
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "8",
+    "quantity": "T"
+   },
+   "name": "states 8 T",
+   "reference": 23.71,
+   "unit": "degC",
+   "source": "Table 3 (RefProp)",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 23.711001338427366,
+   "diff": 0.0010013384273648285
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "9",
+    "quantity": "T"
+   },
+   "name": "states 9 T",
+   "reference": 67.22,
+   "unit": "degC",
+   "source": "Table 3 (RefProp)",
+   "note": "TESPy uses the equation of state of R245fa by Akasaka et al. (2015), RefProp contained the one of Lemmon and Span (2006) when the paper was written. With the older one this value agrees within 0.01 K.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 67.2354846407402,
+   "diff": 0.01548464074019762
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "B",
+    "quantity": "T"
+   },
+   "name": "states B T",
+   "reference": 106.94,
+   "unit": "degC",
+   "source": "Table 3 (RefProp)",
+   "note": "The paper does not print how the pressure loss of the high temperature module is distributed. Equal parts on its three heat exchangers are assumed here. Another distribution changes this temperature by -0.4 to 1.1 K.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 107.02484779968165,
+   "diff": 0.08484779968165412
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "F",
+    "quantity": "T"
+   },
+   "name": "states F T",
+   "reference": 51.84,
+   "unit": "degC",
+   "source": "Table 3 (RefProp)",
+   "note": "TESPy uses the equation of state of R245fa by Akasaka et al. (2015), RefProp contained the one of Lemmon and Span (2006) when the paper was written. With the older one this value agrees within 0.01 K.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 52.01419526061454,
+   "diff": 0.17419526061453894
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "H",
+    "quantity": "T"
+   },
+   "name": "states H T",
+   "reference": 51.87,
+   "unit": "degC",
+   "source": "Table 3 (RefProp)",
+   "note": "State H is the mixture of F and G. The printed 51.87 degC is above both of them (51.84 and 51.66 degC), the balance with the printed values gives 51.74 degC.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 51.817691467611326,
+   "diff": -0.052308532388671836
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:36:29+00:00"
+}

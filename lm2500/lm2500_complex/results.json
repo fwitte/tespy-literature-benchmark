@@ -1,0 +1,1220 @@
+{
+ "name": "lm2500_complex",
+ "family": "lm2500",
+ "title": "Complex model with turbine constants",
+ "source": "F. Haglind, B. Elmegaard (2009), Methodologies for predicting the part-load performance of aero-derivative gas turbines, Energy 34, 1484-1492, doi:10.1016/j.energy.2009.06.042",
+ "notes": [
+  "The paper does not name its property model and gives neither the ambient humidity nor the composition of the marine gas oil. The model uses dry air and n-dodecane with the printed lower heating value.",
+  "At 10 % load the curve of the pressure ratio does not reach the load, so this value is not compared."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 19,
+  "connections": 21,
+  "variables": 35
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "C",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 23.54,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "C",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.85,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet 0 to inlet 0 pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "eta",
+     "unit": "",
+     "description": "heat dissipation ratio relative to thermal input",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "CT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "Valve",
+     "label": "E",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.971,
+     "text": ""
+    },
+    {
+     "class": "Valve",
+     "label": "I",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "PT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "PT shaft losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "gas generator shaft losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "generator",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.975,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 88.4,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.01325,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Ar 0.0129, CO2 0.0005, N2 0.7552, O2 0.2314"
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.01325,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 1310.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "b",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.01 · 1 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "nDodecane 1"
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "p",
+     "unit": "",
+     "description": "equation for linear relationship between two pressure values",
+     "value": null,
+     "text": "1 · 3 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "k1",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.08 · 1 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "k2",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.02 · 1 + 0"
+    }
+   ],
+   "changing": []
+  },
+  "offdesign": {
+   "points": [
+    "load 100",
+    "load 90",
+    "load 80",
+    "load 70",
+    "load 60",
+    "load 50",
+    "load 40",
+    "load 30",
+    "load 20",
+    "load 10"
+   ],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "C",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.85,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet 0 to inlet 0 pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "eta",
+     "unit": "",
+     "description": "heat dissipation ratio relative to thermal input",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "CT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "CT",
+     "parameter": "cone",
+     "unit": "",
+     "description": "cone law equation for offdesign",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "Valve",
+     "label": "E",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.971,
+     "text": ""
+    },
+    {
+     "class": "Valve",
+     "label": "I",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "PT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "PT",
+     "parameter": "cone",
+     "unit": "",
+     "description": "cone law equation for offdesign",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "Generator",
+     "label": "PT shaft losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "gas generator shaft losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "generator",
+     "parameter": "eta_char",
+     "unit": "",
+     "description": "efficiency lookup table for offdesign",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.01325,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Ar 0.0129, CO2 0.0005, N2 0.7552, O2 0.2314"
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.01325,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "b",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.01 · 1 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "nDodecane 1"
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "p",
+     "unit": "",
+     "description": "equation for linear relationship between two pressure values",
+     "value": null,
+     "text": "1 · 3 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "k1",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.08 · 1 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "k2",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.02 · 1 + 0"
+    }
+   ],
+   "changing": [
+    {
+     "class": "PowerConnection",
+     "label": "e_grid",
+     "parameter": "E",
+     "unit": "kW",
+     "description": "energy flow (system variable)",
+     "values": [
+      30944.939131808962,
+      27850.44521862807,
+      24755.951305447168,
+      21661.45739226627,
+      18566.963479085378,
+      15472.469565904481,
+      12377.975652723584,
+      9283.481739542689,
+      6188.987826361792,
+      3094.493913180896
+     ]
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "design",
+    "point": "full load",
+    "item": "plant",
+    "quantity": "P_E"
+   },
+   "name": "design full load plant P_E",
+   "reference": 31207.0,
+   "unit": "kW",
+   "source": "Table 2",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the power rises by 0.75 %",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 30944.939131808962,
+   "diff": -262.060868191038
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "full load",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "design full load plant T_exh",
+   "reference": 531.8,
+   "unit": "degC",
+   "source": "Table 2",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the exhaust temperature rises by 1.4 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 531.2357497124,
+   "diff": -0.5642502875999753
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "full load",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "design full load plant eta_th",
+   "reference": 37.75,
+   "unit": "%",
+   "source": "Table 2",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the thermal efficiency by up to 0.6 percentage points",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 37.48439531736711,
+   "diff": -0.2656046826328904
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "full load",
+    "item": "plant",
+    "quantity": "TIT"
+   },
+   "name": "design full load plant TIT",
+   "reference": 1250.0,
+   "unit": "degC",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 1249.6145625476042,
+   "diff": -0.3854374523957631
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 10",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 10 plant m_in",
+   "reference": 37.86,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 37.838664634755666,
+   "diff": -0.021335365244333104
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 10",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 10 plant eta_th",
+   "reference": 19.42,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the thermal efficiency by up to 0.6 percentage points",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 19.306437429892,
+   "diff": -0.11356257010800164
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 10",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 10 plant T_exh",
+   "reference": 328.5,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the exhaust temperature rises by 1.4 K",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 327.338465651756,
+   "diff": -1.161534348244004
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 20",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 20 plant pr",
+   "reference": 10.48,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the pressure ratio at part load by up to 0.03",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 10.491107311559636,
+   "diff": 0.011107311559635846
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 20",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 20 plant m_in",
+   "reference": 47.32,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 47.35105180931981,
+   "diff": 0.031051809319812662
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 20",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 20 plant eta_th",
+   "reference": 25.19,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the thermal efficiency by up to 0.6 percentage points",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 25.05285335154921,
+   "diff": -0.13714664845079128
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 20",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 20 plant T_exh",
+   "reference": 371.7,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the exhaust temperature rises by 1.4 K",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 372.08527803140714,
+   "diff": 0.3852780314071538
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 30",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 30 plant pr",
+   "reference": 12.61,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the pressure ratio at part load by up to 0.03",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 12.620911653652945,
+   "diff": 0.010911653652945219
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 30",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 30 plant m_in",
+   "reference": 54.6,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the mass flow at part load by up to 0.08 kg/s",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 54.649895187087495,
+   "diff": 0.0498951870874933
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 30",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 30 plant eta_th",
+   "reference": 28.54,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the thermal efficiency by up to 0.6 percentage points",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 28.40252919014208,
+   "diff": -0.13747080985791982
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 30",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 30 plant T_exh",
+   "reference": 404.6,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 404.6752528223028,
+   "diff": 0.07525282230278663
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 40",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 40 plant pr",
+   "reference": 14.49,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the pressure ratio at part load by up to 0.03",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 14.501379086551225,
+   "diff": 0.01137908655122466
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 40",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 40 plant m_in",
+   "reference": 60.77,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the mass flow at part load by up to 0.08 kg/s",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 60.836200946891765,
+   "diff": 0.0662009468917617
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 40",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 40 plant eta_th",
+   "reference": 30.9,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the thermal efficiency by up to 0.6 percentage points",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 30.71931940819436,
+   "diff": -0.18068059180563978
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 40",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 40 plant T_exh",
+   "reference": 431.3,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the exhaust temperature rises by 1.4 K",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 430.81927968878813,
+   "diff": -0.48072031121188274
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 50",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 50 plant pr",
+   "reference": 16.2,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the pressure ratio at part load by up to 0.03",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 16.221729877618447,
+   "diff": 0.0217298776184478
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 50",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 50 plant m_in",
+   "reference": 66.29,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 66.32769468047638,
+   "diff": 0.037694680476377584
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 50",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 50 plant eta_th",
+   "reference": 32.69,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the thermal efficiency by up to 0.6 percentage points",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 32.46432950939203,
+   "diff": -0.22567049060796762
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 50",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 50 plant T_exh",
+   "reference": 453.0,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 452.8586231629522,
+   "diff": -0.14137683704780102
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 60",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 60 plant pr",
+   "reference": 17.81,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the pressure ratio at part load by up to 0.03",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 17.827988105578957,
+   "diff": 0.017988105578957914
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 60",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 60 plant m_in",
+   "reference": 71.36,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 71.33395197560135,
+   "diff": -0.02604802439864784
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 60",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 60 plant eta_th",
+   "reference": 34.08,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the thermal efficiency by up to 0.6 percentage points",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 33.84861010703687,
+   "diff": -0.23138989296312928
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 60",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 60 plant T_exh",
+   "reference": 472.4,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the exhaust temperature rises by 1.4 K",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 472.0170359694771,
+   "diff": -0.38296403052288497
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 70",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 70 plant pr",
+   "reference": 19.33,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the pressure ratio at part load by up to 0.03",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 19.347565193913674,
+   "diff": 0.017565193913675614
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 70",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 70 plant m_in",
+   "reference": 75.99,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 75.97720379486582,
+   "diff": -0.012796205134179672
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 70",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 70 plant eta_th",
+   "reference": 35.23,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the thermal efficiency by up to 0.6 percentage points",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 34.985857168903756,
+   "diff": -0.2441428310962408
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 70",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 70 plant T_exh",
+   "reference": 489.3,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the exhaust temperature rises by 1.4 K",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 489.02578657379945,
+   "diff": -0.27421342620056066
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 80",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 80 plant pr",
+   "reference": 20.78,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the pressure ratio at part load by up to 0.03",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 20.79835405743777,
+   "diff": 0.018354057437768745
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 80",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 80 plant m_in",
+   "reference": 80.32,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 80.33590885163096,
+   "diff": 0.015908851630968
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 80",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 80 plant eta_th",
+   "reference": 36.16,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the thermal efficiency by up to 0.6 percentage points",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 35.94406665134531,
+   "diff": -0.21593334865468705
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 80",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 80 plant T_exh",
+   "reference": 504.6,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the exhaust temperature rises by 1.4 K",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 504.36091295058986,
+   "diff": -0.23908704941015912
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 90",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 90 plant pr",
+   "reference": 22.17,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the pressure ratio at part load by up to 0.03",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 22.19280501444178,
+   "diff": 0.022805014441779292
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 90",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 90 plant m_in",
+   "reference": 84.47,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 84.46390480459029,
+   "diff": -0.006095195409713483
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 90",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 90 plant eta_th",
+   "reference": 37.01,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the thermal efficiency by up to 0.6 percentage points",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 36.76699851852811,
+   "diff": -0.24300148147188594
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 90",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 90 plant T_exh",
+   "reference": 518.8,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the exhaust temperature rises by 1.4 K",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 518.35155891207,
+   "diff": -0.4484410879299503
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:36:21+00:00"
+}

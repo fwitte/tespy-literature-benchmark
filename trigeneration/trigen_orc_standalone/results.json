@@ -1,0 +1,283 @@
+{
+ "name": "trigen_orc_standalone",
+ "family": "trigeneration",
+ "title": "ORC of the paper",
+ "source": "C. Schifflechner, L. Kuhnert, L. Irrgang, F. Dawo, F. Kaufmann, C. Wieland, H. Spliethoff (2023), Geothermal trigeneration systems with Organic Rankine Cycles: Evaluation of different plant configurations considering part load behaviour, Renewable Energy 207, 218-233, doi:10.1016/j.renene.2023.02.042",
+ "notes": [
+  "The paper does not state whether its cycle has an internal heat exchanger. The printed reinjection temperature fits a cycle without one.",
+  "The evaporation pressure is the one with the highest turbine power, as in the paper.",
+  "The brine flow is printed as 141 l/s in both papers. The printed turbine power fits 141 kg/s, with 141 l/s (132.3 kg/s) it is 6 % lower."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 10,
+  "connections": 11,
+  "variables": 9
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "Pump",
+     "label": "ORC pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.75,
+     "text": ""
+    },
+    {
+     "class": "MovingBoundaryHeatExchanger",
+     "label": "condenser",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "MovingBoundaryHeatExchanger",
+     "label": "condenser",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "MovingBoundaryHeatExchanger",
+     "label": "condenser",
+     "parameter": "td_pinch",
+     "unit": "Δ°C",
+     "description": "equation for minimum pinch",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "preheater",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "preheater",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "preheater",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.75,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "2",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "2",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "R1233zd(E) 1"
+    },
+    {
+     "class": "Connection",
+     "label": "3",
+     "parameter": "p",
+     "unit": "kPa",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 588.8449027481877,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "3",
+     "parameter": "td_dew",
+     "unit": "Δ°C",
+     "description": "superheating temperature difference to dew line temperature",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "brine_I",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 141.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "brine_I",
+     "parameter": "p",
+     "unit": "kPa",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 2000.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "brine_I",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 126.85,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "brine_I",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "cooling_water_in",
+     "parameter": "p",
+     "unit": "kPa",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 300.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling_water_in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 14.85,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling_water_in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "cooling_water_out",
+     "parameter": "T",
+     "unit": "",
+     "description": "equation for linear relationship between two temperature values",
+     "value": null,
+     "text": "1 · cooling_water_in + 5"
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "paper",
+    "case": "validation",
+    "item": "P_turbine",
+    "quantity": "P"
+   },
+   "name": "paper validation P_turbine P",
+   "reference": 3679.0,
+   "unit": "kW",
+   "source": "Table A4",
+   "note": "The paper does not print the superheating at the turbine inlet. 3 K are used as in its trigeneration plants, 5 K reduce the power by 9 kW.",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 3681.67342035089,
+   "diff": 2.6734203508899554
+  },
+  {
+   "key": {
+    "table": "paper",
+    "case": "validation",
+    "item": "T_reinjection",
+    "quantity": "T"
+   },
+   "name": "paper validation T_reinjection T",
+   "reference": 336.0,
+   "unit": "K",
+   "source": "Table A4",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 335.7067303443606,
+   "diff": -0.2932696556393921
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:37:20+00:00"
+}

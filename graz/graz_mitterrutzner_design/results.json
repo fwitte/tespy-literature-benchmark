@@ -1,0 +1,833 @@
+{
+ "name": "graz_mitterrutzner_design",
+ "family": "graz",
+ "title": "Full load of Mitterrutzner et al. (2022)",
+ "source": "B. Mitterrutzner, W. Sanz, L. O. Nord (2022), A part-load analysis and control strategies for the Graz Cycle, International Journal of Greenhouse Gas Control 113, 103521, doi:10.1016/j.ijggc.2021.103521",
+ "notes": [
+  "Abbreviations: high temperature turbine (HTT), high pressure turbine (HPT), low pressure turbine (LPT), first recycle compressor (C1), heat recovery steam generator (HRSG).",
+  "Table 4 labels the composition of the working fluid as mol%. This might be a misprint, because the values fit to mass fractions. They are compared as mass fractions.",
+  "The cooler behind the last CO2 compressor and the return of separated water, which the paper adds to the plant of Sanz et al. (2005), are not modelled.",
+  "The efficiencies of Table 4 are not compared, because in our calculation they do not fit together with the powers of the same table. The ratio of net power and heat input is 0.4 percentage points above the printed net efficiency at full load, equal at about 60 % load and 1.0 points below it at 40 % load.",
+  "The paper gives no efficiency for the sections of the cooled high temperature turbine. The 90.3 % per section of the model are fitted to the printed exhaust temperature of 568.7 degC, which is therefore not compared.",
+  "The cause of the deviations without a note in the tables is unknown. The mass flow of the compressor C1 is 2.6 % and the powers are up to 2.9 % higher than in the paper, the net power is equal within 0.1 %."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 46,
+  "connections": 58,
+  "variables": 119
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "C1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "C2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "C3",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.78,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "C4",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.78,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "HPT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "HTT1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.903,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "HTT2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.903,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "HTT3",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.903,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "LPT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "combustor",
+     "parameter": "lamb",
+     "unit": "",
+     "description": "available oxygen to stoichiometric oxygen ratio",
+     "value": 1.03,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "combustor",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet 0 to inlet 0 pressure ratio",
+     "value": 0.96,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "combustor",
+     "parameter": "eta",
+     "unit": "",
+     "description": "heat dissipation ratio relative to thermal input",
+     "value": 0.9975,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "condensate pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "condenser",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "cooling steam turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "economizer 1",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "feed pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "preheater",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "superheater",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "superheater",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C1 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 13.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C2 in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 13.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C2 in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 396.2,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C2 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 41.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C3 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.25,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C4 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "CO2 cooler out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.2425,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "CO2 cooler out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "CO2 separator water",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "HPT in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 185.1,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HRSG out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HRSG out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 203.2,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HTT1 cooling",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.0881822 · combustor out + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "HTT1 inlet cooling",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.5 · HTT1 cooling + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "HTT1 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HTT2 inlet cooling",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.5 · cooling turbine in + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "HTT2 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HTT3 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.053,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "LPT out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.0413,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "bleed condensate",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "bleed out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "bleed out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 28.54,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "combustor out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 1400.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "condensate",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "condenser out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 18.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling turbine in",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.0458244 · combustor out + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "economizer 1 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 209.8,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "economizer 2 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 206.6,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "economizer 2 out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "evaporator out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 201.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "evaporator out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "feed pump in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "feed pump out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 213.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 2.448079199397396,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 41.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 150.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CH4 0.800063, CO2 0.0493212, N2 0.0139705, ethane 0.136645"
+    },
+    {
+     "class": "Connection",
+     "label": "intercooler steam out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 195.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "oxygen",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 150.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "oxygen",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Ar 0.0413202, N2 0.0144444, O2 0.944235"
+    },
+    {
+     "class": "Connection",
+     "label": "preheater out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 94.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "superheater out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 185.1,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 100",
+    "quantity": "P_HTT"
+   },
+   "name": "part_load load 100 P_HTT",
+   "reference": 95.49,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 96.51502523226296,
+   "diff": 1.025025232262962
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 100",
+    "quantity": "P_turbines"
+   },
+   "name": "part_load load 100 P_turbines",
+   "reference": 113.53,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 114.54249431844212,
+   "diff": 1.0124943184421227
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 100",
+    "quantity": "P_compression"
+   },
+   "name": "part_load load 100 P_compression",
+   "reference": 37.12,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 38.20581595870862,
+   "diff": 1.085815958708622
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 100",
+    "quantity": "P_oxygen"
+   },
+   "name": "part_load load 100 P_oxygen",
+   "reference": 10.64,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 10.52277666377965,
+   "diff": -0.1172233362203503
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 100",
+    "quantity": "P_net"
+   },
+   "name": "part_load load 100 P_net",
+   "reference": 60.9,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 60.8889239790865,
+   "diff": -0.011076020913499462
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 100",
+    "quantity": "w_water_HTT_out"
+   },
+   "name": "part_load load 100 w_water_HTT_out",
+   "reference": 75.8,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 75.91253282634358,
+   "diff": 0.11253282634358186
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 100",
+    "quantity": "w_CO2_HTT_out"
+   },
+   "name": "part_load load 100 w_CO2_HTT_out",
+   "reference": 22.0,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 21.73598888817424,
+   "diff": -0.2640111118257593
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 100",
+    "quantity": "T_HPT_in"
+   },
+   "name": "part_load load 100 T_HPT_in",
+   "reference": 554.1,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 553.6378169480314,
+   "diff": -0.46218305196862275
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 100",
+    "quantity": "T_C1_in"
+   },
+   "name": "part_load load 100 T_C1_in",
+   "reference": 102.2,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 103.75988381450657,
+   "diff": 1.5598838145065628
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 100",
+    "quantity": "m_oxygen"
+   },
+   "name": "part_load load 100 m_oxygen",
+   "reference": 10.07,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "These values do not fit together in our calculation: 10.07 kg/s need 10.90 MW at 1082 kJ/kg, Table 4 prints 10.64 MW, which are 9.83 kg/s",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 9.725301907374908,
+   "diff": -0.34469809262509266
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 100",
+    "quantity": "m_CO2_out"
+   },
+   "name": "part_load load 100 m_CO2_out",
+   "reference": 7.3,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "Simplification of the TESPy model: the cooler behind the last CO2 compressor is missing, so more water stays in the CO2. Cooled to 30 degC, the CO2 flow of TESPy would be 7.31 kg/s",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 7.599448919211858,
+   "diff": 0.29944891921185857
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 100",
+    "quantity": "m_C1"
+   },
+   "name": "part_load load 100 m_C1",
+   "reference": 34.72,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 35.625692443293495,
+   "diff": 0.9056924432934963
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:34:53+00:00"
+}

@@ -1,0 +1,576 @@
+{
+ "name": "sco2_alfani_design",
+ "family": "sco2",
+ "title": "Design",
+ "source": "D. Alfani, M. Binotti, E. Macchi, P. Silva, M. Astolfi (2021), sCO2 power plants for waste heat recovery: design optimization and part-load operation strategies, Applied Thermal Engineering 195, 117013, doi:10.1016/j.applthermaleng.2021.117013 (accepted manuscript)",
+ "notes": [
+  "The mean temperature differences of Table 6 are compared with the mean over 30 sections of equal duty.",
+  "The cooling water pump needs 1.6 % more power than in the paper. The larger water flow explains 0.8 %, the cause of the rest is unknown.",
+  "The cause of the lower cycle efficiency (0.02 percentage points) is unknown.",
+  "The mean temperature difference of the heat rejection unit is 22.0 K instead of 27.0 K, the cause is unknown."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 14,
+  "connections": 17,
+  "variables": 13
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "HeatExchanger",
+     "label": "bypass heat exchanger",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "cooling water pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.75,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "heat rejection unit",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.995,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "heat rejection unit",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 1.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "primary heat exchanger",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "primary heat exchanger",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 2.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.85,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "c1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 79.88,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "c1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 33.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "c1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CO2 1"
+    },
+    {
+     "class": "Connection",
+     "label": "c2",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 250.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "c3b",
+     "parameter": "T",
+     "unit": "",
+     "description": "equation for linear relationship between two temperature values",
+     "value": null,
+     "text": "1 · c3a + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "c4",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 411.17,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fg1",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 50.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fg1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fg1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 550.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fg1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "flue gas 1"
+    },
+    {
+     "class": "Connection",
+     "label": "fg3",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 150.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.5,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 20.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "w3",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.5,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w3",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 27.0,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "plant",
+    "quantity": "eta_cycle"
+   },
+   "name": "design 100 plant eta_cycle",
+   "reference": 27.44,
+   "unit": "%",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 27.423260157399802,
+   "diff": -0.016739842600198784
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "turbine",
+    "quantity": "P_el"
+   },
+   "name": "design 100 turbine P_el",
+   "reference": 9.19,
+   "unit": "MW",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 9.189321543312804,
+   "diff": -0.0006784566871953501
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "compressor",
+    "quantity": "P_el"
+   },
+   "name": "design 100 compressor P_el",
+   "reference": 2.77,
+   "unit": "MW",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 2.766634447010304,
+   "diff": -0.0033655529896958747
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "cooling_water_pump",
+    "quantity": "P_aux"
+   },
+   "name": "design 100 cooling_water_pump P_aux",
+   "reference": 113.55,
+   "unit": "kW",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 115.33726010054791,
+   "diff": 1.7872601005479112
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "turbine",
+    "quantity": "m"
+   },
+   "name": "design 100 turbine m",
+   "reference": 87.18,
+   "unit": "kg/s",
+   "source": "Table 5",
+   "note": "The paper calculates a pressure drop on the cold side of the recuperator but does not print it, TESPy neglects it",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 87.16552833014485,
+   "diff": -0.0144716698551548
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "bypass",
+    "quantity": "m"
+   },
+   "name": "design 100 bypass m",
+   "reference": 25.53,
+   "unit": "kg/s",
+   "source": "Table 5",
+   "note": "The paper calculates a pressure drop on the cold side of the recuperator but does not print it, TESPy neglects it",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 25.524986841728452,
+   "diff": -0.00501315827154869
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "cooling_water",
+    "quantity": "m"
+   },
+   "name": "design 100 cooling_water m",
+   "reference": 550.71,
+   "unit": "kg/s",
+   "source": "Table 5",
+   "note": "The pump heats the cooling water in TESPy, so that 0.8 % more water is needed. The value of the paper follows from 7 K temperature rise in the heat rejection unit alone",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 554.9602675948788,
+   "diff": 4.250267594878778
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "hru",
+    "quantity": "Q"
+   },
+   "name": "design 100 hru Q",
+   "reference": 16.14,
+   "unit": "MW",
+   "source": "Table 6",
+   "note": "The paper calculates a pressure drop on the cold side of the recuperator but does not print it, TESPy neglects it",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 16.13454437941501,
+   "diff": -0.005455620584989163
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "hru",
+    "quantity": "dT_mean"
+   },
+   "name": "design 100 hru dT_mean",
+   "reference": 27.0,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 21.991339155509955,
+   "diff": -5.008660844490045
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "recuperator",
+    "quantity": "Q"
+   },
+   "name": "design 100 recuperator Q",
+   "reference": 22.52,
+   "unit": "MW",
+   "source": "Table 6",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 22.516149588416468,
+   "diff": -0.00385041158353161
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "recuperator",
+    "quantity": "dT_mean"
+   },
+   "name": "design 100 recuperator dT_mean",
+   "reference": 18.38,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper calculates a pressure drop on the cold side of the recuperator but does not print it, TESPy neglects it",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 18.369986318687115,
+   "diff": -0.01001368131288416
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "bhe",
+    "quantity": "Q"
+   },
+   "name": "design 100 bhe Q",
+   "reference": 9.33,
+   "unit": "MW",
+   "source": "Table 6",
+   "note": "The paper calculates a pressure drop on the cold side of the recuperator but does not print it, TESPy neglects it",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 9.323805535983537,
+   "diff": -0.006194464016463286
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "bhe",
+    "quantity": "dT_mean"
+   },
+   "name": "design 100 bhe dT_mean",
+   "reference": 64.76,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper calculates a pressure drop on the cold side of the recuperator but does not print it, TESPy neglects it",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 64.747944887153,
+   "diff": -0.012055112847008331
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "phe",
+    "quantity": "Q"
+   },
+   "name": "design 100 phe Q",
+   "reference": 13.67,
+   "unit": "MW",
+   "source": "Table 6",
+   "note": "The paper calculates a pressure drop on the cold side of the recuperator but does not print it, TESPy neglects it",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 13.676194464016453,
+   "diff": 0.006194464016452628
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "100",
+    "item": "phe",
+    "quantity": "dT_mean"
+   },
+   "name": "design 100 phe dT_mean",
+   "reference": 82.3,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper calculates a pressure drop on the cold side of the recuperator but does not print it, TESPy neglects it",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 82.28375888138414,
+   "diff": -0.0162411186158522
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:36:41+00:00"
+}

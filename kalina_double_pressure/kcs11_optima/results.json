@@ -1,0 +1,340 @@
+{
+ "name": "kcs11_optima",
+ "family": "kalina_double_pressure",
+ "title": "KCS 11 at the optima",
+ "source": "Bahrampoury, Behbahaninia (2017), Thermodynamic optimization and thermoeconomic analysis of four double pressure Kalina cycles driven from Kalina cycle system 11, Energy Conversion and Management 152, 110-123, doi:10.1016/j.enconman.2017.09.046",
+ "notes": [
+  "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. With it the bubble pressure at the condenser outlet is 674 kPa instead of 695 kPa and the ammonia mass fractions of the separators differ by up to 0.008.",
+  "With the inputs of the optima the smallest temperature difference of both heat exchangers lies inside them, not at their ends. It is found with heat exchangers divided into sections.",
+  "The heat input is 1 to 3 % higher than in the paper. The cause is unknown: at the base condition it is 0.6 % lower with the same model, and neither the number of sections nor the position of the pinch in the regenerator changes it."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 11,
+  "connections": 13,
+  "variables": 18
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [
+    "T flue 383.15 K",
+    "T flue 413.15 K",
+    "T flue 443.15 K"
+   ],
+   "rows": [
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "con",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "eva",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "eva",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "eva",
+     "parameter": "td_pinch",
+     "unit": "Δ°C",
+     "description": "equation for minimum pinch",
+     "value": 8.0,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "reg",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "reg",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "reg",
+     "parameter": "td_pinch",
+     "unit": "Δ°C",
+     "description": "equation for minimum pinch",
+     "value": 8.0,
+     "text": ""
+    },
+    {
+     "class": "Desorber",
+     "label": "sep",
+     "parameter": "Q",
+     "unit": "W",
+     "description": "heat transferred into the component",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "tur",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.85,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "12",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "12",
+     "parameter": "p",
+     "unit": "kPa",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 100.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "12",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CO2 0.0465033, N2 0.740019, O2 0.16906, water 0.0444176"
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "8",
+     "parameter": "T",
+     "unit": "K",
+     "description": "temperature of the fluid",
+     "value": 308.15,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "8",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction of the two-phase solution",
+     "value": 0.0,
+     "text": ""
+    }
+   ],
+   "changing": [
+    {
+     "class": "Connection",
+     "label": "12",
+     "parameter": "T",
+     "unit": "K",
+     "description": "temperature of the fluid",
+     "values": [
+      383.15,
+      413.15,
+      443.15
+     ]
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "8",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "values": [
+      0.198,
+      0.219,
+      0.30233
+     ]
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "8",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "values": [
+      "H2O 0.212, NH3 0.788",
+      "H2O 0.214, NH3 0.786",
+      "H2O 0.211763, NH3 0.788237"
+     ]
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "9",
+     "parameter": "p",
+     "unit": "kPa",
+     "description": "absolute pressure of the fluid (system variable)",
+     "values": [
+      2406.2,
+      3251.801,
+      3879.482
+     ]
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "performance",
+    "point": "383.15",
+    "item": "KCS11",
+    "quantity": "Q"
+   },
+   "name": "performance 383.15 KCS11 Q",
+   "reference": 115556.3,
+   "unit": "W",
+   "source": "Table 9",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 119294.89720311086,
+   "diff": 3738.597203110854
+  },
+  {
+   "key": {
+    "table": "performance",
+    "point": "383.15",
+    "item": "KCS11",
+    "quantity": "W_net"
+   },
+   "name": "performance 383.15 KCS11 W_net",
+   "reference": 8391.867,
+   "unit": "W",
+   "source": "Table 9",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. At the base condition the two differ by 3 % in the condensation pressure, which alone changes the net power by 3 to 4 %.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 8353.646100508256,
+   "diff": -38.220899491743694
+  },
+  {
+   "key": {
+    "table": "performance",
+    "point": "413.15",
+    "item": "KCS11",
+    "quantity": "Q"
+   },
+   "name": "performance 413.15 KCS11 Q",
+   "reference": 175629.0,
+   "unit": "W",
+   "source": "Table 9",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 179291.12598200503,
+   "diff": 3662.1259820050327
+  },
+  {
+   "key": {
+    "table": "performance",
+    "point": "413.15",
+    "item": "KCS11",
+    "quantity": "W_net"
+   },
+   "name": "performance 413.15 KCS11 W_net",
+   "reference": 17570.78,
+   "unit": "W",
+   "source": "Table 9",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. At the base condition the two differ by 3 % in the condensation pressure, which alone changes the net power by 3 to 4 %.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 17428.22313939453,
+   "diff": -142.5568606054694
+  },
+  {
+   "key": {
+    "table": "performance",
+    "point": "443.15",
+    "item": "KCS11",
+    "quantity": "Q"
+   },
+   "name": "performance 443.15 KCS11 Q",
+   "reference": 261742.8,
+   "unit": "W",
+   "source": "Table 9",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 264349.41237651324,
+   "diff": 2606.6123765132506
+  },
+  {
+   "key": {
+    "table": "performance",
+    "point": "443.15",
+    "item": "KCS11",
+    "quantity": "W_net"
+   },
+   "name": "performance 443.15 KCS11 W_net",
+   "reference": 29784.02,
+   "unit": "W",
+   "source": "Table 9",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. At the base condition the two differ by 3 % in the condensation pressure, which alone changes the net power by 3 to 4 %.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 29315.696160950236,
+   "diff": -468.3238390497645
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:37:40+00:00"
+}

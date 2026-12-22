@@ -1,0 +1,3263 @@
+{
+ "name": "graz_mitterrutzner_s3",
+ "family": "graz",
+ "title": "Part load of Mitterrutzner et al. (2022), strategy S3",
+ "source": "B. Mitterrutzner, W. Sanz, L. O. Nord (2022), A part-load analysis and control strategies for the Graz Cycle, International Journal of Greenhouse Gas Control 113, 103521, doi:10.1016/j.ijggc.2021.103521",
+ "notes": [
+  "Abbreviations: high temperature turbine (HTT), high pressure turbine (HPT), low pressure turbine (LPT), first recycle compressor (C1), heat recovery steam generator (HRSG).",
+  "Table 4 labels the composition of the working fluid as mol%. This might be a misprint, because the values fit to mass fractions. They are compared as mass fractions.",
+  "The cooler behind the last CO2 compressor and the return of separated water, which the paper adds to the plant of Sanz et al. (2005), are not modelled.",
+  "The efficiencies of Table 4 are not compared, because in our calculation they do not fit together with the powers of the same table. The ratio of net power and heat input is 0.4 percentage points above the printed net efficiency at full load, equal at about 60 % load and 1.0 points below it at 40 % load.",
+  "The cooling steam ratio per load is an input from Table 4, because the paper does not publish its model of the cooled turbine. In TESPy the turbine sections keep their design efficiency.",
+  "The paper reduces the efficiency of steam turbines for wet steam at the outlet (Eq. 5), TESPy does not.",
+  "The pressures of the bleed, the preheater and the deaerator follow the pressure behind the heat recovery steam generator. The paper does not describe them at part load. The gas of the bleed leaves the preheater below 1 bar (0.51 bar at 40 % load), its compression to the 1 bar of the CO2 outlet is not modelled (less than 0.1 % of the net power).",
+  "The cause of the deviations without a note in the tables is unknown. They grow towards low load: the net power is 0.5 % too high at 90 % load and 6.0 % at 40 % load."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 46,
+  "connections": 58,
+  "variables": 127
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [
+    "load 100"
+   ],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "C1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "C2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "C3",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.78,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "C4",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.78,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "HPT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "HTT1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.903,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "HTT2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.903,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "HTT3",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.903,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "LPT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "combustor",
+     "parameter": "lamb",
+     "unit": "",
+     "description": "available oxygen to stoichiometric oxygen ratio",
+     "value": 1.03,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "combustor",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet 0 to inlet 0 pressure ratio",
+     "value": 0.96,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "combustor",
+     "parameter": "eta",
+     "unit": "",
+     "description": "heat dissipation ratio relative to thermal input",
+     "value": 0.9975,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "condensate pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "condenser",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "cooling steam turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "economizer 1",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "feed pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "preheater",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "superheater",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "superheater",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C1 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 13.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C2 in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 13.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C2 in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 396.2,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C2 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 41.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C3 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.25,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C4 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "CO2 cooler out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.2425,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "CO2 cooler out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "CO2 separator water",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "HPT in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 185.1,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HRSG out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HRSG out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 203.2,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HTT1 cooling",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.0881822 · combustor out + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "HTT1 inlet cooling",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.5 · HTT1 cooling + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "HTT1 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HTT2 inlet cooling",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.5 · cooling turbine in + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "HTT2 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HTT3 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.053,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "LPT out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.0413,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "bleed condensate",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "bleed out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "bleed out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 28.54,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "combustor out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 1400.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "condensate",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "condenser out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 18.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling turbine in",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.0458244 · combustor out + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "economizer 1 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 209.8,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "economizer 2 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 206.6,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "economizer 2 out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "evaporator out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 201.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "evaporator out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "feed pump in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "feed pump out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 213.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 2.448079199397396,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 41.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 150.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CH4 0.800063, CO2 0.0493212, N2 0.0139705, ethane 0.136645"
+    },
+    {
+     "class": "Connection",
+     "label": "intercooler steam out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 195.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "oxygen",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 150.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "oxygen",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Ar 0.0413202, N2 0.0144444, O2 0.944235"
+    },
+    {
+     "class": "Connection",
+     "label": "preheater out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 94.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "superheater out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 185.1,
+     "text": ""
+    }
+   ],
+   "changing": []
+  },
+  "offdesign": {
+   "points": [
+    "load 90",
+    "load 80",
+    "load 70",
+    "load 60",
+    "load 50",
+    "load 40"
+   ],
+   "rows": [
+    {
+     "class": "Turbine",
+     "label": "HTT1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.903,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "HTT2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.903,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "HTT3",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.903,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "combustor",
+     "parameter": "lamb",
+     "unit": "",
+     "description": "available oxygen to stoichiometric oxygen ratio",
+     "value": 1.03,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "combustor",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet 0 to inlet 0 pressure ratio",
+     "value": 0.96,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "combustor",
+     "parameter": "eta",
+     "unit": "",
+     "description": "heat dissipation ratio relative to thermal input",
+     "value": 0.9975,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "condensate pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "condenser",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "economizer 1",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "feed pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "preheater",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.987166831194472,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "preheater",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "superheater",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C3 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.25,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "C4 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "CO2 cooler out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.2425,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "CO2 cooler out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "CO2 separator water",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "HTT1 inlet cooling",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.5 · HTT1 cooling + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "HTT2 inlet cooling",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.5 · cooling turbine in + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "LPT out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.0413,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "bleed condensate",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "bleed out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 28.54,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "combustor out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 1400.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "condensate",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "condenser out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 18.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "economizer 1 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 209.8,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "economizer 2 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 206.6,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "evaporator out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 201.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "evaporator out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "feed pump in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "feed pump out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 213.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 41.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 150.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CH4 0.800063, CO2 0.0493212, N2 0.0139705, ethane 0.136645"
+    },
+    {
+     "class": "Connection",
+     "label": "intercooler steam out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 195.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "oxygen",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 150.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "oxygen",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Ar 0.0413202, N2 0.0144444, O2 0.944235"
+    },
+    {
+     "class": "Connection",
+     "label": "preheater out",
+     "parameter": "td_bubble",
+     "unit": "Δ°C",
+     "description": "subcooling temperature difference to bubble line temperature",
+     "value": 5.605928897104377,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "superheater out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 185.1,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "choked nozzle HTT1",
+     "parameter": "design",
+     "unit": "",
+     "description": "",
+     "value": 0.004161536490614734,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "choked nozzle HTT2",
+     "parameter": "design",
+     "unit": "",
+     "description": "",
+     "value": 0.010798263952244796,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "choked nozzle HTT3",
+     "parameter": "design",
+     "unit": "",
+     "description": "",
+     "value": 0.048010779828106,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "Stodola HPT",
+     "parameter": "design",
+     "unit": "",
+     "description": "",
+     "value": 2.8072300931502074e-05,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "Stodola LPT",
+     "parameter": "design",
+     "unit": "",
+     "description": "",
+     "value": 0.005910897920927928,
+     "text": ""
+    }
+   ],
+   "changing": [
+    {
+     "class": "Compressor",
+     "label": "C1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "values": [
+      0.8785631579799384,
+      0.8678806303327479,
+      0.8504968963698784,
+      0.8261467356901563,
+      0.7969591719950169,
+      0.7628161684556178
+     ]
+    },
+    {
+     "class": "Compressor",
+     "label": "C2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "values": [
+      0.8785632107431077,
+      0.867880682454365,
+      0.8504969474474944,
+      0.8261467853053942,
+      0.7969592198573604,
+      0.7628162142674622
+     ]
+    },
+    {
+     "class": "Compressor",
+     "label": "C3",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "values": [
+      0.7779787190412445,
+      0.7648838617503932,
+      0.7422119025315624,
+      0.7111192443123158,
+      0.6725363688096752,
+      0.6272980303964986
+     ]
+    },
+    {
+     "class": "Compressor",
+     "label": "C4",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "values": [
+      0.7779796101986096,
+      0.7648880827275176,
+      0.7422216953707975,
+      0.7111352480553218,
+      0.6725596560128939,
+      0.6273285584300895
+     ]
+    },
+    {
+     "class": "Turbine",
+     "label": "HPT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "values": [
+      0.8975193652915482,
+      0.8873420164805099,
+      0.8742270948855896,
+      0.8603344048616354,
+      0.846638894642132,
+      0.8331795479332402
+     ]
+    },
+    {
+     "class": "Turbine",
+     "label": "LPT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "values": [
+      0.8778513606194032,
+      0.8681996974602741,
+      0.8552755320122755,
+      0.841290496654263,
+      0.8273158415853359,
+      0.813442276769764
+     ]
+    },
+    {
+     "class": "Turbine",
+     "label": "cooling steam turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "values": [
+      0.8999074328662274,
+      0.8973897692275884,
+      0.8950405856153222,
+      0.891676199948856,
+      0.8891622061012803,
+      0.8866737753994799
+     ]
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "economizer 1",
+     "parameter": "UA",
+     "unit": "W/K",
+     "description": "heat transfer coefficient considering terminal temperature differences",
+     "values": [
+      290999.5864648229,
+      277202.4709138381,
+      263842.1370390263,
+      249713.7823923048,
+      235517.62996344213,
+      220678.09207802487
+     ]
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "economizer 2",
+     "parameter": "UA",
+     "unit": "W/K",
+     "description": "heat transfer coefficient considering terminal temperature differences",
+     "values": [
+      1351515.81982129,
+      1281576.0149892499,
+      1212595.7800236212,
+      1140742.5832176683,
+      1067280.4473114156,
+      990049.3649919431
+     ]
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "economizer 2",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "values": [
+      0.03344551864025417,
+      0.02784600463962165,
+      0.023009470298384564,
+      0.018639290797294303,
+      0.014816404636570515,
+      0.011435474687479855
+     ]
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "UA",
+     "unit": "W/K",
+     "description": "heat transfer coefficient considering terminal temperature differences",
+     "values": [
+      316232.0765824149,
+      299867.3330896385,
+      283727.1128817773,
+      266914.66769853415,
+      249725.75770051003,
+      231654.97733641215
+     ]
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "intercooler",
+     "parameter": "UA",
+     "unit": "W/K",
+     "description": "heat transfer coefficient considering terminal temperature differences",
+     "values": [
+      67759.3784352661,
+      64546.71416556177,
+      61435.75469636571,
+      58145.96126124487,
+      54840.38108349329,
+      51384.98832641798
+     ]
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "intercooler",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "values": [
+      0.33876504323222556,
+      0.28652087132061055,
+      0.24164655270379012,
+      0.19987622808670905,
+      0.16334622742644983,
+      0.13051076753023536
+     ]
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "superheater",
+     "parameter": "UA",
+     "unit": "W/K",
+     "description": "heat transfer coefficient considering terminal temperature differences",
+     "values": [
+      352105.70380254753,
+      333884.5303297468,
+      315913.3502482221,
+      297193.68743645545,
+      278054.853331258,
+      257934.10875934013
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "C1 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "values": [
+      12.483556094979196,
+      11.331344099282628,
+      10.222013988917283,
+      9.12328380068121,
+      8.038319749798202,
+      6.953217705970929
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "HTT1 cooling",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "values": [
+      "0.0914681 · combustor out + 0",
+      "0.0967324 · combustor out + 0",
+      "0.104629 · combustor out + 0",
+      "0.113842 · combustor out + 0",
+      "0.127002 · combustor out + 0",
+      "0.14477 · combustor out + 0"
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "cooling turbine in",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "values": [
+      "0.0475319 · combustor out + 0",
+      "0.0502676 · combustor out + 0",
+      "0.0543711 · combustor out + 0",
+      "0.0591584 · combustor out + 0",
+      "0.0659976 · combustor out + 0",
+      "0.0752304 · combustor out + 0"
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "values": [
+      2.2249004627138707,
+      2.0062412568600023,
+      1.790595071559238,
+      1.5762401807812332,
+      1.3618852900032283,
+      1.1464543204562574
+     ]
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "P_HTT"
+   },
+   "name": "part_load load 90 P_HTT",
+   "reference": 86.94,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 87.95885584324616,
+   "diff": 1.0188558432461576
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "P_turbines"
+   },
+   "name": "part_load load 90 P_turbines",
+   "reference": 103.13,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 104.05438153260711,
+   "diff": 0.9243815326071143
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "P_compression"
+   },
+   "name": "part_load load 90 P_compression",
+   "reference": 34.35,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 35.0426443183038,
+   "diff": 0.6926443183037989
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "P_oxygen"
+   },
+   "name": "part_load load 90 P_oxygen",
+   "reference": 9.67,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 9.562479474052092,
+   "diff": -0.1075205259479084
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "P_net"
+   },
+   "name": "part_load load 90 P_net",
+   "reference": 54.7,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 54.983231925433515,
+   "diff": 0.28323192543351183
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "w_water_HTT_out"
+   },
+   "name": "part_load load 90 w_water_HTT_out",
+   "reference": 75.8,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 75.8772910664497,
+   "diff": 0.0772910664497033
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "w_CO2_HTT_out"
+   },
+   "name": "part_load load 90 w_CO2_HTT_out",
+   "reference": 22.0,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 21.77084572375228,
+   "diff": -0.22915427624771922
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "T_HTT_out"
+   },
+   "name": "part_load load 90 T_HTT_out",
+   "reference": 566.9,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 565.6707898785496,
+   "diff": -1.2292101214503646
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "p_HTT_in"
+   },
+   "name": "part_load load 90 p_HTT_in",
+   "reference": 36.4,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 36.46832008177398,
+   "diff": 0.06832008177398308
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "p_HTT_out"
+   },
+   "name": "part_load load 90 p_HTT_out",
+   "reference": 0.964,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 0.9570400695502717,
+   "diff": -0.006959930449728313
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "T_HPT_in"
+   },
+   "name": "part_load load 90 T_HPT_in",
+   "reference": 547.0,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 545.2143180405981,
+   "diff": -1.785681959401927
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "p_HPT_in"
+   },
+   "name": "part_load load 90 p_HPT_in",
+   "reference": 167.7,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 167.00924602264257,
+   "diff": -0.6907539773574172
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "T_LPT_in"
+   },
+   "name": "part_load load 90 T_LPT_in",
+   "reference": 204.5,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 204.97878505266857,
+   "diff": 0.4787850526685702
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "T_C1_in"
+   },
+   "name": "part_load load 90 T_C1_in",
+   "reference": 100.7,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The feed water, which cools this stream, gets colder with the falling pressure of the deaerator. The paper does not print its deaerator pressure and preheater temperatures. The model keeps the relative pressure loss of the bleed and the subcooling of the preheated water of the design",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 101.77306146401855,
+   "diff": 1.0730614640185507
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "dT_HRSG_min"
+   },
+   "name": "part_load load 90 dT_HRSG_min",
+   "reference": 4.4,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 4.388269937934297,
+   "diff": -0.011730062065703706
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "m_oxygen"
+   },
+   "name": "part_load load 90 m_oxygen",
+   "reference": 9.15,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "These values do not fit together in our calculation: 9.15 kg/s need 9.90 MW at 1082 kJ/kg, Table 4 prints 9.67 MW, which are 8.94 kg/s",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 8.837781399308772,
+   "diff": -0.312218600691228
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "m_CO2_out"
+   },
+   "name": "part_load load 90 m_CO2_out",
+   "reference": 6.64,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 6.907287859334106,
+   "diff": 0.2672878593341066
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 90",
+    "quantity": "m_C1"
+   },
+   "name": "part_load load 90 m_C1",
+   "reference": 31.9,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 32.78548454089765,
+   "diff": 0.8854845408976502
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "P_HTT"
+   },
+   "name": "part_load load 80 P_HTT",
+   "reference": 78.76,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 79.86636129213679,
+   "diff": 1.106361292136782
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "P_turbines"
+   },
+   "name": "part_load load 80 P_turbines",
+   "reference": 93.21,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 94.07117925670258,
+   "diff": 0.8611792567025844
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "P_compression"
+   },
+   "name": "part_load load 80 P_compression",
+   "reference": 32.07,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 32.49739984864964,
+   "diff": 0.4273998486496424
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "P_oxygen"
+   },
+   "name": "part_load load 80 P_oxygen",
+   "reference": 8.72,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 8.621591097432315,
+   "diff": -0.09840890256768553
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "P_net"
+   },
+   "name": "part_load load 80 P_net",
+   "reference": 48.47,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 48.93856415554733,
+   "diff": 0.4685641555473339
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "w_water_HTT_out"
+   },
+   "name": "part_load load 80 w_water_HTT_out",
+   "reference": 75.9,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 75.93466571689912,
+   "diff": 0.03466571689911291
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "w_CO2_HTT_out"
+   },
+   "name": "part_load load 80 w_CO2_HTT_out",
+   "reference": 21.9,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 21.722839642212367,
+   "diff": -0.17716035778763128
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "T_HTT_out"
+   },
+   "name": "part_load load 80 T_HTT_out",
+   "reference": 563.6,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 561.2032685912488,
+   "diff": -2.3967314087511795
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "p_HTT_in"
+   },
+   "name": "part_load load 80 p_HTT_in",
+   "reference": 32.9,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 33.09224601754451,
+   "diff": 0.19224601754451243
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "p_HTT_out"
+   },
+   "name": "part_load load 80 p_HTT_out",
+   "reference": 0.879,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 0.8667989474571102,
+   "diff": -0.012201052542889834
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "T_HPT_in"
+   },
+   "name": "part_load load 80 T_HPT_in",
+   "reference": 538.8,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 535.7146676880474,
+   "diff": -3.085332311952584
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "p_HPT_in"
+   },
+   "name": "part_load load 80 p_HPT_in",
+   "reference": 151.4,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 150.35546571710503,
+   "diff": -1.044534282894972
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "T_LPT_in"
+   },
+   "name": "part_load load 80 T_LPT_in",
+   "reference": 205.7,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 207.078484717717,
+   "diff": 1.378484717717015
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "T_C1_in"
+   },
+   "name": "part_load load 80 T_C1_in",
+   "reference": 98.3,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The feed water, which cools this stream, gets colder with the falling pressure of the deaerator. The paper does not print its deaerator pressure and preheater temperatures. The model keeps the relative pressure loss of the bleed and the subcooling of the preheated water of the design",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 99.81876550317276,
+   "diff": 1.5187655031727587
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "dT_HRSG_min"
+   },
+   "name": "part_load load 80 dT_HRSG_min",
+   "reference": 3.9,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 3.8355741668760857,
+   "diff": -0.06442583312391426
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "m_oxygen"
+   },
+   "name": "part_load load 80 m_oxygen",
+   "reference": 8.25,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "These values do not fit together in our calculation: 8.25 kg/s need 8.93 MW at 1082 kJ/kg, Table 4 prints 8.72 MW, which are 8.06 kg/s",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 7.968198796148166,
+   "diff": -0.2818012038518338
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "m_CO2_out"
+   },
+   "name": "part_load load 80 m_CO2_out",
+   "reference": 6.0,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 6.2288732946674505,
+   "diff": 0.22887329466745054
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 80",
+    "quantity": "m_C1"
+   },
+   "name": "part_load load 80 m_C1",
+   "reference": 29.26,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 30.151724266155274,
+   "diff": 0.891724266155272
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "P_HTT"
+   },
+   "name": "part_load load 70 P_HTT",
+   "reference": 70.77,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 72.07244932093934,
+   "diff": 1.3024493209393455
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "P_turbines"
+   },
+   "name": "part_load load 70 P_turbines",
+   "reference": 83.58,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 84.47923176149217,
+   "diff": 0.8992317614921745
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "P_compression"
+   },
+   "name": "part_load load 70 P_compression",
+   "reference": 30.06,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 30.364183491153177,
+   "diff": 0.30418349115317866
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "P_oxygen"
+   },
+   "name": "part_load load 70 P_oxygen",
+   "reference": 7.78,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 7.693583145976379,
+   "diff": -0.08641685402362143
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "P_net"
+   },
+   "name": "part_load load 70 P_net",
+   "reference": 42.21,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 42.85484651192863,
+   "diff": 0.6448465119286269
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "w_water_HTT_out"
+   },
+   "name": "part_load load 70 w_water_HTT_out",
+   "reference": 76.0,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 76.07337198193437,
+   "diff": 0.07337198193437189
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "w_CO2_HTT_out"
+   },
+   "name": "part_load load 70 w_CO2_HTT_out",
+   "reference": 21.8,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 21.602557726787925,
+   "diff": -0.19744227321207575
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "T_HTT_out"
+   },
+   "name": "part_load load 70 T_HTT_out",
+   "reference": 558.8,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 554.6554253343832,
+   "diff": -4.144574665616801
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "p_HTT_in"
+   },
+   "name": "part_load load 70 p_HTT_in",
+   "reference": 29.6,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 29.840996965002827,
+   "diff": 0.2409969650028252
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "p_HTT_out"
+   },
+   "name": "part_load load 70 p_HTT_out",
+   "reference": 0.795,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 0.7805107438142067,
+   "diff": -0.014489256185793331
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "T_HPT_in"
+   },
+   "name": "part_load load 70 T_HPT_in",
+   "reference": 529.3,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 524.1760613635712,
+   "diff": -5.123938636428761
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "p_HPT_in"
+   },
+   "name": "part_load load 70 p_HPT_in",
+   "reference": 135.8,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 134.55709654206657,
+   "diff": -1.242903457933437
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "T_LPT_in"
+   },
+   "name": "part_load load 70 T_LPT_in",
+   "reference": 207.1,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 209.93985662925388,
+   "diff": 2.8398566292538874
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "T_C1_in"
+   },
+   "name": "part_load load 70 T_C1_in",
+   "reference": 95.3,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The feed water, which cools this stream, gets colder with the falling pressure of the deaerator. The paper does not print its deaerator pressure and preheater temperatures. The model keeps the relative pressure loss of the bleed and the subcooling of the preheated water of the design",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 97.9765609499849,
+   "diff": 2.6765609499849035
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "dT_HRSG_min"
+   },
+   "name": "part_load load 70 dT_HRSG_min",
+   "reference": 3.4,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 3.3186471011099457,
+   "diff": -0.08135289889005426
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "m_oxygen"
+   },
+   "name": "part_load load 70 m_oxygen",
+   "reference": 7.36,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "These values do not fit together in our calculation: 7.36 kg/s need 7.96 MW at 1082 kJ/kg, Table 4 prints 7.78 MW, which are 7.19 kg/s",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 7.110520467630664,
+   "diff": -0.24947953236933618
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "m_CO2_out"
+   },
+   "name": "part_load load 70 m_CO2_out",
+   "reference": 5.4,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 5.559516034704865,
+   "diff": 0.15951603470486475
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 70",
+    "quantity": "m_C1"
+   },
+   "name": "part_load load 70 m_C1",
+   "reference": 26.71,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 27.690010691286318,
+   "diff": 0.9800106912863171
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "P_HTT"
+   },
+   "name": "part_load load 60 P_HTT",
+   "reference": 62.9,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 64.33541486218473,
+   "diff": 1.4354148621847358
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "P_turbines"
+   },
+   "name": "part_load load 60 P_turbines",
+   "reference": 74.12,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 75.03874462268341,
+   "diff": 0.9187446226834055
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "P_compression"
+   },
+   "name": "part_load load 60 P_compression",
+   "reference": 28.22,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 28.35368861113463,
+   "diff": 0.13368861113463026
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "P_oxygen"
+   },
+   "name": "part_load load 60 P_oxygen",
+   "reference": 6.85,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 6.771399238636379,
+   "diff": -0.07860076136362082
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "P_net"
+   },
+   "name": "part_load load 60 P_net",
+   "reference": 35.94,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 36.790511765547976,
+   "diff": 0.8505117655479779
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "w_water_HTT_out"
+   },
+   "name": "part_load load 60 w_water_HTT_out",
+   "reference": 76.2,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 76.28987168930679,
+   "diff": 0.0898716893067899
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "w_CO2_HTT_out"
+   },
+   "name": "part_load load 60 w_CO2_HTT_out",
+   "reference": 21.6,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 21.412116990468572,
+   "diff": -0.18788300953142922
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "T_HTT_out"
+   },
+   "name": "part_load load 60 T_HTT_out",
+   "reference": 552.4,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 547.2243700124728,
+   "diff": -5.175629987527145
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "p_HTT_in"
+   },
+   "name": "part_load load 60 p_HTT_in",
+   "reference": 26.2,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 26.61681674321561,
+   "diff": 0.41681674321561246
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "p_HTT_out"
+   },
+   "name": "part_load load 60 p_HTT_out",
+   "reference": 0.714,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 0.6957063706771532,
+   "diff": -0.018293629322846727
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "T_HPT_in"
+   },
+   "name": "part_load load 60 T_HPT_in",
+   "reference": 517.8,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 511.4770446886149,
+   "diff": -6.322955311385044
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "p_HPT_in"
+   },
+   "name": "part_load load 60 p_HPT_in",
+   "reference": 120.6,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 119.31283415661589,
+   "diff": -1.287165843384102
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "T_LPT_in"
+   },
+   "name": "part_load load 60 T_LPT_in",
+   "reference": 208.6,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 212.9291823478107,
+   "diff": 4.3291823478107005
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "T_C1_in"
+   },
+   "name": "part_load load 60 T_C1_in",
+   "reference": 91.5,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The feed water, which cools this stream, gets colder with the falling pressure of the deaerator. The paper does not print its deaerator pressure and preheater temperatures. The model keeps the relative pressure loss of the bleed and the subcooling of the preheated water of the design",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 95.90504815710443,
+   "diff": 4.4050481571044315
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "dT_HRSG_min"
+   },
+   "name": "part_load load 60 dT_HRSG_min",
+   "reference": 2.9,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 2.833188555772608,
+   "diff": -0.06681144422739171
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "m_oxygen"
+   },
+   "name": "part_load load 60 m_oxygen",
+   "reference": 6.48,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "These values do not fit together in our calculation: 6.48 kg/s need 7.01 MW at 1082 kJ/kg, Table 4 prints 6.85 MW, which are 6.33 kg/s",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 6.258224804654694,
+   "diff": -0.2217751953453062
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "m_CO2_out"
+   },
+   "name": "part_load load 60 m_CO2_out",
+   "reference": 4.87,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 4.894239816104676,
+   "diff": 0.02423981610467596
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 60",
+    "quantity": "m_C1"
+   },
+   "name": "part_load load 60 m_C1",
+   "reference": 24.21,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 25.183272894964563,
+   "diff": 0.9732728949645626
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "P_HTT"
+   },
+   "name": "part_load load 50 P_HTT",
+   "reference": 55.04,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 56.682410651898685,
+   "diff": 1.642410651898686
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "P_turbines"
+   },
+   "name": "part_load load 50 P_turbines",
+   "reference": 64.7,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 65.77471615227745,
+   "diff": 1.0747161522774462
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "P_compression"
+   },
+   "name": "part_load load 50 P_compression",
+   "reference": 26.43,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 26.521440896186533,
+   "diff": 0.0914408961865334
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "P_oxygen"
+   },
+   "name": "part_load load 50 P_oxygen",
+   "reference": 5.91,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 5.849184524561496,
+   "diff": -0.06081547543850441
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "P_net"
+   },
+   "name": "part_load load 50 P_net",
+   "reference": 29.62,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 30.723572788596968,
+   "diff": 1.103572788596967
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "w_water_HTT_out"
+   },
+   "name": "part_load load 50 w_water_HTT_out",
+   "reference": 76.5,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 76.60798877754378,
+   "diff": 0.10798877754378111
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "w_CO2_HTT_out"
+   },
+   "name": "part_load load 50 w_CO2_HTT_out",
+   "reference": 21.3,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 21.131510865430194,
+   "diff": -0.16848913456980696
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "T_HTT_out"
+   },
+   "name": "part_load load 50 T_HTT_out",
+   "reference": 544.0,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 536.7357636796113,
+   "diff": -7.264236320388704
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "p_HTT_in"
+   },
+   "name": "part_load load 50 p_HTT_in",
+   "reference": 22.9,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 23.432962343859995,
+   "diff": 0.532962343859996
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "p_HTT_out"
+   },
+   "name": "part_load load 50 p_HTT_out",
+   "reference": 0.632,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 0.6124793638833663,
+   "diff": -0.019520636116633683
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "T_HPT_in"
+   },
+   "name": "part_load load 50 T_HPT_in",
+   "reference": 503.7,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 494.9516013084309,
+   "diff": -8.748398691569093
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "p_HPT_in"
+   },
+   "name": "part_load load 50 p_HPT_in",
+   "reference": 105.5,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 104.31702459242598,
+   "diff": -1.1829754075740198
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "T_LPT_in"
+   },
+   "name": "part_load load 50 T_LPT_in",
+   "reference": 210.8,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 217.33856319467725,
+   "diff": 6.538563194677238
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "T_C1_in"
+   },
+   "name": "part_load load 50 T_C1_in",
+   "reference": 86.9,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The feed water, which cools this stream, gets colder with the falling pressure of the deaerator. The paper does not print its deaerator pressure and preheater temperatures. The model keeps the relative pressure loss of the bleed and the subcooling of the preheated water of the design",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 93.99704815560949,
+   "diff": 7.097048155609485
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "dT_HRSG_min"
+   },
+   "name": "part_load load 50 dT_HRSG_min",
+   "reference": 2.4,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 2.365886970269912,
+   "diff": -0.034113029730087785
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "m_oxygen"
+   },
+   "name": "part_load load 50 m_oxygen",
+   "reference": 5.6,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "These values do not fit together in our calculation: 5.60 kg/s need 6.06 MW at 1082 kJ/kg, Table 4 prints 5.91 MW, which are 5.46 kg/s",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 5.405900669650181,
+   "diff": -0.19409933034981908
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "m_CO2_out"
+   },
+   "name": "part_load load 50 m_CO2_out",
+   "reference": 4.45,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 4.228719740903318,
+   "diff": -0.22128025909668203
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 50",
+    "quantity": "m_C1"
+   },
+   "name": "part_load load 50 m_C1",
+   "reference": 21.72,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 22.76616275493615,
+   "diff": 1.0461627549361516
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "P_HTT"
+   },
+   "name": "part_load load 40 P_HTT",
+   "reference": 47.13,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 49.01088966364043,
+   "diff": 1.8808896636404242
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "P_turbines"
+   },
+   "name": "part_load load 40 P_turbines",
+   "reference": 55.26,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 56.566610090792175,
+   "diff": 1.3066100907921765
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "P_compression"
+   },
+   "name": "part_load load 40 P_compression",
+   "reference": 24.61,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 24.74101811108284,
+   "diff": 0.13101811108284167
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "P_oxygen"
+   },
+   "name": "part_load load 40 P_oxygen",
+   "reference": 4.98,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 4.922470890618908,
+   "diff": -0.05752910938109235
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "P_net"
+   },
+   "name": "part_load load 40 P_net",
+   "reference": 23.26,
+   "unit": "MW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 24.665952573898345,
+   "diff": 1.4059525738983432
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "w_water_HTT_out"
+   },
+   "name": "part_load load 40 w_water_HTT_out",
+   "reference": 77.0,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 77.0597335692988,
+   "diff": 0.059733569298799694
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "w_CO2_HTT_out"
+   },
+   "name": "part_load load 40 w_CO2_HTT_out",
+   "reference": 21.0,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 20.731731364214507,
+   "diff": -0.26826863578549265
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "T_HTT_out"
+   },
+   "name": "part_load load 40 T_HTT_out",
+   "reference": 532.8,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 522.8288621384627,
+   "diff": -9.971137861537272
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "p_HTT_in"
+   },
+   "name": "part_load load 40 p_HTT_in",
+   "reference": 19.5,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 20.248237119620267,
+   "diff": 0.7482371196202671
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "p_HTT_out"
+   },
+   "name": "part_load load 40 p_HTT_out",
+   "reference": 0.55,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 0.5297024037931977,
+   "diff": -0.020297596206802382
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "T_HPT_in"
+   },
+   "name": "part_load load 40 T_HPT_in",
+   "reference": 485.6,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 473.5550077504246,
+   "diff": -12.044992249575444
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "p_HPT_in"
+   },
+   "name": "part_load load 40 p_HPT_in",
+   "reference": 90.5,
+   "unit": "bar",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 89.40932170121975,
+   "diff": -1.0906782987802472
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "T_LPT_in"
+   },
+   "name": "part_load load 40 T_LPT_in",
+   "reference": 213.9,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The cooled turbine model of the paper is not published. With a lower efficiency of the high temperature turbine in TESPy (0.6 points at 70 %, 1.4 points at 40 % load), this temperature agrees within 3 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 223.46136734616374,
+   "diff": 9.561367346163735
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "T_C1_in"
+   },
+   "name": "part_load load 40 T_C1_in",
+   "reference": 81.2,
+   "unit": "degC",
+   "source": "Table 4",
+   "note": "The feed water, which cools this stream, gets colder with the falling pressure of the deaerator. The paper does not print its deaerator pressure and preheater temperatures. The model keeps the relative pressure loss of the bleed and the subcooling of the preheated water of the design",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 92.23381497356155,
+   "diff": 11.033814973561547
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "dT_HRSG_min"
+   },
+   "name": "part_load load 40 dT_HRSG_min",
+   "reference": 2.0,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 1.9176277567838724,
+   "diff": -0.08237224321612757
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "m_oxygen"
+   },
+   "name": "part_load load 40 m_oxygen",
+   "reference": 4.71,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "These values do not fit together in our calculation: 4.71 kg/s need 5.10 MW at 1082 kJ/kg, Table 4 prints 4.98 MW, which are 4.60 kg/s",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 4.549418568039656,
+   "diff": -0.16058143196034358
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "m_CO2_out"
+   },
+   "name": "part_load load 40 m_CO2_out",
+   "reference": 4.16,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 3.559753204273302,
+   "diff": -0.6002467957266981
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "item": "load 40",
+    "quantity": "m_C1"
+   },
+   "name": "part_load load 40 m_C1",
+   "reference": 19.22,
+   "unit": "kg/s",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 20.349698745836655,
+   "diff": 1.1296987458366559
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:38:13+00:00"
+}

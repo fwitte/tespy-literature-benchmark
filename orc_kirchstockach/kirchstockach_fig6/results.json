@@ -1,0 +1,1498 @@
+{
+ "name": "kirchstockach_fig6",
+ "family": "orc_kirchstockach",
+ "title": "Mass flow variation of the low temperature preheater",
+ "source": "F. Heberle, T. Jahrfeld, D. Brüggemann (2015), Thermodynamic Analysis of Double-Stage Organic Rankine Cycles for Low-Enthalpy Sources Based on a Case Study for 5.5 MWe Power Plant Kirchstockach (Germany), Proceedings World Geothermal Congress 2015, Melbourne",
+ "notes": [
+  "LHT and HHT preheater are the low and the high temperature preheater of the high temperature (HT) module. LT is the low temperature module.",
+  "The paper does not print the turbine efficiencies of its simulation with RefProp. The printed outlet temperatures of both turbines are inputs instead.",
+  "The curves of Fig. 6 are digitized, the values are read to about 0.3 K and 0.3 kg/s.",
+  "The preheater outlet temperature of the geothermal water (G) is constant until the temperature difference of the LHT preheater falls to 3 K. This happens at 83 kg/s in the model and at about 80 kg/s in the paper, where the curves bend."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 17,
+  "connections": 22,
+  "variables": 14
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "HeatExchanger",
+     "label": "HHT preheater",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HHT preheater",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.46333333333333354,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "HT condenser",
+     "parameter": "dp",
+     "unit": "bar",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HT evaporator",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HT evaporator",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.46333333333333354,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "HT pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.52,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LHT preheater",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LHT preheater",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.46333333333333354,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "LT condenser",
+     "parameter": "dp",
+     "unit": "bar",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "LT evaporator",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "LT evaporator",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LT preheater",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.7800000000000002,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "LT pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.5,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.49,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 23.04,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "R245fa 1"
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "10a",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 37.46,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "2",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 15.24,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "4",
+     "parameter": "td_bubble",
+     "unit": "Δ°C",
+     "description": "subcooling temperature difference to bubble line temperature",
+     "value": 2.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5a",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 44.09,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.55,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 23.24,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "R245fa 1"
+    },
+    {
+     "class": "Connection",
+     "label": "8",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 6.75,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "9",
+     "parameter": "td_bubble",
+     "unit": "Δ°C",
+     "description": "subcooling temperature difference to bubble line temperature",
+     "value": 2.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 122.37,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 135.14,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "C",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 92.95,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "D",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 70.37,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "D2",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 67.89,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "G",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 51.66,
+     "text": ""
+    }
+   ],
+   "changing": []
+  },
+  "offdesign": {
+   "points": [
+    "m_LHT 30",
+    "m_LHT 35",
+    "m_LHT 40",
+    "m_LHT 45",
+    "m_LHT 50",
+    "m_LHT 55",
+    "m_LHT 60",
+    "m_LHT 65",
+    "m_LHT 70",
+    "m_LHT 75",
+    "m_LHT 78",
+    "m_LHT 80",
+    "m_LHT 85",
+    "m_LHT 90"
+   ],
+   "rows": [
+    {
+     "class": "HeatExchanger",
+     "label": "HHT preheater",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HHT preheater",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.46333333333333354,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "HT condenser",
+     "parameter": "dp",
+     "unit": "bar",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HT evaporator",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HT evaporator",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.46333333333333354,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HT evaporator",
+     "parameter": "td_pinch",
+     "unit": "Δ°C",
+     "description": "equation for minimum pinch",
+     "value": 2.1076459920689103,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "HT pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.52,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "HT turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8834369922131967,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LHT preheater",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LHT preheater",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.46333333333333354,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "LT condenser",
+     "parameter": "dp",
+     "unit": "bar",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "LT evaporator",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "LT evaporator",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LT preheater",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.7800000000000002,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "LT pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.5,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "LT turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8495342571089537,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.49,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 23.04,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "R245fa 1"
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "2",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 15.24,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "4",
+     "parameter": "td_bubble",
+     "unit": "Δ°C",
+     "description": "subcooling temperature difference to bubble line temperature",
+     "value": 2.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.55,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 23.24,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "R245fa 1"
+    },
+    {
+     "class": "Connection",
+     "label": "8",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 6.75,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "9",
+     "parameter": "td_bubble",
+     "unit": "Δ°C",
+     "description": "subcooling temperature difference to bubble line temperature",
+     "value": 2.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 122.37,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 135.14,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "D",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 70.37,
+     "text": ""
+    }
+   ],
+   "changing": [
+    {
+     "class": "Connection",
+     "label": "D2",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "values": [
+      30.0,
+      35.0,
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      60.0,
+      65.0,
+      70.0,
+      75.0,
+      78.0,
+      80.0,
+      85.0,
+      90.0
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "G",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "values": [
+      51.66,
+      51.66,
+      51.66,
+      51.66,
+      51.66,
+      51.66,
+      51.66,
+      51.66,
+      51.66,
+      51.66,
+      51.66,
+      51.66,
+      null,
+      null
+     ]
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LHT preheater",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3.0,
+      3.0
+     ]
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 30",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 30 T_C",
+   "reference": 87.32,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 87.18383844295704,
+   "diff": -0.13616155704295352
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 30",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 30 T_F",
+   "reference": 62.46,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 62.31750197302284,
+   "diff": -0.14249802697715808
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 30",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 30 m_LT",
+   "reference": 52.09,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 52.21552107491799,
+   "diff": 0.1255210749179838
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 35",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 35 T_C",
+   "reference": 88.05,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 87.94516526355824,
+   "diff": -0.10483473644175945
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 35",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 35 T_F",
+   "reference": 61.64,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 61.4700993779735,
+   "diff": -0.16990062202650336
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 35",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 35 m_LT",
+   "reference": 54.3,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 54.583716810638926,
+   "diff": 0.2837168106389285
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 40",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 40 T_C",
+   "reference": 88.83,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 88.70636853257969,
+   "diff": -0.12363146742031006
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 40",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 40 T_F",
+   "reference": 60.7,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 60.51972475757486,
+   "diff": -0.18027524242513948
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 40",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 40 m_LT",
+   "reference": 56.72,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 56.95191254635771,
+   "diff": 0.2319125463577123
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 45",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 45 T_C",
+   "reference": 89.65,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 89.46744618792525,
+   "diff": -0.18255381207475807
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 45",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 45 T_F",
+   "reference": 59.59,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 59.44639858461471,
+   "diff": -0.14360141538529092
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 45",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 45 m_LT",
+   "reference": 59.35,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 59.32010828207757,
+   "diff": -0.029891717922431837
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 50",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 50 T_C",
+   "reference": 90.47,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 90.22839626634976,
+   "diff": -0.24160373365023702
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 50",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 50 T_F",
+   "reference": 58.32,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 58.22461625417952,
+   "diff": -0.09538374582047737
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 50",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 50 m_LT",
+   "reference": 61.8,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 61.688304017797776,
+   "diff": -0.11169598220222099
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 55",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 55 T_C",
+   "reference": 91.25,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 90.98921672377048,
+   "diff": -0.26078327622951747
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 55",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 55 T_F",
+   "reference": 56.89,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 56.82129686277062,
+   "diff": -0.06870313722937738
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 55",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 55 m_LT",
+   "reference": 64.3,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 64.05649975351855,
+   "diff": -0.24350024648144597
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 60",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 60 T_C",
+   "reference": 92.07,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "The curve is 0.4 K above the 92.95 degC of Table 3 at the design mass flow. The model starts from Table 3.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 91.74990563372648,
+   "diff": -0.3200943662735085
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 60",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 60 T_F",
+   "reference": 55.25,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 55.19274517919689,
+   "diff": -0.057254820803109396
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 60",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 60 m_LT",
+   "reference": 66.76,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "Fig. 6 was calculated with the property library StanMix, TESPy uses the equation of state of Akasaka et al. (2015). The liquid heat capacity of R245fa is 2.7 % lower in StanMix according to the paper.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 66.42469548923776,
+   "diff": -0.3353045107622421
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 65",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 65 T_C",
+   "reference": 92.89,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "The curve is 0.4 K above the 92.95 degC of Table 3 at the design mass flow. The model starts from Table 3.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 92.51046084876305,
+   "diff": -0.3795391512369548
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 65",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 65 T_F",
+   "reference": 53.28,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 53.28002491137738,
+   "diff": 2.491137738047655e-05
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 65",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 65 m_LT",
+   "reference": 69.26,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "Fig. 6 was calculated with the property library StanMix, TESPy uses the equation of state of Akasaka et al. (2015). The liquid heat capacity of R245fa is 2.7 % lower in StanMix according to the paper.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 68.79289122495791,
+   "diff": -0.46710877504209236
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 70",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 70 T_C",
+   "reference": 93.63,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "The curve is 0.4 K above the 92.95 degC of Table 3 at the design mass flow. The model starts from Table 3.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 93.27088033907694,
+   "diff": -0.35911966092305647
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 70",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 70 T_F",
+   "reference": 50.98,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 51.00168192465287,
+   "diff": 0.02168192465287433
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 70",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 70 m_LT",
+   "reference": 71.56,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "Fig. 6 was calculated with the property library StanMix, TESPy uses the equation of state of Akasaka et al. (2015). The liquid heat capacity of R245fa is 2.7 % lower in StanMix according to the paper.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 71.16108696067758,
+   "diff": -0.39891303932242295
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 75",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 75 T_C",
+   "reference": 94.41,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "The curve is 0.4 K above the 92.95 degC of Table 3 at the design mass flow. The model starts from Table 3.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 94.03116202320848,
+   "diff": -0.378837976791516
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 75",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 75 T_F",
+   "reference": 48.2,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 48.241861634663906,
+   "diff": 0.04186163466390269
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 75",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 75 m_LT",
+   "reference": 74.06,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "Fig. 6 was calculated with the property library StanMix, TESPy uses the equation of state of Akasaka et al. (2015). The liquid heat capacity of R245fa is 2.7 % lower in StanMix according to the paper.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 73.52928269639628,
+   "diff": -0.5307173036037227
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 78",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 78 T_C",
+   "reference": 94.82,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "The curve is 0.4 K above the 92.95 degC of Table 3 at the design mass flow. The model starts from Table 3.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 94.48726401419572,
+   "diff": -0.3327359858042769
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 78",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 78 T_F",
+   "reference": 46.27,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 46.28711191070204,
+   "diff": 0.01711191070203455
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 78",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 78 m_LT",
+   "reference": 75.29,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "Fig. 6 was calculated with the property library StanMix, TESPy uses the equation of state of Akasaka et al. (2015). The liquid heat capacity of R245fa is 2.7 % lower in StanMix according to the paper.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 74.95020013782741,
+   "diff": -0.3397998621725975
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 80",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 80 T_C",
+   "reference": 95.19,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "The curve is 0.4 K above the 92.95 degC of Table 3 at the design mass flow. The model starts from Table 3.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 94.79130376272894,
+   "diff": -0.39869623727105363
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 80",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 80 T_F",
+   "reference": 44.75,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 44.83002170251473,
+   "diff": 0.08002170251472762
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 80",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 80 m_LT",
+   "reference": 76.35,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "Fig. 6 was calculated with the property library StanMix, TESPy uses the equation of state of Akasaka et al. (2015). The liquid heat capacity of R245fa is 2.7 % lower in StanMix according to the paper.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 75.89747843211563,
+   "diff": -0.4525215678843608
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 85",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 85 T_C",
+   "reference": 95.1,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 95.28444808349553,
+   "diff": 0.1844480834955391
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 85",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 85 T_F",
+   "reference": 41.31,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "Fig. 6 was calculated with the property library StanMix, TESPy uses the equation of state of Akasaka et al. (2015). The liquid heat capacity of R245fa is 2.7 % lower in StanMix according to the paper.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 40.82205174060687,
+   "diff": -0.4879482593931357
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 85",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 85 m_LT",
+   "reference": 76.35,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "Fig. 6 was calculated with the property library StanMix, TESPy uses the equation of state of Akasaka et al. (2015). The liquid heat capacity of R245fa is 2.7 % lower in StanMix according to the paper.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 77.43408886267585,
+   "diff": 1.0840888626758556
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 90",
+    "quantity": "T_C"
+   },
+   "name": "fig6 m_LHT 90 T_C",
+   "reference": 95.1,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 95.28444808349548,
+   "diff": 0.18444808349548225
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 90",
+    "quantity": "T_F"
+   },
+   "name": "fig6 m_LHT 90 T_F",
+   "reference": 36.8,
+   "unit": "degC",
+   "source": "Fig. 6 (digitized)",
+   "note": "Fig. 6 was calculated with the property library StanMix, TESPy uses the equation of state of Akasaka et al. (2015). The liquid heat capacity of R245fa is 2.7 % lower in StanMix according to the paper.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 36.252918518602826,
+   "diff": -0.5470814813971714
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "m_LHT 90",
+    "quantity": "m_LT"
+   },
+   "name": "fig6 m_LHT 90 m_LT",
+   "reference": 76.35,
+   "unit": "kg/s",
+   "source": "Fig. 6 (digitized)",
+   "note": "Fig. 6 was calculated with the property library StanMix, TESPy uses the equation of state of Akasaka et al. (2015). The liquid heat capacity of R245fa is 2.7 % lower in StanMix according to the paper.",
+   "atol": 0.3,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 77.4340888626758,
+   "diff": 1.0840888626757987
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:36:35+00:00"
+}

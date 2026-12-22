@@ -1,0 +1,363 @@
+{
+ "name": "ptes_guan_hpr",
+ "family": "ptes",
+ "title": "High first-stage discharging pressure ratio (HPR)",
+ "source": "J. Guan, W. Han, Q. Liu, D. Han, F. Jiao (2026), Thermo-economic analysis of a Brayton-based pumped thermal energy storage system featuring dual-temperature heat storage, Applied Thermal Engineering 303, 132397, doi:10.1016/j.applthermaleng.2026.132397",
+ "notes": [
+  "The paper does not print the salt properties. TESPy uses the correlations of Zavoico (2001) for solar salt.",
+  "The temperature difference at the hot end of heat exchanger HEX 2 is only printed for the efficiency optimum (OPT). Here it is assumed to be the minimum temperature difference of 10 K.",
+  "The round trip efficiency is 40.27 % instead of 39.20 %, the cause is unknown. A temperature difference of 27 K at the hot end of HEX 2 would give the printed value."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 19,
+  "connections": 26,
+  "variables": 24
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "HeatExchanger",
+     "label": "HEX 1",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HEX 1",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HEX 2",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HEX 2",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HEX 2",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "HEX 3",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HEX 4",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HEX 4",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HEX 4",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HEX 4",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HEX 5",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HEX 5",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HEX 5",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "HEX 6",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor 1",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 6.5,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor 1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor 2",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor 2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor 3",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.5,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor 3",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "expander 1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "expander 2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Air 1"
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "T",
+     "unit": "K",
+     "description": "temperature of the fluid",
+     "value": 298.15,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Air 1"
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "T",
+     "unit": "",
+     "description": "equation for linear relationship between two temperature values",
+     "value": null,
+     "text": "1 · 6 + 0"
+    },
+    {
+     "class": "PowerConnection",
+     "label": "e_discharge",
+     "parameter": "E",
+     "unit": "kW",
+     "description": "energy flow (system variable)",
+     "value": 10000.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "salt_hot",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "salt_hot",
+     "parameter": "T",
+     "unit": "K",
+     "description": "temperature of the fluid",
+     "value": 833.15,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "salt_hot",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "salt 1"
+    },
+    {
+     "class": "Connection",
+     "label": "water_hot",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "water storage pressure",
+     "parameter": "margin",
+     "unit": "",
+     "description": "",
+     "value": 1.05,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "performance",
+    "case": "hpr",
+    "item": "system",
+    "quantity": "RTE"
+   },
+   "name": "performance hpr system RTE",
+   "reference": 39.2,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 40.27475289779217,
+   "diff": 1.074752897792166
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:36:36+00:00"
+}

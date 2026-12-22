@@ -1,0 +1,408 @@
+{
+ "name": "trigen_chiller_florides",
+ "family": "trigeneration",
+ "title": "Absorption chiller of Florides et al.",
+ "source": "C. Schifflechner, L. Kuhnert, L. Irrgang, F. Dawo, F. Kaufmann, C. Wieland, H. Spliethoff (2023), Geothermal trigeneration systems with Organic Rankine Cycles: Evaluation of different plant configurations considering part load behaviour, Renewable Energy 207, 218-233, doi:10.1016/j.renene.2023.02.042",
+ "notes": [
+  "The properties of the lithium bromide solution (LiBr-water) are calculated after Patek and Klomfar.",
+  "The case has the inputs of Table A1, which describe the chiller of Florides et al. (2003). Two sets of values are compared: the ones of Florides et al. and the ones of the paper's own model (Table A2).",
+  "The evaporator heat, the condenser heat and the pump work of the paper's own model are 0.5 to 0.6 % higher than here. The cause is unknown.",
+  "Table A2 prints the absorber heat of the paper's model as -15.56 kW and its deviation from Florides et al. as 0.4 %. This deviation belongs to -13.56 kW, which is compared. It also prints the pump work in kW, the value is in W.",
+  "The COP is not compared, because it is the ratio of the evaporator heat and the desorber heat, which is an input."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 12,
+  "connections": 15,
+  "variables": 20
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "chiller condenser",
+     "parameter": "dp",
+     "unit": "Pa",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "chiller evaporator",
+     "parameter": "dp",
+     "unit": "Pa",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatedDesorber",
+     "label": "desorber",
+     "parameter": "Q",
+     "unit": "kW",
+     "description": "heat transferred from the hot side",
+     "value": -14.2,
+     "text": ""
+    },
+    {
+     "class": "HeatedDesorber",
+     "label": "desorber",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "upper terminal temperature difference",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "HeatedDesorber",
+     "label": "desorber",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "lower terminal temperature difference",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "HeatedDesorber",
+     "label": "desorber",
+     "parameter": "dp2",
+     "unit": "Pa",
+     "description": "heat transfer fluid side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "refrigerant heat exchanger",
+     "parameter": "dp1",
+     "unit": "Pa",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "refrigerant heat exchanger",
+     "parameter": "dp2",
+     "unit": "Pa",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "refrigerant heat exchanger",
+     "parameter": "eff_cold",
+     "unit": "",
+     "description": "heat exchanger effectiveness for cold side",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "solution heat exchanger",
+     "parameter": "dp1",
+     "unit": "Pa",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "solution heat exchanger",
+     "parameter": "dp2",
+     "unit": "Pa",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "solution pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "ac 1",
+     "parameter": "fluid_balance",
+     "unit": "",
+     "description": "apply an equation which closes the fluid balance with at least two unknown fluid mass fractions",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "ac 1 absorber",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 34.9,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "ac 3",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 85.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "ac 3",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "H2O 1"
+    },
+    {
+     "class": "Connection",
+     "label": "ac 4",
+     "parameter": "p",
+     "unit": "kPa",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 9.66,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "ac 4",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 44.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "ac 6",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 6.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "ac 6",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "ac 7",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 90.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "heating in",
+     "parameter": "p",
+     "unit": "kPa",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 2000.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "heating in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "solution heat exchanger effectiveness",
+     "parameter": "eta",
+     "unit": "",
+     "description": "",
+     "value": 0.522,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "Florides",
+    "case": "validation",
+    "item": "Q_absorber",
+    "quantity": "Q"
+   },
+   "name": "Florides validation Q_absorber Q",
+   "reference": -13.42,
+   "unit": "kW",
+   "source": "Florides et al., Table 3",
+   "note": "In the cycle of Florides et al. (2003), 2.5 % of the refrigerant leave the evaporator as liquid and enter the absorber. Table A1 does not include this. Table A2 reprints the value as -13.51 kW.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": -13.56660512221863,
+   "diff": -0.14660512221863087
+  },
+  {
+   "key": {
+    "table": "Florides",
+    "case": "validation",
+    "item": "Q_condenser",
+    "quantity": "Q"
+   },
+   "name": "Florides validation Q_condenser Q",
+   "reference": -10.78,
+   "unit": "kW",
+   "source": "Table A2",
+   "note": "In the cycle of Florides et al. (2003), 2.5 % of the refrigerant leave the evaporator as liquid, and the vapor enters the condenser with 2628 kJ/kg instead of 2659 kJ/kg. Table A1 does not include the carryover.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": -10.659808706392113,
+   "diff": 0.1201912936078866
+  },
+  {
+   "key": {
+    "table": "Florides",
+    "case": "validation",
+    "item": "Q_evaporator",
+    "quantity": "Q"
+   },
+   "name": "Florides validation Q_evaporator Q",
+   "reference": 10.0,
+   "unit": "kW",
+   "source": "Table A2",
+   "note": "The desorber heat is an input and printed as 14.2 kW. Its rounding of 0.05 kW changes this value by 0.035 kW.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 10.026126623329697,
+   "diff": 0.02612662332969684
+  },
+  {
+   "key": {
+    "table": "Florides",
+    "case": "validation",
+    "item": "W_pump",
+    "quantity": "W"
+   },
+   "name": "Florides validation W_pump W",
+   "reference": 0.29,
+   "unit": "W",
+   "source": "Table A2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 0.2872052825431619,
+   "diff": -0.0027947174568380695
+  },
+  {
+   "key": {
+    "table": "paper",
+    "case": "validation",
+    "item": "Q_absorber",
+    "quantity": "Q"
+   },
+   "name": "paper validation Q_absorber Q",
+   "reference": -13.56,
+   "unit": "kW",
+   "source": "Table A2",
+   "note": "The desorber heat is an input and printed as 14.2 kW. Its rounding of 0.05 kW changes this value by 0.048 kW.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": -13.56660512221863,
+   "diff": -0.006605122218630299
+  },
+  {
+   "key": {
+    "table": "paper",
+    "case": "validation",
+    "item": "Q_condenser",
+    "quantity": "Q"
+   },
+   "name": "paper validation Q_condenser Q",
+   "reference": -10.72,
+   "unit": "kW",
+   "source": "Table A2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": -10.659808706392113,
+   "diff": 0.060191293607887886
+  },
+  {
+   "key": {
+    "table": "paper",
+    "case": "validation",
+    "item": "Q_evaporator",
+    "quantity": "Q"
+   },
+   "name": "paper validation Q_evaporator Q",
+   "reference": 10.08,
+   "unit": "kW",
+   "source": "Table A2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 10.026126623329697,
+   "diff": -0.05387337667030323
+  },
+  {
+   "key": {
+    "table": "paper",
+    "case": "validation",
+    "item": "W_pump",
+    "quantity": "W"
+   },
+   "name": "paper validation W_pump W",
+   "reference": 0.289,
+   "unit": "W",
+   "source": "Table A2",
+   "note": "",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 0.2872052825431619,
+   "diff": -0.0017947174568380686
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:37:16+00:00"
+}

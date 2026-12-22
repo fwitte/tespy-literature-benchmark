@@ -1,0 +1,430 @@
+{
+ "name": "hp21_c1a",
+ "family": "heat_pumps",
+ "title": "C1A: one one-stage unit",
+ "source": "Jørgensen, Ommen, Elmegaard (2021), Quantification and comparison of COP improvement approaches for large-scale ammonia heat pump systems, Int. J. Refrigeration 129, 301-316, doi:10.1016/j.ijrefrig.2021.04.016",
+ "notes": [
+  "The paper does not state a motor efficiency. The value of 0.98 is taken from the EES code of the authors, without it the COP would be 2 % higher."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 21,
+  "connections": 27,
+  "variables": 19
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "hp1 compressor_compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.71,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "hp1 compressor_heat loss",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "hp1 compressor_motor",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.98,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 cond",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 2.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 cond",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 cond",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 dshh",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 dshh",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 evaporator_evaporator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 2.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 evaporator_evaporator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 sc",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 2.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 sc",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 sc",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "hp1 superheater",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 cond_in",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 cond_out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 evaporator_evaporator out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 sc_out",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "NH3 1"
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 suction",
+     "parameter": "td_dew",
+     "unit": "Δ°C",
+     "description": "superheating temperature difference to dew line temperature",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "src_hp1_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "src_in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "src_in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "src_in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "w_hp1_dshh",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 80.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w_in",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 11.941694274248901,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w_in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w_in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 50.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w_in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hp1 compressor heat loss",
+     "parameter": "f_loss",
+     "unit": "",
+     "description": "",
+     "value": 0.1,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "kpi",
+    "unit": "0",
+    "item": "plant",
+    "quantity": "COP"
+   },
+   "name": "kpi plant COP",
+   "reference": 2.98,
+   "unit": "-",
+   "source": "Table 3",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 2.979133653583116,
+   "diff": -0.0008663464168838786
+  },
+  {
+   "key": {
+    "table": "refrigerant",
+    "unit": "1",
+    "item": "cond_in",
+    "quantity": "T"
+   },
+   "name": "refrigerant 1 cond_in T",
+   "reference": 74.0,
+   "unit": "degC",
+   "source": "Fig. A1",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 73.9644699266633,
+   "diff": -0.03553007333670166
+  },
+  {
+   "key": {
+    "table": "refrigerant",
+    "unit": "1",
+    "item": "cond_in",
+    "quantity": "p"
+   },
+   "name": "refrigerant 1 cond_in p",
+   "reference": 36.2,
+   "unit": "bar",
+   "source": "Fig. A1",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 36.24588462883984,
+   "diff": 0.04588462883983624
+  },
+  {
+   "key": {
+    "table": "refrigerant",
+    "unit": "1",
+    "item": "dis",
+    "quantity": "T"
+   },
+   "name": "refrigerant 1 dis T",
+   "reference": 201.9,
+   "unit": "degC",
+   "source": "Fig. A1",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 201.8668549695696,
+   "diff": -0.033145030430404177
+  },
+  {
+   "key": {
+    "table": "refrigerant",
+    "unit": "1",
+    "item": "evap_in",
+    "quantity": "p"
+   },
+   "name": "refrigerant 1 evap_in p",
+   "reference": 4.4,
+   "unit": "bar",
+   "source": "Fig. A1",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 4.373322545388939,
+   "diff": -0.02667745461106108
+  },
+  {
+   "key": {
+    "table": "water",
+    "unit": "1",
+    "item": "cond",
+    "quantity": "T"
+   },
+   "name": "water 1 cond T",
+   "reference": 71.8,
+   "unit": "degC",
+   "source": "Fig. A1",
+   "note": "These values of Fig. A1 do not fit together in our calculation: with the printed condensation temperature of 74.0 degC and the pinch of 2.5 K the water leaves the condenser at 71.5 degC.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 71.46446992666495,
+   "diff": -0.33553007333505036
+  },
+  {
+   "key": {
+    "table": "water",
+    "unit": "1",
+    "item": "sc",
+    "quantity": "T"
+   },
+   "name": "water 1 sc T",
+   "reference": 52.4,
+   "unit": "degC",
+   "source": "Fig. A1",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 52.374505305122796,
+   "diff": -0.025494694877203017
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:35:08+00:00"
+}

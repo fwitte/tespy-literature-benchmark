@@ -1,0 +1,692 @@
+{
+ "name": "hp21_c3a_opt_load",
+ "family": "heat_pumps",
+ "title": "C3A at the optimal load shares",
+ "source": "Jørgensen, Ommen, Elmegaard (2021), Quantification and comparison of COP improvement approaches for large-scale ammonia heat pump systems, Int. J. Refrigeration 129, 301-316, doi:10.1016/j.ijrefrig.2021.04.016",
+ "notes": [],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 51,
+  "connections": 75,
+  "variables": 55
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "hp1 compressor_compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.71,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "hp1 compressor_heat loss",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "hp1 compressor_motor",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.98,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 cond",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 2.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 cond",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 cond",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 dshh",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 dshh",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 evaporator_evaporator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 2.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 evaporator_evaporator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 sc",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 2.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 sc",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 sc",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "hp1 superheater",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "hp2 compressor_compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.71,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "hp2 compressor_heat loss",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "hp2 compressor_motor",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.98,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 cond",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 2.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 cond",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 cond",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 dshh",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 dshh",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 evaporator_evaporator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 2.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 evaporator_evaporator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 sc",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 2.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 sc",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 sc",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "hp2 superheater",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "hp3 compressor_compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.71,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "hp3 compressor_heat loss",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "hp3 compressor_motor",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.98,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp3 cond",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 2.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp3 cond",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp3 cond",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp3 dshh",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp3 dshh",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp3 evaporator_evaporator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 2.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp3 evaporator_evaporator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp3 sc",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 2.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp3 sc",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp3 sc",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "hp3 superheater",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 cond_in",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 cond_out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 evaporator_evaporator out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 sc_out",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "NH3 1"
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 suction",
+     "parameter": "td_dew",
+     "unit": "Δ°C",
+     "description": "superheating temperature difference to dew line temperature",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 cond_in",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 cond_out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 evaporator_evaporator out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 sc_out",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "NH3 1"
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 suction",
+     "parameter": "td_dew",
+     "unit": "Δ°C",
+     "description": "superheating temperature difference to dew line temperature",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp3 cond_in",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp3 cond_out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp3 evaporator_evaporator out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp3 sc_out",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "NH3 1"
+    },
+    {
+     "class": "Connection",
+     "label": "hp3 suction",
+     "parameter": "td_dew",
+     "unit": "Δ°C",
+     "description": "superheating temperature difference to dew line temperature",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "src_hp1_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "src_in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "src_in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "src_in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "w_hp1_dshh",
+     "parameter": "h",
+     "unit": "kJ/kg",
+     "description": "mass specific enthalpy of the fluid (system variable)",
+     "value": 248.70147630410182,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w_hp2_dshh",
+     "parameter": "h",
+     "unit": "kJ/kg",
+     "description": "mass specific enthalpy of the fluid (system variable)",
+     "value": 286.3845713210611,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w_hp3_dshh",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 80.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w_in",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 11.941694274248901,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w_in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w_in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 50.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w_in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hp1 compressor heat loss",
+     "parameter": "f_loss",
+     "unit": "",
+     "description": "",
+     "value": 0.1,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hp2 compressor heat loss",
+     "parameter": "f_loss",
+     "unit": "",
+     "description": "",
+     "value": 0.1,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hp3 compressor heat loss",
+     "parameter": "f_loss",
+     "unit": "",
+     "description": "",
+     "value": 0.1,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "optimum",
+    "unit": "0",
+    "item": "plant",
+    "quantity": "COP"
+   },
+   "name": "optimum plant COP",
+   "reference": 3.11,
+   "unit": "-",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 3.1052032466552957,
+   "diff": -0.0047967533447041966
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:35:26+00:00"
+}

@@ -1,0 +1,276 @@
+{
+ "name": "sco2_dyreby_optimal_40",
+ "family": "sco2_recompression",
+ "title": "Optimised recompression cycle, 40 °C and 90 bar",
+ "source": "J. J. Dyreby (2014), Modeling the Supercritical Carbon Dioxide Brayton Cycle with Recompression, PhD thesis, University of Wisconsin-Madison",
+ "notes": [
+  "The thesis uses its own property library, which is fitted to the Span-Wagner equation of state, TESPy uses CoolProp.",
+  "Turbine nozzle areas, rotor diameters and shaft speeds are not compared.",
+  "The off-design results of the thesis are only available as plots and are not modelled."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 10,
+  "connections": 13,
+  "variables": 11
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.89,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "high temperature recuperator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "high temperature recuperator",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "low temperature recuperator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "low temperature recuperator",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "precooler",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "primary heat exchanger",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "recompressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.89,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.93,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "compressor_in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 90.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "compressor_in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 40.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "compressor_in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CO2 1"
+    },
+    {
+     "class": "Connection",
+     "label": "compressor_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 250.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "recompressor_in",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.3266 · lt_hot_out + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "turbine_in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 550.0,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "low temperature recuperator conductance",
+     "parameter": "UA",
+     "unit": "",
+     "description": "",
+     "value": 1590000.0,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "high temperature recuperator conductance",
+     "parameter": "UA",
+     "unit": "",
+     "description": "",
+     "value": 1410000.0,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "net power",
+     "parameter": "P",
+     "unit": "",
+     "description": "",
+     "value": 10000000.0,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "design",
+    "design": "optimal_40",
+    "item": "cycle",
+    "quantity": "dT_min_LT"
+   },
+   "name": "design optimal_40 cycle dT_min_LT",
+   "reference": 7.2,
+   "unit": "K",
+   "source": "Table 6.2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 7.222680413270268,
+   "diff": 0.02268041327026804
+  },
+  {
+   "key": {
+    "table": "design",
+    "design": "optimal_40",
+    "item": "cycle",
+    "quantity": "dT_min_HT"
+   },
+   "name": "design optimal_40 cycle dT_min_HT",
+   "reference": 7.7,
+   "unit": "K",
+   "source": "Table 6.2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 7.695860573043603,
+   "diff": -0.004139426956396797
+  },
+  {
+   "key": {
+    "table": "design",
+    "design": "optimal_40",
+    "item": "cycle",
+    "quantity": "m_turbine"
+   },
+   "name": "design optimal_40 cycle m_turbine",
+   "reference": 114.5,
+   "unit": "kg/s",
+   "source": "Table 6.2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 114.47411807062385,
+   "diff": -0.025881929376154744
+  },
+  {
+   "key": {
+    "table": "design",
+    "design": "optimal_40",
+    "item": "cycle",
+    "quantity": "eta_thermal"
+   },
+   "name": "design optimal_40 cycle eta_thermal",
+   "reference": 45.0,
+   "unit": "%",
+   "source": "Table 6.2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 44.99868471548308,
+   "diff": -0.001315284516920201
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:37:04+00:00"
+}

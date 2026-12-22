@@ -1,0 +1,1240 @@
+{
+ "name": "segs_lippke_design",
+ "family": "segs",
+ "title": "Design case VP4, 100 % solar load",
+ "source": "F. Lippke (1995), Simulation of the Part-Load Behavior of a 30 MWe SEGS Plant, Sandia National Laboratories, SAND95-1293, doi:10.2172/95571",
+ "notes": [
+  "The values are labels of scanned figures. VP is the operating point of the report, HP and LP are high and low pressure, extractions are counted in flow direction.",
+  "The code of the report (EASY) uses other steam properties than TESPy (IAPWS-95). At the main steam state the printed enthalpy is 1.9 to 2.6 kJ/kg higher than IAPWS-95, which is 0.5 to 0.7 K, at the first HP extraction 1.0 to 1.4 kJ/kg lower.",
+  "The report does not describe some parts, the model assumes: a steam generator with two zones and one heat transfer coefficient, one effective efficiency per pump that follows from the states of Fig. 4, an oil enthalpy fitted to the labels of the figures, no pressure drop of the oil and no mechanical losses.",
+  "UA is the heat transfer capability, duty divided by the logarithmic mean of the temperature differences at both ends. For four heat exchangers the values of Table 3 and Fig. 4 do not fit together in our calculation."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 51,
+  "connections": 67,
+  "variables": 42
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "HeatExchanger",
+     "label": "boiler",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "boiler",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "condenser",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "condenser",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "hp turbine 1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8376,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "hp turbine 2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8463,
+     "text": ""
+    },
+    {
+     "class": "Valve",
+     "label": "hp valve",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "lp turbine 1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8623,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "lp turbine 2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.917,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "lp turbine 3",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9352,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "lp turbine 4",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "lp turbine 5",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.6445,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "oil preheater",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "reheater",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "superheater",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "boiler_out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "condensate",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "condensate_pump_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 14.76,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "condensate_pump_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 42.67,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling_water_in",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 1119.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling_water_in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling_water_in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.5,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling_water_in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "exhaust",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.08,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "feed_pump_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 125.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "feed_pump_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 171.4,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "feedwater",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "hot_reheat",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 17.1,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hot_reheat",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 371.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp_drain_1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 179.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp_drain_1",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp_drain_2",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 213.6,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp_drain_2",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp_exhaust",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 18.58,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp_preheater_1_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 112.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp_preheater_1_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 203.6,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp_preheater_2_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 103.6,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp_preheater_2_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 234.8,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp_turbine_1_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 33.61,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "htf_in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 12.8,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "htf_in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 391.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "htf_in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "htf 1"
+    },
+    {
+     "class": "Connection",
+     "label": "htf_preheater_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 297.8,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "htf_reheater_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 260.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "leak_1",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 0.16,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "leak_2",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 0.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_drain_1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 52.87,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_drain_1",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_drain_2",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 74.74,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_drain_2",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_drain_3",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 105.1,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_drain_3",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_preheater_1_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_preheater_1_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 64.72,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_preheater_2_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 8.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_preheater_2_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 95.11,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_preheater_3_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 126.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_turbine_1_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 7.977,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_turbine_2_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 2.728,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_turbine_3_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.9625,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "lp_turbine_4_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.2868,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "main_steam",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 38.8,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "main_steam",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 100.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "main_steam",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 371.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "preheater_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 103.4,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "preheater_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 250.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "tank_hot_throttled",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 7.4,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "tank_out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "hp_bleed_1",
+    "quantity": "m"
+   },
+   "name": "stream VP4 hp_bleed_1 m",
+   "reference": 2.9,
+   "unit": "kg/s",
+   "source": "Fig. 4",
+   "note": "Fig. 4 and Table 3 of the report differ by up to 0.14 % in the large and 0.07 kg/s in the small flows, the model uses the values of the figure",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 2.908362573995925,
+   "diff": 0.008362573995924993
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "hp_bleed_2",
+    "quantity": "m"
+   },
+   "name": "stream VP4 hp_bleed_2 m",
+   "reference": 2.58,
+   "unit": "kg/s",
+   "source": "Fig. 4",
+   "note": "Fig. 4 and Table 3 of the report differ by up to 0.14 % in the large and 0.07 kg/s in the small flows, the model uses the values of the figure",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 2.5726462561005596,
+   "diff": -0.007353743899440435
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "lp_bleed_1",
+    "quantity": "m"
+   },
+   "name": "stream VP4 lp_bleed_1 m",
+   "reference": 2.1,
+   "unit": "kg/s",
+   "source": "Fig. 4",
+   "note": "Fig. 4 and Table 3 of the report differ by up to 0.14 % in the large and 0.07 kg/s in the small flows, the model uses the values of the figure",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 2.061431593025647,
+   "diff": -0.03856840697435304
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "lp_bleed_2",
+    "quantity": "m"
+   },
+   "name": "stream VP4 lp_bleed_2 m",
+   "reference": 1.76,
+   "unit": "kg/s",
+   "source": "Fig. 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 1.7613368910414398,
+   "diff": 0.0013368910414397472
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "lp_bleed_3",
+    "quantity": "m"
+   },
+   "name": "stream VP4 lp_bleed_3 m",
+   "reference": 1.61,
+   "unit": "kg/s",
+   "source": "Fig. 4",
+   "note": "Fig. 4 and Table 3 of the report differ by up to 0.14 % in the large and 0.07 kg/s in the small flows, the model uses the values of the figure",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 1.616888348997977,
+   "diff": 0.006888348997976967
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "lp_bleed_4",
+    "quantity": "m"
+   },
+   "name": "stream VP4 lp_bleed_4 m",
+   "reference": 0.74,
+   "unit": "kg/s",
+   "source": "Fig. 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.7388514723216845,
+   "diff": -0.0011485276783155252
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "exhaust",
+    "quantity": "m"
+   },
+   "name": "stream VP4 exhaust m",
+   "reference": 26.65,
+   "unit": "kg/s",
+   "source": "Fig. 4",
+   "note": "Fig. 4 and Table 3 of the report differ by up to 0.14 % in the large and 0.07 kg/s in the small flows, the model uses the values of the figure",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 26.68048286451677,
+   "diff": 0.03048286451677029
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "condensate",
+    "quantity": "m"
+   },
+   "name": "stream VP4 condensate m",
+   "reference": 31.06,
+   "unit": "kg/s",
+   "source": "Fig. 4",
+   "note": "Fig. 4 and Table 3 of the report differ by up to 0.14 % in the large and 0.07 kg/s in the small flows, the model uses the values of the figure",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 31.09755957687787,
+   "diff": 0.03755957687787159
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "htf_superheater_out",
+    "quantity": "m"
+   },
+   "name": "stream VP4 htf_superheater_out m",
+   "reference": 316.63,
+   "unit": "kg/s",
+   "source": "Fig. 4",
+   "note": "Fig. 4 and Table 3 of the report differ by up to 0.14 % in the large and 0.07 kg/s in the small flows, the model uses the values of the figure",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 316.3909200531746,
+   "diff": -0.23907994682537037
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "htf_reheater_out",
+    "quantity": "m"
+   },
+   "name": "stream VP4 htf_reheater_out m",
+   "reference": 47.96,
+   "unit": "kg/s",
+   "source": "Fig. 4",
+   "note": "Fig. 4 and Table 3 of the report differ by up to 0.14 % in the large and 0.07 kg/s in the small flows, the model uses the values of the figure",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 48.094674847009244,
+   "diff": 0.1346748470092436
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "boiler_out",
+    "quantity": "T"
+   },
+   "name": "stream VP4 boiler_out T",
+   "reference": 313.4,
+   "unit": "degC",
+   "source": "Fig. 4",
+   "note": "steam properties: the code of the report gives up to 2.6 kJ/kg (0.7 K) more than IAPWS-95 at the main steam state",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 313.46405362572455,
+   "diff": 0.06405362572456852
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "hp_bleed_1",
+    "quantity": "T"
+   },
+   "name": "stream VP4 hp_bleed_1 T",
+   "reference": 241.6,
+   "unit": "degC",
+   "source": "Fig. 4",
+   "note": "steam properties: the code of the report gives 1.9 to 2.6 kJ/kg more than IAPWS-95 at the main steam state and 1.0 to 1.4 kJ/kg less at this extraction, together 0.8 to 1.2 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 240.74416397126913,
+   "diff": -0.8558360287308631
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "lp_bleed_1",
+    "quantity": "T"
+   },
+   "name": "stream VP4 lp_bleed_1 T",
+   "reference": 280.4,
+   "unit": "degC",
+   "source": "Fig. 4",
+   "note": "steam properties: the code of the report gives up to 2.6 kJ/kg (0.7 K) more than IAPWS-95 at the main steam state",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 280.22990367569935,
+   "diff": -0.17009632430062993
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "tank_steam",
+    "quantity": "T"
+   },
+   "name": "stream VP4 tank_steam T",
+   "reference": 280.0,
+   "unit": "degC",
+   "source": "Fig. 4",
+   "note": "steam properties: the code of the report gives up to 2.6 kJ/kg (0.7 K) more than IAPWS-95 at the main steam state",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 279.79922783796053,
+   "diff": -0.20077216203947046
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "lp_bleed_2",
+    "quantity": "T"
+   },
+   "name": "stream VP4 lp_bleed_2 T",
+   "reference": 166.8,
+   "unit": "degC",
+   "source": "Fig. 4",
+   "note": "steam properties: the code of the report gives up to 2.6 kJ/kg (0.7 K) more than IAPWS-95 at the main steam state",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 166.30984816165005,
+   "diff": -0.49015183834995923
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "lp_preheater_1_steam",
+    "quantity": "T"
+   },
+   "name": "stream VP4 lp_preheater_1_steam T",
+   "reference": 92.17,
+   "unit": "degC",
+   "source": "Fig. 4",
+   "note": "steam properties: the code of the report gives up to 2.6 kJ/kg (0.7 K) more than IAPWS-95 at the main steam state",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 92.45932028517183,
+   "diff": 0.28932028517182573
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "tank_out",
+    "quantity": "T"
+   },
+   "name": "stream VP4 tank_out T",
+   "reference": 167.2,
+   "unit": "degC",
+   "source": "Fig. 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 167.20020667132195,
+   "diff": 0.0002066713219619487
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "htf_superheater_out",
+    "quantity": "T"
+   },
+   "name": "stream VP4 htf_superheater_out T",
+   "reference": 378.6,
+   "unit": "degC",
+   "source": "Fig. 4",
+   "note": "steam properties: the code of the report gives up to 2.6 kJ/kg (0.7 K) more than IAPWS-95 at the main steam state",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 378.5217680954306,
+   "diff": -0.07823190456940665
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "htf_boiler_out",
+    "quantity": "T"
+   },
+   "name": "stream VP4 htf_boiler_out T",
+   "reference": 301.4,
+   "unit": "degC",
+   "source": "Fig. 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 301.4198749315449,
+   "diff": 0.01987493154490494
+  },
+  {
+   "key": {
+    "table": "stream",
+    "point": "VP4",
+    "item": "cooling_water_out",
+    "quantity": "T"
+   },
+   "name": "stream VP4 cooling_water_out T",
+   "reference": 38.0,
+   "unit": "degC",
+   "source": "Fig. 4",
+   "note": "These values of Fig. 4 do not fit together in our calculation: the condenser duty and the cooling water flow give 37.93 degC",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 37.943863408942036,
+   "diff": -0.05613659105796387
+  },
+  {
+   "key": {
+    "table": "power",
+    "point": "VP4",
+    "item": "turbine",
+    "quantity": "P_shaft"
+   },
+   "name": "power VP4 turbine P_shaft",
+   "reference": 36067.0,
+   "unit": "kW",
+   "source": "Fig. 4",
+   "note": "the stage powers of Table 3 add up to 36082.5 kW",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 36081.521902016975,
+   "diff": 14.521902016975218
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "point": "VP4",
+    "item": "oil_preheater",
+    "quantity": "UA"
+   },
+   "name": "heat_exchanger VP4 oil_preheater UA",
+   "reference": 48.8084,
+   "unit": "kW/K",
+   "source": "Table 3",
+   "note": "steam properties: the code of the report gives up to 2.6 kJ/kg (0.7 K) more than IAPWS-95 at the main steam state",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 48.827115793785815,
+   "diff": 0.018715793785816004
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "point": "VP4",
+    "item": "boiler",
+    "quantity": "UA"
+   },
+   "name": "heat_exchanger VP4 boiler UA",
+   "reference": 2699.1843,
+   "unit": "kW/K",
+   "source": "Table 3",
+   "note": "assumption of the model: two zones (preheating, evaporation) with one heat transfer coefficient, the report does not say how it evaluates the steam generator",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 2866.67744646887,
+   "diff": 167.49314646887024
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "point": "VP4",
+    "item": "superheater",
+    "quantity": "UA"
+   },
+   "name": "heat_exchanger VP4 superheater UA",
+   "reference": 282.2158,
+   "unit": "kW/K",
+   "source": "Table 3",
+   "note": "the values of Table 3 and Fig. 4 do not fit together in our calculation: the labels of Fig. 4 give 287.5 kW/K",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 287.68341864748334,
+   "diff": 5.467618647483334
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "point": "VP4",
+    "item": "reheater",
+    "quantity": "UA"
+   },
+   "name": "heat_exchanger VP4 reheater UA",
+   "reference": 478.9268,
+   "unit": "kW/K",
+   "source": "Table 3",
+   "note": "steam properties: the code of the report gives up to 2.6 kJ/kg (0.7 K) more than IAPWS-95 at the main steam state",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 481.1268074348617,
+   "diff": 2.200007434861675
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "point": "VP4",
+    "item": "hp_preheater_1",
+    "quantity": "UA"
+   },
+   "name": "heat_exchanger VP4 hp_preheater_1 UA",
+   "reference": 839.8529,
+   "unit": "kW/K",
+   "source": "Table 3",
+   "note": "the values of Table 3 and Fig. 4 do not fit together in our calculation: the labels of Fig. 4 give 855.1 kW/K",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 854.4229160256152,
+   "diff": 14.570016025615246
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "point": "VP4",
+    "item": "hp_preheater_2",
+    "quantity": "UA"
+   },
+   "name": "heat_exchanger VP4 hp_preheater_2 UA",
+   "reference": 663.1151,
+   "unit": "kW/K",
+   "source": "Table 3",
+   "note": "steam properties: extraction 1 is 0.9 K colder than in Fig. 4, which reduces the temperature difference at the hot end from 6.8 to 5.9 K",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 705.2545819446582,
+   "diff": 42.1394819446582
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "point": "VP4",
+    "item": "lp_preheater_1",
+    "quantity": "UA"
+   },
+   "name": "heat_exchanger VP4 lp_preheater_1 UA",
+   "reference": 456.7598,
+   "unit": "kW/K",
+   "source": "Table 3",
+   "note": "the values of Table 3 and Fig. 4 do not fit together in our calculation: the labels of Fig. 4 give 462.3 kW/K",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 464.1673661471619,
+   "diff": 7.407566147161901
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "point": "VP4",
+    "item": "lp_preheater_2",
+    "quantity": "UA"
+   },
+   "name": "heat_exchanger VP4 lp_preheater_2 UA",
+   "reference": 642.3171,
+   "unit": "kW/K",
+   "source": "Table 3",
+   "note": "steam properties: the code of the report gives up to 2.6 kJ/kg (0.7 K) more than IAPWS-95 at the main steam state",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 644.4032369834464,
+   "diff": 2.0861369834464085
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "point": "VP4",
+    "item": "lp_preheater_3",
+    "quantity": "UA"
+   },
+   "name": "heat_exchanger VP4 lp_preheater_3 UA",
+   "reference": 191.7188,
+   "unit": "kW/K",
+   "source": "Table 3",
+   "note": "steam properties: the code of the report gives up to 2.6 kJ/kg (0.7 K) more than IAPWS-95 at the main steam state",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 193.0729844474811,
+   "diff": 1.354184447481117
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "point": "VP4",
+    "item": "condenser",
+    "quantity": "UA"
+   },
+   "name": "heat_exchanger VP4 condenser UA",
+   "reference": 7418.6914,
+   "unit": "kW/K",
+   "source": "Table 3",
+   "note": "the values of Table 3 and Fig. 4 do not fit together in our calculation: the labels of Fig. 4 give 7040 to 7080 kW/K",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 7026.059202488806,
+   "diff": -392.63219751119414
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:37:09+00:00"
+}

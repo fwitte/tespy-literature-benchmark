@@ -1,0 +1,486 @@
+{
+ "name": "cgam_design",
+ "family": "cgam",
+ "title": "Design point against Ebsilon Professional",
+ "source": "F. Witte, K. Shawky, M. Hofmann (2022), CGAM-Model-Exergy-in-TESPy, doi:10.5281/zenodo.6592257, and M. Hofmann, F. Witte, K. Shawky, I. Tuschy, G. Tsatsaronis (2022), TESPy: The implementation and validation of the chemical exergy, Proceedings of ECOS 2022, 257-268, doi:10.14279/depositonce-20664, plant data of A. Bejan, G. Tsatsaronis, M. Moran (1996), Thermal Design and Optimization, Wiley",
+ "notes": [
+  "The reference is the export of an Ebsilon model with the same inputs, printed with up to ten digits. The comparison therefore shows the difference of the property data: Ebsilon uses its own ideal gas data, TESPy ideal mixtures of CoolProp pure fluids."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 14,
+  "connections": 17,
+  "variables": 20
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "AC",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "AC",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.86,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "APH",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "APH",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.95,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet 0 to inlet 0 pressure ratio",
+     "value": 0.95,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "eta",
+     "unit": "",
+     "description": "heat dissipation ratio relative to thermal input",
+     "value": 0.98,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "EV",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.9746794344808963,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "EXP",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.86,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "PH",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.9746794344808963,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "PH",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CO2 0.000460853, H2O 0.0119478, N2 0.757616, O2 0.229976"
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 12.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CH4 1"
+    },
+    {
+     "class": "Connection",
+     "label": "11p",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.5,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "3",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 576.85,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "4",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 1246.85,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "8",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 14.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "8",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 20.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "8",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "8",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "H2O 1"
+    },
+    {
+     "class": "Connection",
+     "label": "8p",
+     "parameter": "td_bubble",
+     "unit": "Δ°C",
+     "description": "subcooling temperature difference to bubble line temperature",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "PowerConnection",
+     "label": "e3",
+     "parameter": "E",
+     "unit": "MW",
+     "description": "energy flow (system variable)",
+     "value": 30.0,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "states",
+    "item": "1",
+    "quantity": "m"
+   },
+   "name": "states 1 m",
+   "reference": 90.95607457,
+   "unit": "kg/s",
+   "source": "Ebsilon results (validation/ebsilon/cgam-ebsilon-results.csv)",
+   "note": "different ideal gas property data: between the states of the Ebsilon table the enthalpy differences of CoolProp deviate by up to 0.14 %",
+   "atol": 5e-09,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 90.9394564557502,
+   "diff": -0.016618114249794758
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "10",
+    "quantity": "m"
+   },
+   "name": "states 10 m",
+   "reference": 1.644320438,
+   "unit": "kg/s",
+   "source": "Ebsilon results (validation/ebsilon/cgam-ebsilon-results.csv)",
+   "note": "different ideal gas property data: between the states of the Ebsilon table the enthalpy differences of CoolProp deviate by up to 0.14 %",
+   "atol": 5e-09,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 1.6466229597308775,
+   "diff": 0.002302521730877416
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "2",
+    "quantity": "T"
+   },
+   "name": "states 2 T",
+   "reference": 611.0017687,
+   "unit": "K",
+   "source": "Ebsilon results (validation/ebsilon/cgam-ebsilon-results.csv)",
+   "note": "different ideal gas property data: between the states of the Ebsilon table the enthalpy differences of CoolProp deviate by up to 0.14 %",
+   "atol": 5e-08,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 611.5052731852224,
+   "diff": 0.5035044852224928
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "5",
+    "quantity": "T"
+   },
+   "name": "states 5 T",
+   "reference": 1010.9922,
+   "unit": "K",
+   "source": "Ebsilon results (validation/ebsilon/cgam-ebsilon-results.csv)",
+   "note": "different ideal gas property data: between the states of the Ebsilon table the enthalpy differences of CoolProp deviate by up to 0.14 %",
+   "atol": 5e-08,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 1011.3288277229478,
+   "diff": 0.33662772294781007
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "6",
+    "quantity": "T"
+   },
+   "name": "states 6 T",
+   "reference": 794.2475402,
+   "unit": "K",
+   "source": "Ebsilon results (validation/ebsilon/cgam-ebsilon-results.csv)",
+   "note": "different ideal gas property data: between the states of the Ebsilon table the enthalpy differences of CoolProp deviate by up to 0.14 %",
+   "atol": 5e-08,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 794.8050287631064,
+   "diff": 0.5574885631064035
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "6p",
+    "quantity": "T"
+   },
+   "name": "states 6p T",
+   "reference": 532.4008782,
+   "unit": "K",
+   "source": "Ebsilon results (validation/ebsilon/cgam-ebsilon-results.csv)",
+   "note": "different ideal gas property data: between the states of the Ebsilon table the enthalpy differences of CoolProp deviate by up to 0.14 %",
+   "atol": 5e-08,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 532.8742601413768,
+   "diff": 0.47338194137682876
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "7",
+    "quantity": "T"
+   },
+   "name": "states 7 T",
+   "reference": 430.0422698,
+   "unit": "K",
+   "source": "Ebsilon results (validation/ebsilon/cgam-ebsilon-results.csv)",
+   "note": "different ideal gas property data: between the states of the Ebsilon table the enthalpy differences of CoolProp deviate by up to 0.14 %",
+   "atol": 5e-08,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 430.47373164372095,
+   "diff": 0.4314618437209674
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "7",
+    "quantity": "y_N2"
+   },
+   "name": "states 7 y_N2",
+   "reference": 0.75057,
+   "unit": "-",
+   "source": "Ebsilon results (validation/ebsilon/cgam-ebsilon-results.csv)",
+   "note": "follows from the 0.16 % higher fuel to air ratio",
+   "atol": 5e-06,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.7505317469715228,
+   "diff": -3.825302847715317e-05
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "7",
+    "quantity": "y_O2"
+   },
+   "name": "states 7 y_O2",
+   "reference": 0.13691,
+   "unit": "-",
+   "source": "Ebsilon results (validation/ebsilon/cgam-ebsilon-results.csv)",
+   "note": "follows from the 0.16 % higher fuel to air ratio",
+   "atol": 5e-06,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.13680689293299175,
+   "diff": -0.00010310706700825123
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "7",
+    "quantity": "y_CO2"
+   },
+   "name": "states 7 y_CO2",
+   "reference": 0.03157,
+   "unit": "-",
+   "source": "Ebsilon results (validation/ebsilon/cgam-ebsilon-results.csv)",
+   "note": "follows from the 0.16 % higher fuel to air ratio",
+   "atol": 5e-06,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.03161256137399163,
+   "diff": 4.256137399162585e-05
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "7",
+    "quantity": "y_H2O"
+   },
+   "name": "states 7 y_H2O",
+   "reference": 0.08095,
+   "unit": "-",
+   "source": "Ebsilon results (validation/ebsilon/cgam-ebsilon-results.csv)",
+   "note": "follows from the 0.16 % higher fuel to air ratio",
+   "atol": 5e-06,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.08104879872149386,
+   "diff": 9.879872149386182e-05
+  },
+  {
+   "key": {
+    "table": "power",
+    "item": "AC",
+    "quantity": "P"
+   },
+   "name": "power AC P",
+   "reference": 29.659712,
+   "unit": "MW",
+   "source": "Ebsilon results (validation/ebsilon/cgam-ebsilon-results.csv)",
+   "note": "different ideal gas property data: between the states of the Ebsilon table the enthalpy differences of CoolProp deviate by up to 0.14 %",
+   "atol": 5e-07,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 29.695495378151282,
+   "diff": 0.035783378151283074
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:27:15+00:00"
+}

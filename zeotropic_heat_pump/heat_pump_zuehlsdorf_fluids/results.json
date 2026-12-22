@@ -1,0 +1,1695 @@
+{
+ "name": "heat_pump_zuehlsdorf_fluids",
+ "family": "zeotropic_heat_pump",
+ "title": "Pure and zeotropic working fluids (Table 2)",
+ "source": "B. Zühlsdorf, J. K. Jensen, S. Cignitti, C. Madsen, B. Elmegaard (2017), Improving efficiency of heat pumps by use of zeotropic mixtures for different temperature glides, Proceedings of ECOS 2017, San Diego",
+ "notes": [
+  "The compositions of Table 2 are mass fractions. With 50 % DME (dimethyl ether) and 50 % butane as mass fractions the model gives 4.77 bar and 17.27 bar (paper: 4.8 bar and 17.3 bar), as mole fractions 4.5 bar and 16.4 bar.",
+  "Butane, isobutane, pentane and isopentane would be compressed into the two-phase region with a superheating of 5 K. The paper raises the superheating for these fluids but does not print the rule. The model raises it until the isentropic compression ends on the dew line. The COP is 0.06 to 0.27 below the paper for butane, isobutane and pentane and 0.11 above it for isopentane. The evaporation pressure of pentane is 15 % below the paper.",
+  "The condensation pressure of 10 % ethane and 90 % propane is printed as 35.9 bar in the paper. This might be a misprint for 34.9 bar: the model gives 34.85 bar.",
+  "The two mixtures of DME and isopentane deviate by 0.13 in the COP and by up to 0.7 bar in the pressures. The cause is unknown.",
+  "Seven more values deviate slightly more than the rounding of the print, by up to 0.008 in the COP and 0.0504 bar in the pressures. The cause is unknown. For propylene, neither a different number of heat exchanger sections nor Refprop instead of CoolProp changes the results."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 9,
+  "connections": 9,
+  "variables": 7
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [
+    "case I, Propylene",
+    "case I, DME",
+    "case I, Propane",
+    "case I, Butane",
+    "case I, Isobutane",
+    "case I, Pentane",
+    "case II, 10 % CO2 - 90 % DME",
+    "case II, 50 % DME - 50 % Butane",
+    "case II, 10 % Ethane - 90 % Propane",
+    "case II, 10 % Ethane - 90 % Propylene",
+    "case II, DME",
+    "case II, Propylene",
+    "case III, 30 % Propylene - 70 % Butane",
+    "case III, 30 % Propane - 70 % Butane",
+    "case III, 10 % CO2 - 90 % DME",
+    "case III, 80 % DME - 20 % Isopentane",
+    "case III, Pentane",
+    "case III, DME",
+    "case IV, 20 % DME - 80 % Diethyl ether",
+    "case IV, 30 % DME - 70 % Pentane",
+    "case IV, 30 % DME - 70 % Isopentane",
+    "case IV, 50 % Propylene - 50 % Butane",
+    "case IV, Isopentane",
+    "case IV, DME"
+   ],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "heat sink heat exchanger",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "heat sink heat exchanger",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "heat source heat exchanger",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "heat source heat exchanger",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 45.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "sink in",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "sink in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "sink in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 40.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "sink in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "sink out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 80.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "source in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "source in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 40.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "source in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "internal pinch",
+     "parameter": "pinch",
+     "unit": "",
+     "description": "",
+     "value": 5.0,
+     "text": ""
+    }
+   ],
+   "changing": [
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "heat source heat exchanger",
+     "parameter": "td_pinch",
+     "unit": "Δ°C",
+     "description": "equation for minimum pinch",
+     "values": [
+      5.0,
+      5.0,
+      5.0,
+      null,
+      null,
+      null,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      null,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      null,
+      5.0
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "td_dew",
+     "unit": "Δ°C",
+     "description": "superheating temperature difference to dew line temperature",
+     "values": [
+      5.0,
+      5.0,
+      5.0,
+      null,
+      null,
+      null,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      null,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      null,
+      5.0
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "values": [
+      "Propylene 1",
+      "DME 1",
+      "Propane 1",
+      "n-Butane 1",
+      "IsoButane 1",
+      "n-Pentane 1",
+      "CO2[0.1]&DME[0.9]|mass 1",
+      "DME[0.5]&n-Butane[0.5]|mass 1",
+      "Ethane[0.1]&Propane[0.9]|mass 1",
+      "Ethane[0.1]&Propylene[0.9]|mass 1",
+      "DME 1",
+      "Propylene 1",
+      "Propylene[0.3]&n-Butane[0.7]|mass 1",
+      "Propane[0.3]&n-Butane[0.7]|mass 1",
+      "CO2[0.1]&DME[0.9]|mass 1",
+      "DME[0.8]&Isopentane[0.2]|mass 1",
+      "n-Pentane 1",
+      "DME 1",
+      "DME[0.2]&DiethylEther[0.8]|mass 1",
+      "DME[0.3]&n-Pentane[0.7]|mass 1",
+      "DME[0.3]&Isopentane[0.7]|mass 1",
+      "Propylene[0.5]&n-Butane[0.5]|mass 1",
+      "Isopentane 1",
+      "DME 1"
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "source out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "values": [
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0
+     ]
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "heat source heat exchanger",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "values": [
+      null,
+      null,
+      null,
+      5.0,
+      5.0,
+      5.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      5.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      5.0,
+      null
+     ]
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "dry compression",
+     "parameter": "",
+     "unit": "",
+     "description": "",
+     "values": [
+      null,
+      null,
+      null,
+      "active",
+      "active",
+      "active",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "active",
+      null,
+      null,
+      null,
+      null,
+      null,
+      "active",
+      null
+     ]
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "case I",
+    "item": "Butane",
+    "quantity": "COP"
+   },
+   "name": "case I Butane COP",
+   "reference": 5.38,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.230135149864751,
+   "diff": -0.1498648501352493
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Butane",
+    "quantity": "p_condensation"
+   },
+   "name": "case I Butane p_condensation",
+   "reference": 11.0,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 10.899909200670455,
+   "diff": -0.10009079932954457
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Butane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case I Butane p_evaporation",
+   "reference": 2.5,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 2.418347510775107,
+   "diff": -0.0816524892248931
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "DME",
+    "quantity": "COP"
+   },
+   "name": "case I DME COP",
+   "reference": 5.84,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.841920615976624,
+   "diff": 0.0019206159766245179
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "DME",
+    "quantity": "p_condensation"
+   },
+   "name": "case I DME p_condensation",
+   "reference": 22.6,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 22.61958720421073,
+   "diff": 0.01958720421072968
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "DME",
+    "quantity": "p_evaporation"
+   },
+   "name": "case I DME p_evaporation",
+   "reference": 6.8,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 6.8004340861713395,
+   "diff": 0.00043408617133966487
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Isobutane",
+    "quantity": "COP"
+   },
+   "name": "case I Isobutane COP",
+   "reference": 5.34,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.282927922980935,
+   "diff": -0.05707207701906469
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Isobutane",
+    "quantity": "p_condensation"
+   },
+   "name": "case I Isobutane p_condensation",
+   "reference": 14.4,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 14.428525725007557,
+   "diff": 0.028525725007556346
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Isobutane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case I Isobutane p_evaporation",
+   "reference": 3.6,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 3.5633716970492433,
+   "diff": -0.03662830295075681
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Pentane",
+    "quantity": "COP"
+   },
+   "name": "case I Pentane COP",
+   "reference": 4.91,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 4.637973782536584,
+   "diff": -0.2720262174634165
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Pentane",
+    "quantity": "p_condensation"
+   },
+   "name": "case I Pentane p_condensation",
+   "reference": 4.1,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 3.997002984615368,
+   "diff": -0.10299701538463157
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Pentane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case I Pentane p_evaporation",
+   "reference": 0.6,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 0.5111391112210704,
+   "diff": -0.08886088877892961
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Propane",
+    "quantity": "COP"
+   },
+   "name": "case I Propane COP",
+   "reference": 5.82,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.822888472337506,
+   "diff": 0.0028884723375055543
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Propane",
+    "quantity": "p_condensation"
+   },
+   "name": "case I Propane p_condensation",
+   "reference": 31.1,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 31.086468856126288,
+   "diff": -0.013531143873713347
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Propane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case I Propane p_evaporation",
+   "reference": 10.8,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 10.789952268891453,
+   "diff": -0.010047731108548064
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Propylene",
+    "quantity": "COP"
+   },
+   "name": "case I Propylene COP",
+   "reference": 5.85,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.858050012234904,
+   "diff": 0.008050012234904536
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Propylene",
+    "quantity": "p_condensation"
+   },
+   "name": "case I Propylene p_condensation",
+   "reference": 35.7,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 35.65071995296392,
+   "diff": -0.049280047036084795
+  },
+  {
+   "key": {
+    "table": "case I",
+    "item": "Propylene",
+    "quantity": "p_evaporation"
+   },
+   "name": "case I Propylene p_evaporation",
+   "reference": 13.1,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 13.04984227339549,
+   "diff": -0.050157726604510344
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "10 % CO2 - 90 % DME",
+    "quantity": "COP"
+   },
+   "name": "case II 10 % CO2 - 90 % DME COP",
+   "reference": 5.62,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.623316389588716,
+   "diff": 0.003316389588715829
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "10 % CO2 - 90 % DME",
+    "quantity": "p_condensation"
+   },
+   "name": "case II 10 % CO2 - 90 % DME p_condensation",
+   "reference": 25.1,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 25.084322911675095,
+   "diff": -0.015677088324906663
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "10 % CO2 - 90 % DME",
+    "quantity": "p_evaporation"
+   },
+   "name": "case II 10 % CO2 - 90 % DME p_evaporation",
+   "reference": 7.5,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 7.549030262191851,
+   "diff": 0.04903026219185058
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "10 % Ethane - 90 % Propane",
+    "quantity": "COP"
+   },
+   "name": "case II 10 % Ethane - 90 % Propane COP",
+   "reference": 5.6,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.592574120676346,
+   "diff": -0.0074258793236534615
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "10 % Ethane - 90 % Propane",
+    "quantity": "p_condensation"
+   },
+   "name": "case II 10 % Ethane - 90 % Propane p_condensation",
+   "reference": 35.9,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The 35.9 bar of Table 2 might be a misprint for 34.9 bar. COP and evaporation pressure fit to 34.9 bar.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 34.852945425663826,
+   "diff": -1.0470545743361725
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "10 % Ethane - 90 % Propane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case II 10 % Ethane - 90 % Propane p_evaporation",
+   "reference": 12.3,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 12.251691691853804,
+   "diff": -0.04830830814619702
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "10 % Ethane - 90 % Propylene",
+    "quantity": "COP"
+   },
+   "name": "case II 10 % Ethane - 90 % Propylene COP",
+   "reference": 5.57,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.570206698760327,
+   "diff": 0.0002066987603264181
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "10 % Ethane - 90 % Propylene",
+    "quantity": "p_condensation"
+   },
+   "name": "case II 10 % Ethane - 90 % Propylene p_condensation",
+   "reference": 39.5,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 39.529789081335984,
+   "diff": 0.029789081335984235
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "10 % Ethane - 90 % Propylene",
+    "quantity": "p_evaporation"
+   },
+   "name": "case II 10 % Ethane - 90 % Propylene p_evaporation",
+   "reference": 14.5,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 14.501380552134128,
+   "diff": 0.0013805521341279103
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "50 % DME - 50 % Butane",
+    "quantity": "COP"
+   },
+   "name": "case II 50 % DME - 50 % Butane COP",
+   "reference": 5.61,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.605239996130854,
+   "diff": -0.00476000386914599
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "50 % DME - 50 % Butane",
+    "quantity": "p_condensation"
+   },
+   "name": "case II 50 % DME - 50 % Butane p_condensation",
+   "reference": 17.3,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 17.267021483048072,
+   "diff": -0.03297851695192833
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "50 % DME - 50 % Butane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case II 50 % DME - 50 % Butane p_evaporation",
+   "reference": 4.8,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 4.771448552510961,
+   "diff": -0.028551447489038928
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "DME",
+    "quantity": "COP"
+   },
+   "name": "case II DME COP",
+   "reference": 5.28,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.279029663949127,
+   "diff": -0.0009703360508730441
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "DME",
+    "quantity": "p_condensation"
+   },
+   "name": "case II DME p_condensation",
+   "reference": 22.5,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 22.472009628531996,
+   "diff": -0.027990371468003872
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "DME",
+    "quantity": "p_evaporation"
+   },
+   "name": "case II DME p_evaporation",
+   "reference": 5.9,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.90217357690012,
+   "diff": 0.002173576900119656
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "Propylene",
+    "quantity": "COP"
+   },
+   "name": "case II Propylene COP",
+   "reference": 5.26,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.255600750791489,
+   "diff": -0.00439924920851098
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "Propylene",
+    "quantity": "p_condensation"
+   },
+   "name": "case II Propylene p_condensation",
+   "reference": 35.5,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 35.450369241536784,
+   "diff": -0.049630758463216296
+  },
+  {
+   "key": {
+    "table": "case II",
+    "item": "Propylene",
+    "quantity": "p_evaporation"
+   },
+   "name": "case II Propylene p_evaporation",
+   "reference": 11.5,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 11.544495278428855,
+   "diff": 0.04449527842885459
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "10 % CO2 - 90 % DME",
+    "quantity": "COP"
+   },
+   "name": "case III 10 % CO2 - 90 % DME COP",
+   "reference": 5.32,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.327395532541045,
+   "diff": 0.007395532541044858
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "10 % CO2 - 90 % DME",
+    "quantity": "p_condensation"
+   },
+   "name": "case III 10 % CO2 - 90 % DME p_condensation",
+   "reference": 25.0,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 24.986975344974415,
+   "diff": -0.013024655025585474
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "10 % CO2 - 90 % DME",
+    "quantity": "p_evaporation"
+   },
+   "name": "case III 10 % CO2 - 90 % DME p_evaporation",
+   "reference": 7.0,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 7.007307058235475,
+   "diff": 0.007307058235475061
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "30 % Propane - 70 % Butane",
+    "quantity": "COP"
+   },
+   "name": "case III 30 % Propane - 70 % Butane COP",
+   "reference": 5.38,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.380774141349765,
+   "diff": 0.0007741413497655003
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "30 % Propane - 70 % Butane",
+    "quantity": "p_condensation"
+   },
+   "name": "case III 30 % Propane - 70 % Butane p_condensation",
+   "reference": 14.8,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 14.750109504929659,
+   "diff": -0.0498904950703416
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "30 % Propane - 70 % Butane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case III 30 % Propane - 70 % Butane p_evaporation",
+   "reference": 3.9,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 3.854888508825984,
+   "diff": -0.04511149117401603
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "30 % Propylene - 70 % Butane",
+    "quantity": "COP"
+   },
+   "name": "case III 30 % Propylene - 70 % Butane COP",
+   "reference": 5.4,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.3966994134372985,
+   "diff": -0.003300586562701824
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "30 % Propylene - 70 % Butane",
+    "quantity": "p_condensation"
+   },
+   "name": "case III 30 % Propylene - 70 % Butane p_condensation",
+   "reference": 15.0,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 14.965974857896384,
+   "diff": -0.034025142103615735
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "30 % Propylene - 70 % Butane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case III 30 % Propylene - 70 % Butane p_evaporation",
+   "reference": 4.0,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 3.9806025750860163,
+   "diff": -0.019397424913983663
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "80 % DME - 20 % Isopentane",
+    "quantity": "COP"
+   },
+   "name": "case III 80 % DME - 20 % Isopentane COP",
+   "reference": 5.31,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.1815352386868945,
+   "diff": -0.12846476131310514
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "80 % DME - 20 % Isopentane",
+    "quantity": "p_condensation"
+   },
+   "name": "case III 80 % DME - 20 % Isopentane p_condensation",
+   "reference": 17.2,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 16.52960889719256,
+   "diff": -0.6703911028074394
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "80 % DME - 20 % Isopentane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case III 80 % DME - 20 % Isopentane p_evaporation",
+   "reference": 4.5,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 4.144937700644722,
+   "diff": -0.35506229935527767
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "DME",
+    "quantity": "COP"
+   },
+   "name": "case III DME COP",
+   "reference": 4.8,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 4.806962975995857,
+   "diff": 0.006962975995857157
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "DME",
+    "quantity": "p_condensation"
+   },
+   "name": "case III DME p_condensation",
+   "reference": 22.3,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 22.318467577740805,
+   "diff": 0.018467577740803875
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "DME",
+    "quantity": "p_evaporation"
+   },
+   "name": "case III DME p_evaporation",
+   "reference": 5.1,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.09565270550485,
+   "diff": -0.0043472944951492565
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "Pentane",
+    "quantity": "COP"
+   },
+   "name": "case III Pentane COP",
+   "reference": 4.81,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 4.637973782461235,
+   "diff": -0.17202621753876457
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "Pentane",
+    "quantity": "p_condensation"
+   },
+   "name": "case III Pentane p_condensation",
+   "reference": 4.1,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 3.99700298471395,
+   "diff": -0.10299701528604954
+  },
+  {
+   "key": {
+    "table": "case III",
+    "item": "Pentane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case III Pentane p_evaporation",
+   "reference": 0.6,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 0.5111391112129294,
+   "diff": -0.08886088878707055
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "20 % DME - 80 % Diethyl ether",
+    "quantity": "COP"
+   },
+   "name": "case IV 20 % DME - 80 % Diethyl ether COP",
+   "reference": 5.29,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.283702022446614,
+   "diff": -0.006297977553385792
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "20 % DME - 80 % Diethyl ether",
+    "quantity": "p_condensation"
+   },
+   "name": "case IV 20 % DME - 80 % Diethyl ether p_condensation",
+   "reference": 6.1,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 6.049597888904419,
+   "diff": -0.05040211109558079
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "20 % DME - 80 % Diethyl ether",
+    "quantity": "p_evaporation"
+   },
+   "name": "case IV 20 % DME - 80 % Diethyl ether p_evaporation",
+   "reference": 1.2,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 1.1667654354264243,
+   "diff": -0.03323456457357565
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "30 % DME - 70 % Isopentane",
+    "quantity": "COP"
+   },
+   "name": "case IV 30 % DME - 70 % Isopentane COP",
+   "reference": 5.19,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.320879005001121,
+   "diff": 0.1308790050011206
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "30 % DME - 70 % Isopentane",
+    "quantity": "p_condensation"
+   },
+   "name": "case IV 30 % DME - 70 % Isopentane p_condensation",
+   "reference": 8.0,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 7.322691516115195,
+   "diff": -0.6773084838848051
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "30 % DME - 70 % Isopentane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case IV 30 % DME - 70 % Isopentane p_evaporation",
+   "reference": 1.7,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 1.5929692253177596,
+   "diff": -0.10703077468224031
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "30 % DME - 70 % Pentane",
+    "quantity": "COP"
+   },
+   "name": "case IV 30 % DME - 70 % Pentane COP",
+   "reference": 5.24,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.244224441151736,
+   "diff": 0.00422444115173537
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "30 % DME - 70 % Pentane",
+    "quantity": "p_condensation"
+   },
+   "name": "case IV 30 % DME - 70 % Pentane p_condensation",
+   "reference": 6.1,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 6.070377803899028,
+   "diff": -0.02962219610097172
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "30 % DME - 70 % Pentane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case IV 30 % DME - 70 % Pentane p_evaporation",
+   "reference": 1.2,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 1.237839515993855,
+   "diff": 0.037839515993855155
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "50 % Propylene - 50 % Butane",
+    "quantity": "COP"
+   },
+   "name": "case IV 50 % Propylene - 50 % Butane COP",
+   "reference": 5.15,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.150556682013337,
+   "diff": 0.0005566820133369177
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "50 % Propylene - 50 % Butane",
+    "quantity": "p_condensation"
+   },
+   "name": "case IV 50 % Propylene - 50 % Butane p_condensation",
+   "reference": 18.6,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 18.601585236828605,
+   "diff": 0.0015852368286033425
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "50 % Propylene - 50 % Butane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case IV 50 % Propylene - 50 % Butane p_evaporation",
+   "reference": 5.0,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 5.027609466492772,
+   "diff": 0.027609466492772405
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "DME",
+    "quantity": "COP"
+   },
+   "name": "case IV DME COP",
+   "reference": 4.41,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 4.405797873881648,
+   "diff": -0.004202126118352467
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "DME",
+    "quantity": "p_condensation"
+   },
+   "name": "case IV DME p_condensation",
+   "reference": 22.2,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 22.15842836038308,
+   "diff": -0.04157163961691879
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "DME",
+    "quantity": "p_evaporation"
+   },
+   "name": "case IV DME p_evaporation",
+   "reference": 4.4,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 4.374751333608081,
+   "diff": -0.025248666391918917
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "Isopentane",
+    "quantity": "COP"
+   },
+   "name": "case IV Isopentane COP",
+   "reference": 4.41,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 4.521516280643517,
+   "diff": 0.11151628064351726
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "Isopentane",
+    "quantity": "p_condensation"
+   },
+   "name": "case IV Isopentane p_condensation",
+   "reference": 5.0,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 4.943571361132562,
+   "diff": -0.05642863886743843
+  },
+  {
+   "key": {
+    "table": "case IV",
+    "item": "Isopentane",
+    "quantity": "p_evaporation"
+   },
+   "name": "case IV Isopentane p_evaporation",
+   "reference": 0.6,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The paper raises the superheating of this fluid to avoid wet compression, but does not print its rule. The model raises it until the isentropic compression ends on the dew line.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 0.6566236302365773,
+   "diff": 0.05662363023657735
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:38:11+00:00"
+}

@@ -1,0 +1,1094 @@
+{
+ "name": "lm2500_simple",
+ "family": "lm2500",
+ "title": "Simple model with turbine constants",
+ "source": "F. Haglind, B. Elmegaard (2009), Methodologies for predicting the part-load performance of aero-derivative gas turbines, Energy 34, 1484-1492, doi:10.1016/j.energy.2009.06.042",
+ "notes": [
+  "The paper does not name its property model and gives neither the ambient humidity nor the composition of the marine gas oil. The model uses dry air and n-dodecane with the printed lower heating value.",
+  "The thermal efficiency is 0.26 percentage points below Table 2 at full load and 0.13 to 0.25 below Fig. 14 at part load. The cause is not known: the humidity and the rounding of the printed efficiencies change it by less than 0.1 percentage points.",
+  "Some pressure ratios (up to 0.02) and inlet mass flows (up to 0.1 kg/s) differ from the curves by more than the reading accuracy. The cause is not known.",
+  "At 10 % load the curves of the pressure ratio and the exhaust temperature do not reach the load, so these values are not compared."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 11,
+  "connections": 11,
+  "variables": 18
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "C",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 23.54,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "C",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.838,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet 0 to inlet 0 pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "eta",
+     "unit": "",
+     "description": "heat dissipation ratio relative to thermal input",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "CT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.865,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "PT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.865,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "PT shaft losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "gas generator shaft losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "generator",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.975,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 88.4,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.01325,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Ar 0.0129, CO2 0.0005, N2 0.7552, O2 0.2314"
+    },
+    {
+     "class": "Connection",
+     "label": "3",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 1236.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.01325,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "nDodecane 1"
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "p",
+     "unit": "",
+     "description": "equation for linear relationship between two pressure values",
+     "value": null,
+     "text": "1 · 2 + 0"
+    }
+   ],
+   "changing": []
+  },
+  "offdesign": {
+   "points": [
+    "load 100",
+    "load 90",
+    "load 80",
+    "load 70",
+    "load 60",
+    "load 50",
+    "load 40",
+    "load 30",
+    "load 20",
+    "load 10"
+   ],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "C",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.838,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet 0 to inlet 0 pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "eta",
+     "unit": "",
+     "description": "heat dissipation ratio relative to thermal input",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "CT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.865,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "CT",
+     "parameter": "cone",
+     "unit": "",
+     "description": "cone law equation for offdesign",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "Turbine",
+     "label": "PT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.865,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "PT",
+     "parameter": "cone",
+     "unit": "",
+     "description": "cone law equation for offdesign",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "Generator",
+     "label": "PT shaft losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "gas generator shaft losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "generator",
+     "parameter": "eta_char",
+     "unit": "",
+     "description": "efficiency lookup table for offdesign",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.01325,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Ar 0.0129, CO2 0.0005, N2 0.7552, O2 0.2314"
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.01325,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "nDodecane 1"
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "p",
+     "unit": "",
+     "description": "equation for linear relationship between two pressure values",
+     "value": null,
+     "text": "1 · 2 + 0"
+    }
+   ],
+   "changing": [
+    {
+     "class": "PowerConnection",
+     "label": "e_grid",
+     "parameter": "E",
+     "unit": "kW",
+     "description": "energy flow (system variable)",
+     "values": [
+      30968.92704424864,
+      27872.03433982378,
+      24775.14163539891,
+      21678.24893097405,
+      18581.356226549186,
+      15484.46352212432,
+      12387.570817699456,
+      9290.678113274593,
+      6193.785408849728,
+      3096.892704424864
+     ]
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "design",
+    "point": "full load",
+    "item": "plant",
+    "quantity": "P_E"
+   },
+   "name": "design full load plant P_E",
+   "reference": 31207.0,
+   "unit": "kW",
+   "source": "Table 2",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the power rises by 0.75 %",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 30968.92704424864,
+   "diff": -238.07295575135868
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "full load",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "design full load plant T_exh",
+   "reference": 532.2,
+   "unit": "degC",
+   "source": "Table 2",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the exhaust temperature rises by 1.4 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 532.0649815336538,
+   "diff": -0.13501846634619596
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "full load",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "design full load plant eta_th",
+   "reference": 37.7,
+   "unit": "%",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 37.44188896913993,
+   "diff": -0.25811103086007137
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 10",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 10 plant m_in",
+   "reference": 38.0,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 37.903741218385676,
+   "diff": -0.09625878161432411
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 10",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 10 plant eta_th",
+   "reference": 19.75,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 19.61138881256969,
+   "diff": -0.13861118743031042
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 20",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 20 plant pr",
+   "reference": 10.48,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 10.478910810722189,
+   "diff": -0.001089189277811542
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 20",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 20 plant m_in",
+   "reference": 47.37,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 47.384644096918464,
+   "diff": 0.014644096918466687
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 20",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 20 plant eta_th",
+   "reference": 25.42,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 25.28935811700379,
+   "diff": -0.13064188299621193
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 20",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 20 plant T_exh",
+   "reference": 367.0,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the exhaust temperature rises by 1.4 K",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 367.31844440562827,
+   "diff": 0.31844440562827003
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 30",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 30 plant pr",
+   "reference": 12.6,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 12.609570323607633,
+   "diff": 0.009570323607633213
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 30",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 30 plant m_in",
+   "reference": 54.57,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 54.667957575612796,
+   "diff": 0.09795757561279572
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 30",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 30 plant eta_th",
+   "reference": 28.76,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 28.578897624617664,
+   "diff": -0.18110237538233775
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 30",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 30 plant T_exh",
+   "reference": 401.2,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 401.16988186579806,
+   "diff": -0.03011813420192766
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 40",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 40 plant pr",
+   "reference": 14.49,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 14.491283651670159,
+   "diff": 0.0012836516701586476
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 40",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 40 plant m_in",
+   "reference": 60.76,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 60.84548012573409,
+   "diff": 0.0854801257340938
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 40",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 40 plant eta_th",
+   "reference": 31.03,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 30.84691291535744,
+   "diff": -0.18308708464256185
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 40",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 40 plant T_exh",
+   "reference": 428.2,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 428.26250634102826,
+   "diff": 0.0625063410282678
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 50",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 50 plant pr",
+   "reference": 16.19,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 16.21310021493862,
+   "diff": 0.023100214938619246
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 50",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 50 plant m_in",
+   "reference": 66.25,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 66.33180533357148,
+   "diff": 0.08180533357148079
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 50",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 50 plant eta_th",
+   "reference": 32.75,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 32.55181155568889,
+   "diff": -0.19818844431110705
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 50",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 50 plant T_exh",
+   "reference": 451.1,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 451.0719863207544,
+   "diff": -0.028013679245646017
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 60",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 60 plant pr",
+   "reference": 17.8,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 17.82095844290436,
+   "diff": 0.020958442904358776
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 60",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 60 plant m_in",
+   "reference": 71.33,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 71.33508747786568,
+   "diff": 0.005087477865686196
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 60",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 60 plant eta_th",
+   "reference": 34.11,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 33.90234113426633,
+   "diff": -0.20765886573366998
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 60",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 60 plant T_exh",
+   "reference": 471.1,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the exhaust temperature rises by 1.4 K",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 470.8838204574498,
+   "diff": -0.21617954255020777
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 70",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 70 plant pr",
+   "reference": 19.33,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 19.342222186789506,
+   "diff": 0.012222186789507816
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 70",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 70 plant m_in",
+   "reference": 75.98,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 75.9768056954413,
+   "diff": -0.003194304558704175
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 70",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 70 plant eta_th",
+   "reference": 35.25,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 35.01064717795507,
+   "diff": -0.23935282204492836
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 70",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 70 plant T_exh",
+   "reference": 488.5,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 488.46361136832877,
+   "diff": -0.03638863167122963
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 80",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 80 plant pr",
+   "reference": 20.78,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 20.79475587669294,
+   "diff": 0.014755876692937875
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 80",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 80 plant m_in",
+   "reference": 80.3,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 80.33497886998728,
+   "diff": 0.03497886998728461
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 80",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 80 plant eta_th",
+   "reference": 36.19,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 35.94364761586406,
+   "diff": -0.24635238413593896
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 80",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 80 plant T_exh",
+   "reference": 504.1,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the exhaust temperature rises by 1.4 K",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 504.30779320165414,
+   "diff": 0.20779320165411264
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 90",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 90 plant pr",
+   "reference": 22.17,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 22.190991804093176,
+   "diff": 0.020991804093174693
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 90",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 90 plant m_in",
+   "reference": 84.42,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 84.46316848129493,
+   "diff": 0.04316848129492712
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 90",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 90 plant eta_th",
+   "reference": 36.97,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 36.74433458365701,
+   "diff": -0.22566541634299142
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 90",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 90 plant T_exh",
+   "reference": 518.7,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 518.7590928574007,
+   "diff": 0.05909285740062842
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:36:24+00:00"
+}

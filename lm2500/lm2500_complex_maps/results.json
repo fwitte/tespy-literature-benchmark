@@ -1,0 +1,1199 @@
+{
+ "name": "lm2500_complex_maps",
+ "family": "lm2500",
+ "title": "Complex model with component maps",
+ "source": "F. Haglind, B. Elmegaard (2009), Methodologies for predicting the part-load performance of aero-derivative gas turbines, Energy 34, 1484-1492, doi:10.1016/j.energy.2009.06.042",
+ "notes": [
+  "The paper does not name its property model and gives neither the ambient humidity nor the composition of the marine gas oil. The model uses dry air and n-dodecane with the printed lower heating value.",
+  "Between 40 and 90 % load the exhaust temperature is 22 to 43 K higher, the inlet mass flow 1.9 to 4.0 kg/s and the pressure ratio 0.4 to 0.8 lower and the thermal efficiency 0.5 to 0.9 percentage points lower than in the paper. Our reading of the maps does not fit together with the text: in Fig. 8 the compressor turbine loses 2.8 percentage points of efficiency between 100 and 90 % speed, the text calls this efficiency more or less unaffected by the load.",
+  "With a compressor turbine efficiency that does not depend on the speed, the pressure ratio agrees within 0.35 and the mass flow within 0.7 kg/s, but the exhaust temperature is then 15 to 62 K too low and the thermal efficiency 0.3 to 2.6 percentage points too high. The paper does not say how its simulation tool reads the turbine maps.",
+  "At 30 % load the thermal efficiency agrees with the paper by coincidence: the difference changes its sign there, at 20 % load the model is 0.3 to 0.4 percentage points higher."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 19,
+  "connections": 21,
+  "variables": 38
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "MapCompressor",
+     "label": "C",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 23.54,
+     "text": ""
+    },
+    {
+     "class": "MapCompressor",
+     "label": "C",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.85,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet 0 to inlet 0 pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "eta",
+     "unit": "",
+     "description": "heat dissipation ratio relative to thermal input",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "CompressorTurbine",
+     "label": "CT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "Valve",
+     "label": "E",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.971,
+     "text": ""
+    },
+    {
+     "class": "Valve",
+     "label": "I",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "PowerTurbine",
+     "label": "PT",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "PT shaft losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "gas generator shaft losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "generator",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.975,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 88.4,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.01325,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Ar 0.0129, CO2 0.0005, N2 0.7552, O2 0.2314"
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.01325,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 1310.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "b",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.01 · 1 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "nDodecane 1"
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "p",
+     "unit": "",
+     "description": "equation for linear relationship between two pressure values",
+     "value": null,
+     "text": "1 · 3 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "k1",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.08 · 1 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "k2",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.02 · 1 + 0"
+    }
+   ],
+   "changing": []
+  },
+  "offdesign": {
+   "points": [
+    "load 100",
+    "load 90",
+    "load 80",
+    "load 70",
+    "load 60",
+    "load 50",
+    "load 40",
+    "load 30",
+    "load 20"
+   ],
+   "rows": [
+    {
+     "class": "MapCompressor",
+     "label": "C",
+     "parameter": "map_flow",
+     "unit": "",
+     "description": "corrected mass flow from the map",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "MapCompressor",
+     "label": "C",
+     "parameter": "map_pr",
+     "unit": "",
+     "description": "pressure ratio from the map",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "MapCompressor",
+     "label": "C",
+     "parameter": "map_eta",
+     "unit": "",
+     "description": "isentropic efficiency from the map",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet 0 to inlet 0 pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "CC",
+     "parameter": "eta",
+     "unit": "",
+     "description": "heat dissipation ratio relative to thermal input",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "CompressorTurbine",
+     "label": "CT",
+     "parameter": "map_flow",
+     "unit": "",
+     "description": "corrected mass flow from the map",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "CompressorTurbine",
+     "label": "CT",
+     "parameter": "map_eta",
+     "unit": "",
+     "description": "isentropic efficiency from the map",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "Valve",
+     "label": "E",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.971,
+     "text": ""
+    },
+    {
+     "class": "Valve",
+     "label": "I",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "PowerTurbine",
+     "label": "PT",
+     "parameter": "speed",
+     "unit": "",
+     "description": "relative mechanical speed",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "PowerTurbine",
+     "label": "PT",
+     "parameter": "map_flow",
+     "unit": "",
+     "description": "corrected mass flow from the map",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "PowerTurbine",
+     "label": "PT",
+     "parameter": "map_eta",
+     "unit": "",
+     "description": "isentropic efficiency from the map",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "Generator",
+     "label": "PT shaft losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "gas generator shaft losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "generator",
+     "parameter": "eta_char",
+     "unit": "",
+     "description": "efficiency lookup table for offdesign",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.01325,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Ar 0.0129, CO2 0.0005, N2 0.7552, O2 0.2314"
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.01325,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "b",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.01 · 1 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "nDodecane 1"
+    },
+    {
+     "class": "Connection",
+     "label": "f",
+     "parameter": "p",
+     "unit": "",
+     "description": "equation for linear relationship between two pressure values",
+     "value": null,
+     "text": "1 · 3 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "k1",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.08 · 1 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "k2",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.02 · 1 + 0"
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "gas generator speed",
+     "parameter": "",
+     "unit": "",
+     "description": "",
+     "value": null,
+     "text": "active"
+    }
+   ],
+   "changing": [
+    {
+     "class": "PowerConnection",
+     "label": "e_grid",
+     "parameter": "E",
+     "unit": "kW",
+     "description": "energy flow (system variable)",
+     "values": [
+      30944.939131808773,
+      27850.445218627894,
+      24755.951305447015,
+      21661.45739226614,
+      18566.963479085265,
+      15472.469565904386,
+      12377.975652723508,
+      9283.481739542633,
+      6188.987826361754
+     ]
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "design",
+    "point": "full load",
+    "item": "plant",
+    "quantity": "P_E"
+   },
+   "name": "design full load plant P_E",
+   "reference": 31207.0,
+   "unit": "kW",
+   "source": "Table 2",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the power rises by 0.75 %",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 30944.939131808773,
+   "diff": -262.0608681912272
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "full load",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "design full load plant T_exh",
+   "reference": 531.8,
+   "unit": "degC",
+   "source": "Table 2",
+   "note": "the ambient humidity is not given, at 60 % relative humidity instead of dry air the exhaust temperature rises by 1.4 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 531.2357497124011,
+   "diff": -0.5642502875988384
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "full load",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "design full load plant eta_th",
+   "reference": 37.75,
+   "unit": "%",
+   "source": "Table 2",
+   "note": "the isentropic efficiencies are printed without decimals (85 % and 88 %), their rounding changes the thermal efficiency by up to 0.6 percentage points",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 37.4843953173669,
+   "diff": -0.26560468263310355
+  },
+  {
+   "key": {
+    "table": "design",
+    "point": "full load",
+    "item": "plant",
+    "quantity": "TIT"
+   },
+   "name": "design full load plant TIT",
+   "reference": 1250.0,
+   "unit": "degC",
+   "source": "Table 2",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 1249.6145625476047,
+   "diff": -0.38543745239530836
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 20",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 20 plant pr",
+   "reference": 10.8,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 10.020182512446356,
+   "diff": -0.779817487553645
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 20",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 20 plant m_in",
+   "reference": 46.69,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 43.09251940598911,
+   "diff": -3.5974805940108894
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 20",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 20 plant eta_th",
+   "reference": 21.18,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "maps as printed: the difference of the thermal efficiency changes its sign at about 30 % load, below the model is more efficient than the paper",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 21.52920755575819,
+   "diff": 0.3492075557581913
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 20",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 20 plant T_exh",
+   "reference": 467.1,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more heat is needed for the same power and the exhaust gas is hotter",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 487.9427009711484,
+   "diff": 20.84270097114836
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 30",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 30 plant pr",
+   "reference": 12.69,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 11.919289305776042,
+   "diff": -0.7707106942239577
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 30",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 30 plant m_in",
+   "reference": 53.92,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 50.28514879943791,
+   "diff": -3.634851200562089
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 30",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 30 plant eta_th",
+   "reference": 26.37,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "maps as printed: the difference of the thermal efficiency changes its sign at about 30 % load, below the model is more efficient than the paper",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 26.35435355225528,
+   "diff": -0.01564644774472157
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 30",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 30 plant T_exh",
+   "reference": 454.2,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more heat is needed for the same power and the exhaust gas is hotter",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 480.71617347900485,
+   "diff": 26.516173479004863
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 40",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 40 plant pr",
+   "reference": 14.4,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 13.659160794623027,
+   "diff": -0.7408392053769735
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 40",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 40 plant m_in",
+   "reference": 59.86,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 56.241863481331826,
+   "diff": -3.618136518668173
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 40",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 40 plant eta_th",
+   "reference": 29.75,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more fuel is needed",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 29.25767213437931,
+   "diff": -0.4923278656206911
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 40",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 40 plant T_exh",
+   "reference": 460.5,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more heat is needed for the same power and the exhaust gas is hotter",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 493.7042040541164,
+   "diff": 33.20420405411642
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 50",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 50 plant pr",
+   "reference": 16.05,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 15.31077751409829,
+   "diff": -0.7392224859017116
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 50",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 50 plant m_in",
+   "reference": 65.48,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 61.688252874238685,
+   "diff": -3.7917471257613187
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 50",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 50 plant eta_th",
+   "reference": 32.2,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more fuel is needed",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 31.309087737376807,
+   "diff": -0.8909122626231962
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 50",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 50 plant T_exh",
+   "reference": 467.3,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more heat is needed for the same power and the exhaust gas is hotter",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 508.1242928362618,
+   "diff": 40.824292836261804
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 60",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 60 plant pr",
+   "reference": 17.64,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 16.934488057954194,
+   "diff": -0.7055119420458063
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 60",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 60 plant m_in",
+   "reference": 70.72,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 67.11249226824489,
+   "diff": -3.6075077317551063
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 60",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 60 plant eta_th",
+   "reference": 33.98,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more fuel is needed",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 33.062973774814225,
+   "diff": -0.9170262251857721
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 60",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 60 plant T_exh",
+   "reference": 478.2,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more heat is needed for the same power and the exhaust gas is hotter",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 515.415951064461,
+   "diff": 37.21595106446097
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 70",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 70 plant pr",
+   "reference": 19.16,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 18.516036504192137,
+   "diff": -0.6439634958078635
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 70",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 70 plant m_in",
+   "reference": 75.37,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 72.23180409031713,
+   "diff": -3.138195909682878
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 70",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 70 plant eta_th",
+   "reference": 35.24,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more fuel is needed",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 34.389353727064375,
+   "diff": -0.8506462729356272
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 70",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 70 plant T_exh",
+   "reference": 492.5,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more heat is needed for the same power and the exhaust gas is hotter",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 524.5233056167319,
+   "diff": 32.02330561673193
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 80",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 80 plant pr",
+   "reference": 20.6,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 20.086753585819917,
+   "diff": -0.5132464141800845
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 80",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 80 plant m_in",
+   "reference": 79.8,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 77.22136060793525,
+   "diff": -2.578639392064744
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 80",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 80 plant eta_th",
+   "reference": 36.26,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more fuel is needed",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 35.40855230775095,
+   "diff": -0.8514476922490459
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 80",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 80 plant T_exh",
+   "reference": 506.6,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more heat is needed for the same power and the exhaust gas is hotter",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 534.0850433063437,
+   "diff": 27.48504330634364
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 90",
+    "item": "plant",
+    "quantity": "pr"
+   },
+   "name": "part_load load 90 plant pr",
+   "reference": 22.05,
+   "unit": "-",
+   "source": "Fig. 12",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.01,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 21.653585453250926,
+   "diff": -0.3964145467490745
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 90",
+    "item": "plant",
+    "quantity": "m_in"
+   },
+   "name": "part_load load 90 plant m_in",
+   "reference": 84.12,
+   "unit": "kg/s",
+   "source": "Fig. 13",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that the gas generator runs slower than in the paper",
+   "atol": 0.04,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 82.1868638950121,
+   "diff": -1.9331361049879092
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 90",
+    "item": "plant",
+    "quantity": "eta_th"
+   },
+   "name": "part_load load 90 plant eta_th",
+   "reference": 37.06,
+   "unit": "%",
+   "source": "Fig. 14",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more fuel is needed",
+   "atol": 0.015,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 36.26336074803314,
+   "diff": -0.7966392519668588
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "load 90",
+    "item": "plant",
+    "quantity": "T_exh"
+   },
+   "name": "part_load load 90 plant T_exh",
+   "reference": 519.7,
+   "unit": "degC",
+   "source": "Fig. 15",
+   "note": "maps as printed: the efficiency of the compressor turbine drops with the speed (Fig. 8), against the text of the paper, so that more heat is needed for the same power and the exhaust gas is hotter",
+   "atol": 0.2,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 542.0690138917745,
+   "diff": 22.369013891774443
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:36:24+00:00"
+}

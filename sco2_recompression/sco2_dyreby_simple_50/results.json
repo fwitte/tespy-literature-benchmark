@@ -1,0 +1,212 @@
+{
+ "name": "sco2_dyreby_simple_50",
+ "family": "sco2_recompression",
+ "title": "Simple cycle, 50 °C and 90 bar",
+ "source": "J. J. Dyreby (2014), Modeling the Supercritical Carbon Dioxide Brayton Cycle with Recompression, PhD thesis, University of Wisconsin-Madison",
+ "notes": [
+  "The thesis uses its own property library, which is fitted to the Span-Wagner equation of state, TESPy uses CoolProp.",
+  "Turbine nozzle areas, rotor diameters and shaft speeds are not compared.",
+  "The off-design results of the thesis are only available as plots and are not modelled."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 6,
+  "connections": 7,
+  "variables": 5
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.89,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "precooler",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "primary heat exchanger",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.93,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "compressor_in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 90.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "compressor_in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 50.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "compressor_in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CO2 1"
+    },
+    {
+     "class": "Connection",
+     "label": "compressor_out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 250.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "turbine_in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 550.0,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator conductance",
+     "parameter": "UA",
+     "unit": "",
+     "description": "",
+     "value": 1500000.0,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "net power",
+     "parameter": "P",
+     "unit": "",
+     "description": "",
+     "value": 10000000.0,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "design",
+    "design": "simple_50",
+    "item": "cycle",
+    "quantity": "dT_min_LT"
+   },
+   "name": "design simple_50 cycle dT_min_LT",
+   "reference": 3.7,
+   "unit": "K",
+   "source": "Table 6.1",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 3.698999483260991,
+   "diff": -0.0010005167390092495
+  },
+  {
+   "key": {
+    "table": "design",
+    "design": "simple_50",
+    "item": "cycle",
+    "quantity": "m_turbine"
+   },
+   "name": "design simple_50 cycle m_turbine",
+   "reference": 114.3,
+   "unit": "kg/s",
+   "source": "Table 6.1",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 114.33031535800686,
+   "diff": 0.030315358006859583
+  },
+  {
+   "key": {
+    "table": "design",
+    "design": "simple_50",
+    "item": "cycle",
+    "quantity": "eta_thermal"
+   },
+   "name": "design simple_50 cycle eta_thermal",
+   "reference": 38.8,
+   "unit": "%",
+   "source": "Table 6.1",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 38.83977284449503,
+   "diff": 0.039772844495033155
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:37:09+00:00"
+}

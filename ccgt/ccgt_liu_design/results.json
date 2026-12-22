@@ -1,0 +1,885 @@
+{
+ "name": "ccgt_liu_design",
+ "family": "ccgt",
+ "title": "Combined cycle, design point (Table 1)",
+ "source": "Z. Liu, I. A. Karimi (2018), Simulation and optimization of a combined cycle gas turbine power plant for part-load operation, Chemical Engineering Research and Design 131, 29-40, doi:10.1016/j.cherd.2017.12.009",
+ "notes": [
+  "The paper does not print the fuel composition. The model burns methane diluted with nitrogen, with the lower heating value of 47.44 MJ/kg that follows from the printed gas turbine power, efficiency and fuel flow. The efficiencies of Table 1 therefore repeat the powers and are not compared.",
+  "Assumed, because the paper does not print them: equal pressure ratios of the compressor stages and of the turbine stages, the pressures of the cooling air bleeds and the points where the cooling air is mixed into the hot gas.",
+  "The stack temperature is 13 K above the paper. Heat balance of the low pressure (LP) economizer in the model: the flue gas (649.7 kg/s) enters at 154.7 degC, 10 K (the printed pinch) above the saturation temperature of the LP drum. The water (99.1 kg/s) enters at 40.1 degC and leaves at 110.0 degC, 34.7 K (the printed approach) below saturation, and takes 29.1 MW. Cooling the flue gas to 99.7 degC releases 38.1 MW and heats the same water to 131 degC, which is an approach of 13 K.",
+  "The steam turbine power is the generator output without the power of the pumps."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 53,
+  "connections": 74,
+  "variables": 99
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "HeatExchanger",
+     "label": "HP economizer 1",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HP economizer 1",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.95,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HP economizer 2",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HP economizer 2",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.95,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HP evaporator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HP evaporator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "HP pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "HP steam turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.87,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HP superheater 1",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HP superheater 1",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HP superheater 2",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.9850500000000001,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HP superheater 2",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "IP economizer",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "IP economizer",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.95,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "IP evaporator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "IP evaporator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "IP pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "IP steam turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.91,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "IP superheater",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "IP superheater",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LP economizer",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LP economizer",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.95,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LP evaporator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LP evaporator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "LP pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "LP steam turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.89,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LP superheater",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LP superheater",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "combustor",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet 0 to inlet 0 pressure ratio",
+     "value": 0.965,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "combustor",
+     "parameter": "eta",
+     "unit": "",
+     "description": "heat dissipation ratio relative to thermal input",
+     "value": 0.995,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor to stage 13",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9084791111802523,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor to stage 16",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.910352691821552,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor to stage 18",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9122036369626177,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor to stage 9",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8987787996421157,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "condenser",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "condenser",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "reheater",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "reheater",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "turbine stage 1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.872,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "turbine stage 2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.872,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "turbine stage 3",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.872,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HP economizer 1 out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 205.02148102977435,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HP economizer 2 out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 296.6073935807699,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HP evaporator out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HP saturated steam",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 105.00584546710597,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HP steam",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 565.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "HP superheater 1 out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 510.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "IP economizer out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 205.02148102977435,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "IP evaporator out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "IP saturated steam",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 25.507492826017643,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "IP steam",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 297.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "LP economizer out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 110.00956631904477,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "LP evaporator out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.3,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "LP pump in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "LP saturated steam",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 4.123711340206186,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "LP steam",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 295.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "compressor in",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 635.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "compressor in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0079349999999998,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "compressor in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "compressor in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Ar 0.0128183, CO2 0.0005962, N2 0.750317, O2 0.229934, water 0.00633365"
+    },
+    {
+     "class": "Connection",
+     "label": "compressor stage 13",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 7.262503923858833,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "compressor stage 16",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 11.45530086722816,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "compressor stage 18",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 15.522198999999997,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "compressor stage 9",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 3.9554225626429593,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "condensate",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.074,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling air nozzle 1",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 50.165,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling air nozzle 2",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 19.05,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling air nozzle 3",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 11.43,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling air rotor 1",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 20.955000000000002,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling air rotor 2",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 13.969999999999999,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling water in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 2.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling water in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 25.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "cooling water in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "cooling water out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 33.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "flue gas 0",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0283741942033398,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 14.74,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 15.522198999999997,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fuel",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CH4 0.948648, N2 0.0513524"
+    },
+    {
+     "class": "Connection",
+     "label": "hot reheat",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 565.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "stage 1 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 6.133439656696258,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "stage 2 out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 2.5114679103364677,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "design",
+    "item": "plant",
+    "quantity": "P_GT"
+   },
+   "name": "design plant P_GT",
+   "reference": 257.2,
+   "unit": "MW",
+   "source": "Table 1",
+   "note": "the paper does not print the pressures of the cooling air bleeds, taking them one compressor stage earlier or later changes the result by 1.3 MW",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 257.5798003079621,
+   "diff": 0.37980030796211395
+  },
+  {
+   "key": {
+    "table": "design",
+    "item": "plant",
+    "quantity": "P_ST"
+   },
+   "name": "design plant P_ST",
+   "reference": 136.4,
+   "unit": "MW",
+   "source": "Table 1",
+   "note": "the paper does not print the pressures of the cooling air bleeds, taking them one compressor stage earlier or later changes the result by 0.6 MW",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 136.2369505974977,
+   "diff": -0.1630494025023097
+  },
+  {
+   "key": {
+    "table": "design",
+    "item": "plant",
+    "quantity": "T_combustor_out"
+   },
+   "name": "design plant T_combustor_out",
+   "reference": 1405.0,
+   "unit": "degC",
+   "source": "Table 1",
+   "note": "rounding of the printed inputs (air and fuel flow, pressure ratio, efficiencies), together up to 2.5 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 1402.7006925438077,
+   "diff": -2.2993074561923095
+  },
+  {
+   "key": {
+    "table": "design",
+    "item": "plant",
+    "quantity": "T_turbine_out"
+   },
+   "name": "design plant T_turbine_out",
+   "reference": 615.0,
+   "unit": "degC",
+   "source": "Table 1",
+   "note": "the paper does not print the pressures of the cooling air bleeds, taking them one compressor stage earlier or later changes the result by 1.7 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 613.5484194863635,
+   "diff": -1.451580513636486
+  },
+  {
+   "key": {
+    "table": "design",
+    "item": "plant",
+    "quantity": "T_LP_turbine_in"
+   },
+   "name": "design plant T_LP_turbine_in",
+   "reference": 312.5,
+   "unit": "degC",
+   "source": "Table 1",
+   "note": "the LP steam pressure is printed as 4.0 bar, its rounding changes the temperature by 1.4 K",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 311.52359739792325,
+   "diff": -0.976402602076746
+  },
+  {
+   "key": {
+    "table": "design",
+    "item": "plant",
+    "quantity": "T_stack"
+   },
+   "name": "design plant T_stack",
+   "reference": 99.7,
+   "unit": "degC",
+   "source": "Table 1",
+   "note": "These values of Table 1 do not fit together in our calculation: a stack at 99.7 degC releases 38.1 MW in the LP economizer, the printed approach temperature of 34.7 K allows 29.1 MW",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 112.70096128923262,
+   "diff": 13.00096128923262
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:27:14+00:00"
+}

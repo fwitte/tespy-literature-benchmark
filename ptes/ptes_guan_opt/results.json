@@ -1,0 +1,628 @@
+{
+ "name": "ptes_guan_opt",
+ "family": "ptes",
+ "title": "Efficiency optimum (OPT)",
+ "source": "J. Guan, W. Han, Q. Liu, D. Han, F. Jiao (2026), Thermo-economic analysis of a Brayton-based pumped thermal energy storage system featuring dual-temperature heat storage, Applied Thermal Engineering 303, 132397, doi:10.1016/j.applthermaleng.2026.132397",
+ "notes": [
+  "The paper does not print the salt properties. TESPy uses the correlations of Zavoico (2001) for solar salt.",
+  "The exergy flows and the exergy destruction are not compared, because the paper does not give the dead state."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 19,
+  "connections": 26,
+  "variables": 23
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "HeatExchanger",
+     "label": "HEX 1",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HEX 1",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HEX 2",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 11.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HEX 2",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HEX 2",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "HEX 3",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HEX 4",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HEX 4",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HEX 4",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HEX 5",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HEX 5",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "HEX 5",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "HEX 6",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor 1",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 7.5,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor 1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor 2",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.5,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor 2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor 3",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor 3",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "expander 1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "expander 2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Air 1"
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "T",
+     "unit": "K",
+     "description": "temperature of the fluid",
+     "value": 298.15,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Air 1"
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "T",
+     "unit": "",
+     "description": "equation for linear relationship between two temperature values",
+     "value": null,
+     "text": "0 · 6 + 298.15"
+    },
+    {
+     "class": "PowerConnection",
+     "label": "e_discharge",
+     "parameter": "E",
+     "unit": "kW",
+     "description": "energy flow (system variable)",
+     "value": 10000.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "salt_cold",
+     "parameter": "T",
+     "unit": "K",
+     "description": "temperature of the fluid",
+     "value": 533.15,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "salt_hot",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "salt_hot",
+     "parameter": "T",
+     "unit": "K",
+     "description": "temperature of the fluid",
+     "value": 833.15,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "salt_hot",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "salt 1"
+    },
+    {
+     "class": "Connection",
+     "label": "water_hot",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "water storage pressure",
+     "parameter": "margin",
+     "unit": "",
+     "description": "",
+     "value": 1.05,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "performance",
+    "case": "opt",
+    "item": "system",
+    "quantity": "RTE"
+   },
+   "name": "performance opt system RTE",
+   "reference": 46.04,
+   "unit": "%",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 46.03971547349916,
+   "diff": -0.0002845265008417641
+  },
+  {
+   "key": {
+    "table": "states",
+    "case": "opt",
+    "item": "2",
+    "quantity": "T"
+   },
+   "name": "states opt 2 T",
+   "reference": 892.7,
+   "unit": "K",
+   "source": "Table 5",
+   "note": "The paper calculates air as a mixture with REFPROP, TESPy uses the pseudo-pure air of CoolProp",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 892.6924881621463,
+   "diff": -0.007511837853712677
+  },
+  {
+   "key": {
+    "table": "states",
+    "case": "opt",
+    "item": "4",
+    "quantity": "T"
+   },
+   "name": "states opt 4 T",
+   "reference": 332.79,
+   "unit": "K",
+   "source": "Table 5",
+   "note": "The paper calculates air as a mixture with REFPROP, TESPy uses the pseudo-pure air of CoolProp",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 332.7955469818753,
+   "diff": 0.005546981875284018
+  },
+  {
+   "key": {
+    "table": "states",
+    "case": "opt",
+    "item": "6",
+    "quantity": "T"
+   },
+   "name": "states opt 6 T",
+   "reference": 338.81,
+   "unit": "K",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 338.81362151799897,
+   "diff": 0.0036215179989653734
+  },
+  {
+   "key": {
+    "table": "states",
+    "case": "opt",
+    "item": "8",
+    "quantity": "T"
+   },
+   "name": "states opt 8 T",
+   "reference": 489.9,
+   "unit": "K",
+   "source": "Table 5",
+   "note": "The paper calculates air as a mixture with REFPROP, TESPy uses the pseudo-pure air of CoolProp",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 489.88701089671144,
+   "diff": -0.012989103288532533
+  },
+  {
+   "key": {
+    "table": "states",
+    "case": "opt",
+    "item": "10",
+    "quantity": "T"
+   },
+   "name": "states opt 10 T",
+   "reference": 517.45,
+   "unit": "K",
+   "source": "Table 5",
+   "note": "The paper calculates air as a mixture with REFPROP, TESPy uses the pseudo-pure air of CoolProp",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 517.4561298657054,
+   "diff": 0.006129865705361226
+  },
+  {
+   "key": {
+    "table": "states",
+    "case": "opt",
+    "item": "11",
+    "quantity": "T"
+   },
+   "name": "states opt 11 T",
+   "reference": 363.79,
+   "unit": "K",
+   "source": "Table 5",
+   "note": "With the printed states the water receives 17.13 MW in HEX 5 and releases 17.11 MW in HEX 2. TESPy closes this energy balance",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 363.9480913708285,
+   "diff": 0.15809137082845837
+  },
+  {
+   "key": {
+    "table": "states",
+    "case": "opt",
+    "item": "water hot",
+    "quantity": "p"
+   },
+   "name": "states opt water hot p",
+   "reference": 31.34,
+   "unit": "bar",
+   "source": "Table 5",
+   "note": "The paper states 5 % above the saturation pressure, but 31.34 bar is only 3.6 % above the 30.24 bar of 507.45 K",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 31.75809926606783,
+   "diff": 0.41809926606783065
+  },
+  {
+   "key": {
+    "table": "power",
+    "case": "opt",
+    "item": "EXP1",
+    "quantity": "power"
+   },
+   "name": "power opt EXP1 power",
+   "reference": 22051.0,
+   "unit": "kW",
+   "source": "Fig. 6",
+   "note": "The paper calculates air as a mixture with REFPROP, TESPy uses the pseudo-pure air of CoolProp",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 22049.812550875464,
+   "diff": -1.187449124536215
+  },
+  {
+   "key": {
+    "table": "power",
+    "case": "opt",
+    "item": "COM2",
+    "quantity": "power"
+   },
+   "name": "power opt COM2 power",
+   "reference": 4464.0,
+   "unit": "kW",
+   "source": "Fig. 6",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 4464.021396126202,
+   "diff": 0.021396126201580046
+  },
+  {
+   "key": {
+    "table": "power",
+    "case": "opt",
+    "item": "COM3",
+    "quantity": "power"
+   },
+   "name": "power opt COM3 power",
+   "reference": 21225.0,
+   "unit": "kW",
+   "source": "Fig. 6",
+   "note": "The paper calculates air as a mixture with REFPROP, TESPy uses the pseudo-pure air of CoolProp",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 21222.600014562173,
+   "diff": -2.3999854378271266
+  },
+  {
+   "key": {
+    "table": "heat",
+    "case": "opt",
+    "item": "HEX1",
+    "quantity": "Q"
+   },
+   "name": "heat opt HEX1 Q",
+   "reference": 38.8,
+   "unit": "MW",
+   "source": "Table A3",
+   "note": "The states of Table 5 and the net power of 10 MW give 38.83 MW",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 38.82892525059892,
+   "diff": 0.028925250598923924
+  },
+  {
+   "key": {
+    "table": "heat",
+    "case": "opt",
+    "item": "HEX2",
+    "quantity": "Q"
+   },
+   "name": "heat opt HEX2 Q",
+   "reference": 17.1,
+   "unit": "MW",
+   "source": "Table A3",
+   "note": "The states of Table 5 and the net power of 10 MW give 17.11 MW",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 17.108547752271235,
+   "diff": 0.008547752271233833
+  },
+  {
+   "key": {
+    "table": "heat",
+    "case": "opt",
+    "item": "HEX3",
+    "quantity": "Q"
+   },
+   "name": "heat opt HEX3 Q",
+   "reference": 4.48,
+   "unit": "MW",
+   "source": "Table A3",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 4.476171235998823,
+   "diff": -0.003828764001177376
+  },
+  {
+   "key": {
+    "table": "heat",
+    "case": "opt",
+    "item": "HEX6",
+    "quantity": "Q"
+   },
+   "name": "heat opt HEX6 Q",
+   "reference": 7.23,
+   "unit": "MW",
+   "source": "Table A3",
+   "note": "Follows from the temperature of state 11. With the printed states the water receives 17.13 MW in HEX 5 and releases 17.11 MW in HEX 2. TESPy closes this energy balance",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 7.244206262328856,
+   "diff": 0.014206262328855246
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:36:42+00:00"
+}

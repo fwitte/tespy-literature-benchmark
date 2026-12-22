@@ -1,0 +1,746 @@
+{
+ "name": "kcs112a",
+ "family": "kalina_double_pressure",
+ "title": "KCS 112a at the base condition",
+ "source": "Bahrampoury, Behbahaninia (2017), Thermodynamic optimization and thermoeconomic analysis of four double pressure Kalina cycles driven from Kalina cycle system 11, Energy Conversion and Management 152, 110-123, doi:10.1016/j.enconman.2017.09.046",
+ "notes": [
+  "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. With it the bubble pressure at the condenser outlet is 674 kPa instead of 695 kPa and the ammonia mass fractions of the separators differ by up to 0.008.",
+  "The economizer has no duty in the state tables of the paper. It is part of the evaporator here and its outlet states are not compared.",
+  "For the turbine with two inlets the paper takes the isentropic outlet state from the mixed entropy of both inlets. The two separate expansions used here give about 0.4 % less power.",
+  "In Table 6 no temperature difference of 8 K appears in the low temperature regenerator. Instead its cold outlet is saturated liquid, which is specified here."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 20,
+  "connections": 26,
+  "variables": 40
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "HeatExchanger",
+     "label": "HP eva",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 8.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HP eva",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HP eva",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HT reg",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 8.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HT reg",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HT reg",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LP eva",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 8.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LP eva",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LP eva",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LT reg",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LT reg",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "con",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "pump1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "pump2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "Desorber",
+     "label": "sep1",
+     "parameter": "Q",
+     "unit": "W",
+     "description": "heat transferred into the component",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Desorber",
+     "label": "sep2",
+     "parameter": "Q",
+     "unit": "W",
+     "description": "heat transferred into the component",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "tur2 HP inlet",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.85,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "tur2 LP inlet",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.85,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "15",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 0.3,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "15",
+     "parameter": "T",
+     "unit": "K",
+     "description": "temperature of the fluid",
+     "value": 308.15,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "15",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction of the two-phase solution",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "15",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "H2O 0.4, NH3 0.6"
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "16",
+     "parameter": "p",
+     "unit": "kPa",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1500.0,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "17",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction of the two-phase solution",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "18",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 0.15,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "19",
+     "parameter": "p",
+     "unit": "kPa",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 2500.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "20",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "20",
+     "parameter": "p",
+     "unit": "kPa",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 100.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "20",
+     "parameter": "T",
+     "unit": "K",
+     "description": "temperature of the fluid",
+     "value": 413.15,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "20",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CO2 0.0465033, N2 0.740019, O2 0.16906, water 0.0444176"
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "performance",
+    "point": "413.15",
+    "item": "KCS112a",
+    "quantity": "Q"
+   },
+   "name": "performance 413.15 KCS112a Q",
+   "reference": 207676.4,
+   "unit": "W",
+   "source": "Table 7",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The flue gas leaves the evaporator about 1 K warmer, because the bubble temperature of the working fluid at the pinch is higher.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 204790.02606837783,
+   "diff": -2886.3739316221618
+  },
+  {
+   "key": {
+    "table": "performance",
+    "point": "413.15",
+    "item": "KCS112a",
+    "quantity": "W_net"
+   },
+   "name": "performance 413.15 KCS112a W_net",
+   "reference": 16580.88,
+   "unit": "W",
+   "source": "Table 7",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The 3 % lower condensation pressure of G4-01 alone increases the net power by 3 to 4 %.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 16605.149619318505,
+   "diff": 24.26961931850383
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "1",
+    "quantity": "T"
+   },
+   "name": "state 413.15 1 T",
+   "reference": 364.52,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The bubble temperatures of G4-01 are about 1 K higher.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 365.3217450749865,
+   "diff": 0.8017450749865134
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "10",
+    "quantity": "T"
+   },
+   "name": "state 413.15 10 T",
+   "reference": 341.02,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The bubble temperatures of G4-01 are about 1 K higher.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 340.2600946236104,
+   "diff": -0.759905376389554
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "12",
+    "quantity": "m"
+   },
+   "name": "state 413.15 12 m",
+   "reference": 0.067,
+   "unit": "kg/s",
+   "source": "Table 6",
+   "note": "Follows from the ammonia mass fractions in the separator: 0.008 more in the liquid reduces the vapor flow by 0.0023 kg/s.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.06506117968770812,
+   "diff": -0.0019388203122918807
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "12",
+    "quantity": "xi"
+   },
+   "name": "state 413.15 12 xi",
+   "reference": 0.909,
+   "unit": "-",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. At the same temperature and pressure (separator 2, 405.15 K and 2500 kPa) the ammonia mass fraction of G4-01 is 0.008 higher in the liquid and 0.006 higher in the vapor.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.9152328091584679,
+   "diff": 0.006232809158467911
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "13",
+    "quantity": "xi"
+   },
+   "name": "state 413.15 13 xi",
+   "reference": 0.351,
+   "unit": "-",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. At the same temperature and pressure (separator 2, 405.15 K and 2500 kPa) the ammonia mass fraction of G4-01 is 0.008 higher in the liquid and 0.006 higher in the vapor.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.358538929964947,
+   "diff": 0.007538929964947039
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "14",
+    "quantity": "T"
+   },
+   "name": "state 413.15 14 T",
+   "reference": 351.89,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The turbine expands to the bubble pressure at the condenser outlet, which is 3 % lower with IAPWS G4-01 than with REFPROP 9.1. With the pressure of the paper the temperature is 1.1 K higher. Another 0.3 to 0.4 K are the difference of the two formulations for the same inlet states and outlet pressure.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 350.35475248175777,
+   "diff": -1.5352475182422154
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "14",
+    "quantity": "xi"
+   },
+   "name": "state 413.15 14 xi",
+   "reference": 0.935,
+   "unit": "-",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. At the same temperature and pressure (separator 2, 405.15 K and 2500 kPa) the ammonia mass fraction of G4-01 is 0.008 higher in the liquid and 0.006 higher in the vapor.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.9393905800948202,
+   "diff": 0.0043905800948201845
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "15",
+    "quantity": "p"
+   },
+   "name": "state 413.15 15 p",
+   "reference": 695.44,
+   "unit": "kPa",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The bubble pressure at 308.15 K of G4-01 is 3 % lower.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 674.0768163617703,
+   "diff": -21.36318363822977
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "16",
+    "quantity": "T"
+   },
+   "name": "state 413.15 16 T",
+   "reference": 308.32,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The bubble temperatures of G4-01 are about 1 K higher.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 308.3420782752216,
+   "diff": 0.02207827522158823
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "17",
+    "quantity": "T"
+   },
+   "name": "state 413.15 17 T",
+   "reference": 337.09,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The bubble temperatures of G4-01 are about 1 K higher.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 337.68482068431535,
+   "diff": 0.5948206843153798
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "19",
+    "quantity": "T"
+   },
+   "name": "state 413.15 19 T",
+   "reference": 337.35,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The bubble temperatures of G4-01 are about 1 K higher.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 337.95157398055005,
+   "diff": 0.6015739805500289
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "2",
+    "quantity": "m"
+   },
+   "name": "state 413.15 2 m",
+   "reference": 0.049,
+   "unit": "kg/s",
+   "source": "Table 6",
+   "note": "Follows from the ammonia mass fractions in the separator: 0.008 more in the liquid reduces the vapor flow by 0.0023 kg/s.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.047381707408268345,
+   "diff": -0.001618292591731657
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "2",
+    "quantity": "xi"
+   },
+   "name": "state 413.15 2 xi",
+   "reference": 0.972,
+   "unit": "-",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. At the same temperature and pressure (separator 2, 405.15 K and 2500 kPa) the ammonia mass fraction of G4-01 is 0.008 higher in the liquid and 0.006 higher in the vapor.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.9725623073650419,
+   "diff": 0.0005623073650419252
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "22",
+    "quantity": "T"
+   },
+   "name": "state 413.15 22 T",
+   "reference": 347.55,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The bubble temperatures of G4-01 are about 1 K higher.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 348.6282689550325,
+   "diff": 1.078268955032513
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "3",
+    "quantity": "xi"
+   },
+   "name": "state 413.15 3 xi",
+   "reference": 0.422,
+   "unit": "-",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. At the same temperature and pressure (separator 2, 405.15 K and 2500 kPa) the ammonia mass fraction of G4-01 is 0.008 higher in the liquid and 0.006 higher in the vapor.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.4279776656472402,
+   "diff": 0.005977665647240227
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "5",
+    "quantity": "T"
+   },
+   "name": "state 413.15 5 T",
+   "reference": 395.22,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The bubble temperatures of G4-01 are about 1 K higher.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 395.72025456981675,
+   "diff": 0.5002545698167182
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "6",
+    "quantity": "T"
+   },
+   "name": "state 413.15 6 T",
+   "reference": 385.2,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The bubble temperatures of G4-01 are about 1 K higher.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 384.81348389533173,
+   "diff": -0.38651610466826014
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "7",
+    "quantity": "T"
+   },
+   "name": "state 413.15 7 T",
+   "reference": 373.7,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The bubble temperatures of G4-01 are about 1 K higher.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 373.9853517651428,
+   "diff": 0.28535176514282057
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "7",
+    "quantity": "xi"
+   },
+   "name": "state 413.15 7 xi",
+   "reference": 0.39,
+   "unit": "-",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. At the same temperature and pressure (separator 2, 405.15 K and 2500 kPa) the ammonia mass fraction of G4-01 is 0.008 higher in the liquid and 0.006 higher in the vapor.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.3965310081384471,
+   "diff": 0.006531008138447092
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "8",
+    "quantity": "T"
+   },
+   "name": "state 413.15 8 T",
+   "reference": 330.44,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The bubble temperatures of G4-01 are about 1 K higher.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 331.6118761455482,
+   "diff": 1.1718761455481967
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "413.15",
+    "item": "9",
+    "quantity": "T"
+   },
+   "name": "state 413.15 9 T",
+   "reference": 330.56,
+   "unit": "K",
+   "source": "Table 6",
+   "note": "The paper uses REFPROP 9.1, TESPy the IAPWS G4-01 formulation for ammonia-water. The bubble temperatures of G4-01 are about 1 K higher.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 331.7472753607697,
+   "diff": 1.1872753607697177
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:36:14+00:00"
+}

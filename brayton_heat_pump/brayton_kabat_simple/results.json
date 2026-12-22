@@ -1,0 +1,552 @@
+{
+ "name": "brayton_kabat_simple",
+ "family": "brayton_heat_pump",
+ "title": "Simple recuperated cycle PA0-R",
+ "source": "N. Kabat, E. Jende, F. C. Yücel, P. Stathopoulos (2025), Thermodynamic analysis of a novel high-temperature heat pump cycle with inter cooled compression and reheated expansion based on the reversed Brayton cycle, International Journal of Sustainable Energy 44 (1), 2515452, doi:10.1080/14786451.2025.2515452",
+ "notes": [
+  "The pressures of Table A2 are headed bar_g in the paper. The model reads them as absolute pressures.",
+  "The paper does not print a mechanical efficiency. The value of 0.99 is the ratio of the thermal to the mechanical power of the machines in Table 6.",
+  "The thermal power of the turbine in Table 6 (-62.42 kW) is not compared. It might be a misprint: it repeats the heat flow of the internal heat exchanger, and the states of Table A2 give 57.0 kW.",
+  "The mass flow of the heat source, the heat flows of the low temperature and the internal heat exchanger and the logarithmic mean temperature differences of the high and the low temperature heat exchanger deviate more than the rounding of the paper and the properties of air explain. The cause is unknown."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 10,
+  "connections": 11,
+  "variables": 9
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "C",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.75,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HTHX",
+     "parameter": "Q",
+     "unit": "kW",
+     "description": "heat transfer from hot side",
+     "value": -150.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HTHX",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HTHX",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HTHX",
+     "parameter": "eff_max",
+     "unit": "",
+     "description": "maximum heat exchanger effectiveness",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "IHX",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "IHX",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "IHX",
+     "parameter": "eff_max",
+     "unit": "",
+     "description": "maximum heat exchanger effectiveness",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LTHX",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LTHX",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "LTHX",
+     "parameter": "eff_max",
+     "unit": "",
+     "description": "maximum heat exchanger effectiveness",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "T",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.85,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 0.728,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "air 1"
+    },
+    {
+     "class": "Connection",
+     "label": "I",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "I",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 100.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "I",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "air 1"
+    },
+    {
+     "class": "Connection",
+     "label": "II",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 250.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "III",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "III",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 60.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "III",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "air 1"
+    },
+    {
+     "class": "Connection",
+     "label": "IV",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": -30.0,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "performance",
+    "item": "C",
+    "quantity": "P_mech"
+   },
+   "name": "performance C P_mech",
+   "reference": 158.59,
+   "unit": "kW",
+   "source": "Table 6",
+   "note": "The model uses the real gas equation of state of CoolProp for air. With air as an ideal gas the pressures of the model agree within 0.008 bar, the powers within 0.1 kW and the temperatures within 0.5 K.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 158.29838741901173,
+   "diff": -0.2916125809882715
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "HTHX",
+    "quantity": "td_log"
+   },
+   "name": "performance HTHX td_log",
+   "reference": 43.29,
+   "unit": "K",
+   "source": "Table A3",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 42.739172873235134,
+   "diff": -0.5508271267648652
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "IHX",
+    "quantity": "Q"
+   },
+   "name": "performance IHX Q",
+   "reference": 62.42,
+   "unit": "kW",
+   "source": "Table 6",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 62.26443055205899,
+   "diff": -0.15556944794101213
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "IHX",
+    "quantity": "td_log"
+   },
+   "name": "performance IHX td_log",
+   "reference": 9.51,
+   "unit": "K",
+   "source": "Table A3",
+   "note": "The rounded inputs of the paper (mass flow to 0.001 kg/s, temperature V to 1 K) and the real gas equation of state for air change this value by up to 0.4 K.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 9.518971507582197,
+   "diff": 0.008971507582197447
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "LTHX",
+    "quantity": "Q"
+   },
+   "name": "performance LTHX Q",
+   "reference": 49.98,
+   "unit": "kW",
+   "source": "Table 6",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 50.10063413328784,
+   "diff": 0.12063413328784378
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "LTHX",
+    "quantity": "td_log"
+   },
+   "name": "performance LTHX td_log",
+   "reference": 18.91,
+   "unit": "K",
+   "source": "Table A3",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 18.77079426495568,
+   "diff": -0.139205735044321
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "T",
+    "quantity": "P_mech"
+   },
+   "name": "performance T P_mech",
+   "reference": -56.39,
+   "unit": "kW",
+   "source": "Table 6",
+   "note": "The model uses the real gas equation of state of CoolProp for air. With air as an ideal gas the pressures of the model agree within 0.008 bar, the powers within 0.1 kW and the temperatures within 0.5 K.",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": -56.24787730132835,
+   "diff": 0.14212269867164906
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "cycle",
+    "quantity": "COP_total"
+   },
+   "name": "performance cycle COP_total",
+   "reference": 1.96,
+   "unit": "-",
+   "source": "section 3.2",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 1.9607999401721192,
+   "diff": 0.0007999401721192623
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "1",
+    "quantity": "T"
+   },
+   "name": "states 1 T",
+   "reference": 113.0,
+   "unit": "degC",
+   "source": "Table A2",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 113.18658283709135,
+   "diff": 0.18658283709135048
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "2",
+    "quantity": "T"
+   },
+   "name": "states 2 T",
+   "reference": 323.0,
+   "unit": "degC",
+   "source": "Table A2",
+   "note": "The model uses the real gas equation of state of CoolProp for air. With air as an ideal gas the pressures of the model agree within 0.008 bar, the powers within 0.1 kW and the temperatures within 0.5 K.",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 322.37298874022406,
+   "diff": -0.6270112597759407
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "2",
+    "quantity": "p"
+   },
+   "name": "states 2 p",
+   "reference": 3.395,
+   "unit": "bar",
+   "source": "Table A2",
+   "note": "The model uses the real gas equation of state of CoolProp for air. With air as an ideal gas the pressures of the model agree within 0.008 bar, the powers within 0.1 kW and the temperatures within 0.5 K.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 3.3846037417678434,
+   "diff": -0.010396258232156619
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "3",
+    "quantity": "T"
+   },
+   "name": "states 3 T",
+   "reference": 123.0,
+   "unit": "degC",
+   "source": "Table A2",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 122.56685525380828,
+   "diff": -0.43314474619171506
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "4",
+    "quantity": "T"
+   },
+   "name": "states 4 T",
+   "reference": 38.0,
+   "unit": "degC",
+   "source": "Table A2",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 38.079844676236974,
+   "diff": 0.07984467623697356
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "5",
+    "quantity": "T"
+   },
+   "name": "states 5 T",
+   "reference": -40.0,
+   "unit": "degC",
+   "source": "Table A2",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": -40.00638551970218,
+   "diff": -0.006385519702178044
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "6",
+    "quantity": "T"
+   },
+   "name": "states 6 T",
+   "reference": 28.0,
+   "unit": "degC",
+   "source": "Table A2",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 28.420813543706913,
+   "diff": 0.42081354370691315
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "I",
+    "quantity": "m"
+   },
+   "name": "states I m",
+   "reference": 0.979,
+   "unit": "kg/s",
+   "source": "Table A2",
+   "note": "",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.9789659741836084,
+   "diff": -3.402581639155855e-05
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "III",
+    "quantity": "m"
+   },
+   "name": "states III m",
+   "reference": 0.552,
+   "unit": "kg/s",
+   "source": "Table A2",
+   "note": "",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.5532202486724345,
+   "diff": 0.0012202486724344208
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:27:13+00:00"
+}

@@ -1,0 +1,1017 @@
+{
+ "name": "sco2_alfani_s3",
+ "family": "sco2",
+ "title": "Part load, variable CO2 inventory (S3)",
+ "source": "D. Alfani, M. Binotti, E. Macchi, P. Silva, M. Astolfi (2021), sCO2 power plants for waste heat recovery: design optimization and part-load operation strategies, Applied Thermal Engineering 195, 117013, doi:10.1016/j.applthermaleng.2021.117013 (accepted manuscript)",
+ "notes": [
+  "The paper uses turbomachinery maps and heat exchanger geometries that are not published. In TESPy the cycle pressures, the turbine inlet temperature and the isentropic efficiencies of Table 10 are inputs, and the heat exchangers scale their design UA (heat transfer coefficient times area) with the mass flows.",
+  "The paper keeps the stack at 150 degC and mixes both CO2 branches at the same temperature. With the scaled heat exchangers both conditions together have no solution. The TESPy model keeps the stack temperature and lets the branches mix at temperatures that differ by 2 to 8 K."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 14,
+  "connections": 17,
+  "variables": 19
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "HeatExchanger",
+     "label": "bypass heat exchanger",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "cooling water pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.75,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "heat rejection unit",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.995,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "heat rejection unit",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 1.5,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "primary heat exchanger",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "primary heat exchanger",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 2.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.85,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "c1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 79.88,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "c1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 33.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "c1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CO2 1"
+    },
+    {
+     "class": "Connection",
+     "label": "c2",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 250.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "c3b",
+     "parameter": "T",
+     "unit": "",
+     "description": "equation for linear relationship between two temperature values",
+     "value": null,
+     "text": "1 · c3a + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "c4",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 411.17,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fg1",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 50.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fg1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fg1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 550.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fg1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "flue gas 1"
+    },
+    {
+     "class": "Connection",
+     "label": "fg3",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 150.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.5,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 20.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "w3",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.5,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w3",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 27.0,
+     "text": ""
+    }
+   ],
+   "changing": []
+  },
+  "offdesign": {
+   "points": [
+    "S3 90",
+    "S3 70",
+    "S3 50",
+    "S3 30"
+   ],
+   "rows": [
+    {
+     "class": "HeatExchanger",
+     "label": "bypass heat exchanger",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "cooling water pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.75,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "primary heat exchanger",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "c1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 33.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "c1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CO2 1"
+    },
+    {
+     "class": "Connection",
+     "label": "fg1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fg1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 550.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "fg1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "flue gas 1"
+    },
+    {
+     "class": "Connection",
+     "label": "fg3",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 150.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.5,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 20.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "w3",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.5,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator heat transfer",
+     "parameter": "UA",
+     "unit": "",
+     "description": "",
+     "value": 1321909.1345313657,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator heat transfer",
+     "parameter": "m_hot",
+     "unit": "",
+     "description": "",
+     "value": 87.16552833014485,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator heat transfer",
+     "parameter": "m_cold",
+     "unit": "",
+     "description": "",
+     "value": 61.6405414884164,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator heat transfer",
+     "parameter": "r_hot",
+     "unit": "",
+     "description": "",
+     "value": 0.5,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator heat transfer",
+     "parameter": "r_cold",
+     "unit": "",
+     "description": "",
+     "value": 0.5,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator heat transfer",
+     "parameter": "a_hot",
+     "unit": "",
+     "description": "",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator heat transfer",
+     "parameter": "a_cold",
+     "unit": "",
+     "description": "",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "bhe heat transfer",
+     "parameter": "UA",
+     "unit": "",
+     "description": "",
+     "value": 159019.7483332411,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "bhe heat transfer",
+     "parameter": "m_hot",
+     "unit": "",
+     "description": "",
+     "value": 50.0,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "bhe heat transfer",
+     "parameter": "m_cold",
+     "unit": "",
+     "description": "",
+     "value": 25.524986841728452,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "bhe heat transfer",
+     "parameter": "r_hot",
+     "unit": "",
+     "description": "",
+     "value": 0.37213814485123486,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "bhe heat transfer",
+     "parameter": "r_cold",
+     "unit": "",
+     "description": "",
+     "value": 0.6278618551487651,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "bhe heat transfer",
+     "parameter": "a_hot",
+     "unit": "",
+     "description": "",
+     "value": 0.6,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "bhe heat transfer",
+     "parameter": "a_cold",
+     "unit": "",
+     "description": "",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "phe heat transfer",
+     "parameter": "UA",
+     "unit": "",
+     "description": "",
+     "value": 204743.2615061462,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "phe heat transfer",
+     "parameter": "m_hot",
+     "unit": "",
+     "description": "",
+     "value": 50.0,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "phe heat transfer",
+     "parameter": "m_cold",
+     "unit": "",
+     "description": "",
+     "value": 87.16552833014485,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "phe heat transfer",
+     "parameter": "r_hot",
+     "unit": "",
+     "description": "",
+     "value": 0.5015954760593039,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "phe heat transfer",
+     "parameter": "r_cold",
+     "unit": "",
+     "description": "",
+     "value": 0.4984045239406961,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "phe heat transfer",
+     "parameter": "a_hot",
+     "unit": "",
+     "description": "",
+     "value": 0.6,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "phe heat transfer",
+     "parameter": "a_cold",
+     "unit": "",
+     "description": "",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hru heat transfer",
+     "parameter": "UA",
+     "unit": "",
+     "description": "",
+     "value": 896398.7763699675,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hru heat transfer",
+     "parameter": "m_hot",
+     "unit": "",
+     "description": "",
+     "value": 87.16552833014485,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hru heat transfer",
+     "parameter": "m_cold",
+     "unit": "",
+     "description": "",
+     "value": 554.9602675948788,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hru heat transfer",
+     "parameter": "r_hot",
+     "unit": "",
+     "description": "",
+     "value": 0.9623923563036304,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hru heat transfer",
+     "parameter": "r_cold",
+     "unit": "",
+     "description": "",
+     "value": 0.03760764369636963,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hru heat transfer",
+     "parameter": "a_hot",
+     "unit": "",
+     "description": "",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hru heat transfer",
+     "parameter": "a_cold",
+     "unit": "",
+     "description": "",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator hot side pressure drop",
+     "parameter": "dp",
+     "unit": "",
+     "description": "",
+     "value": 81092.33033856284,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator hot side pressure drop",
+     "parameter": "m",
+     "unit": "",
+     "description": "",
+     "value": 87.16552833014485,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator hot side pressure drop",
+     "parameter": "v",
+     "unit": "",
+     "description": "",
+     "value": 0.009576408832398818,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "phe co2 side pressure drop",
+     "parameter": "dp",
+     "unit": "",
+     "description": "",
+     "value": 200000.0,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "phe co2 side pressure drop",
+     "parameter": "m",
+     "unit": "",
+     "description": "",
+     "value": 87.16552833014485,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "phe co2 side pressure drop",
+     "parameter": "v",
+     "unit": "",
+     "description": "",
+     "value": 0.004675919606369771,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hru co2 side pressure drop",
+     "parameter": "dp",
+     "unit": "",
+     "description": "",
+     "value": 40140.703517586924,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hru co2 side pressure drop",
+     "parameter": "m",
+     "unit": "",
+     "description": "",
+     "value": 87.16552833014485,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hru co2 side pressure drop",
+     "parameter": "v",
+     "unit": "",
+     "description": "",
+     "value": 0.003914933955963914,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hru water side pressure drop",
+     "parameter": "dp",
+     "unit": "",
+     "description": "",
+     "value": 150000.0,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hru water side pressure drop",
+     "parameter": "m",
+     "unit": "",
+     "description": "",
+     "value": 554.9602675948788,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hru water side pressure drop",
+     "parameter": "v",
+     "unit": "",
+     "description": "",
+     "value": 0.001002591064387917,
+     "text": ""
+    }
+   ],
+   "changing": [
+    {
+     "class": "Compressor",
+     "label": "compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "values": [
+      0.802,
+      0.8009999999999999,
+      0.8,
+      0.795
+     ]
+    },
+    {
+     "class": "Turbine",
+     "label": "turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "values": [
+      0.85,
+      0.8490000000000001,
+      0.84,
+      0.804
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "c1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "values": [
+      79.69,
+      78.29,
+      77.51,
+      76.78
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "c2",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "values": [
+      233.64,
+      201.2,
+      169.04,
+      138.16
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "c4",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "values": [
+      414.93,
+      417.96,
+      415.24,
+      393.18
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "fg1",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "values": [
+      45.0,
+      35.0,
+      25.0,
+      15.0
+     ]
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "part_load",
+    "point": "S3 90",
+    "item": "plant",
+    "quantity": "P_aux"
+   },
+   "name": "part_load S3 90 plant P_aux",
+   "reference": 0.07,
+   "unit": "MW",
+   "source": "Table 10",
+   "note": "Simplification of the TESPy model: the UA of the heat rejection unit is scaled with the mass flows. The pump power reacts strongly to it, 10 % less UA gives 0.725 MW",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 0.06315865663506523,
+   "diff": -0.006841343364934777
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "S3 90",
+    "item": "plant",
+    "quantity": "P_net"
+   },
+   "name": "part_load S3 90 plant P_net",
+   "reference": 5.74,
+   "unit": "MW",
+   "source": "Table 10",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 5.737644390321935,
+   "diff": -0.0023556096780650293
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "S3 70",
+    "item": "plant",
+    "quantity": "P_aux"
+   },
+   "name": "part_load S3 70 plant P_aux",
+   "reference": 0.03,
+   "unit": "MW",
+   "source": "Table 10",
+   "note": "Simplification of the TESPy model: the UA of the heat rejection unit is scaled with the mass flows. The pump power reacts strongly to it, 10 % less UA gives 0.072 MW",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 0.01604077463590668,
+   "diff": -0.01395922536409332
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "S3 70",
+    "item": "plant",
+    "quantity": "P_net"
+   },
+   "name": "part_load S3 70 plant P_net",
+   "reference": 4.46,
+   "unit": "MW",
+   "source": "Table 10",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 4.460199404440184,
+   "diff": 0.00019940444018384795
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "S3 50",
+    "item": "plant",
+    "quantity": "P_aux"
+   },
+   "name": "part_load S3 50 plant P_aux",
+   "reference": 0.01,
+   "unit": "MW",
+   "source": "Table 10",
+   "note": "Simplification of the TESPy model: the UA of the heat rejection unit is scaled with the mass flows. The pump power reacts strongly to it, 10 % less UA gives 0.0052 MW",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 0.002302591205570264,
+   "diff": -0.007697408794429737
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "S3 50",
+    "item": "plant",
+    "quantity": "P_net"
+   },
+   "name": "part_load S3 50 plant P_net",
+   "reference": 3.05,
+   "unit": "MW",
+   "source": "Table 10",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 3.0502900125314927,
+   "diff": 0.0002900125314928559
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "S3 30",
+    "item": "plant",
+    "quantity": "P_aux"
+   },
+   "name": "part_load S3 30 plant P_aux",
+   "reference": 0.0,
+   "unit": "MW",
+   "source": "Table 10",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 0.0001250890486870079,
+   "diff": 0.0001250890486870079
+  },
+  {
+   "key": {
+    "table": "part_load",
+    "point": "S3 30",
+    "item": "plant",
+    "quantity": "P_net"
+   },
+   "name": "part_load S3 30 plant P_net",
+   "reference": 1.58,
+   "unit": "MW",
+   "source": "Table 10",
+   "note": "The heat exchangers scale their design UA with the mass flows, the paper uses a geometry it does not publish",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "offdesign",
+   "tespy": 1.5870605886732518,
+   "diff": 0.007060588673251766
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:36:46+00:00"
+}

@@ -1,0 +1,578 @@
+{
+ "name": "kalina_unterhaching_model4",
+ "family": "kalina",
+ "title": "Model-4",
+ "source": "Dawo, Wieland, Spliethoff (2019), Kalina power plant part load modeling, Energy 174, 625-637, doi:10.1016/j.energy.2019.02.173",
+ "notes": [
+  "The reference values are read from the raster image of Fig. 8 to about 10 kW and 0.1 kg/s. The markers of the maximum operating point MP overlap and are read from their visible part.",
+  "The mass flows of points P1 to P3 overlap in Fig. 8 and cannot be assigned to a point. They are not compared.",
+  "The paper uses Aspen Plus with a property method it does not state. TESPy uses the IAPWS G4-01 formulation for ammonia-water mixtures.",
+  "The heat transfer coefficient times area (UA) of the recuperator follows from the measured temperature T9. The measured temperatures of its two sides give different heat flows (12.4 and 16.7 MW), so only one side can be met.",
+  "Model-4: turbine efficiency polynomial of Eq. 1, constant turbine outlet pressure and UA over the mass flow with the fitted exponents. Eq. 1 gives 0.991 times the design efficiency at the design point, so the power at MP is 0.9 % below the one of the design."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 12,
+  "connections": 14,
+  "variables": 18
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "condenser",
+     "parameter": "dp",
+     "unit": "bar",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 0.0597,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.6832,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 1.342,
+     "text": ""
+    },
+    {
+     "class": "Valve",
+     "label": "mixing point loss",
+     "parameter": "dp",
+     "unit": "bar",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 0.1705,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.23,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.3091,
+     "text": ""
+    },
+    {
+     "class": "Desorber",
+     "label": "separator",
+     "parameter": "Q",
+     "unit": "kW",
+     "description": "heat transferred into the component",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.6618,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "1",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 29.2,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "10",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 8.36,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "10",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction of the two-phase solution",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "10",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "H2O 0.11, NH3 0.89"
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "3",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 119.98,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "4",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 18.7,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "9",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 48.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 121.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 9.1,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 123.9,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    }
+   ],
+   "changing": []
+  },
+  "offdesign": {
+   "points": [
+    "MP",
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+   ],
+   "rows": [
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "condenser",
+     "parameter": "dp",
+     "unit": "bar",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 0.0597,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.6832,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 1.342,
+     "text": ""
+    },
+    {
+     "class": "Valve",
+     "label": "mixing point loss",
+     "parameter": "dp",
+     "unit": "bar",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 0.1705,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.23,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "recuperator",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 0.3091,
+     "text": ""
+    },
+    {
+     "class": "Desorber",
+     "label": "separator",
+     "parameter": "Q",
+     "unit": "kW",
+     "description": "heat transferred into the component",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "turbine",
+     "parameter": "eta_s_char",
+     "unit": "",
+     "description": "isentropic efficiency lookup table for offdesign",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "10",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction of the two-phase solution",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "10",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "H2O 0.11, NH3 0.89"
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "3",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 119.98,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "4",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 18.7,
+     "text": ""
+    },
+    {
+     "class": "SolutionConnection",
+     "label": "5",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 8.820200000000002,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "evaporator UA power law",
+     "parameter": "UA_design",
+     "unit": "",
+     "description": "",
+     "value": 6277247.0316443825,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "evaporator UA power law",
+     "parameter": "m_design",
+     "unit": "",
+     "description": "",
+     "value": 29.2,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "evaporator UA power law",
+     "parameter": "exponent",
+     "unit": "",
+     "description": "",
+     "value": 1.12,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator UA power law",
+     "parameter": "UA_design",
+     "unit": "",
+     "description": "",
+     "value": 391150.72477387113,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator UA power law",
+     "parameter": "m_design",
+     "unit": "",
+     "description": "",
+     "value": 29.2,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "recuperator UA power law",
+     "parameter": "exponent",
+     "unit": "",
+     "description": "",
+     "value": 1.16,
+     "text": ""
+    }
+   ],
+   "changing": [
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "values": [
+      121.7,
+      80.0,
+      84.0,
+      91.0,
+      64.0
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "values": [
+      9.1,
+      8.51,
+      8.98,
+      8.69,
+      8.32
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "A",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "values": [
+      123.9,
+      124.0,
+      124.0,
+      124.0,
+      124.0
+     ]
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "power",
+    "point": "MP",
+    "item": "turbine",
+    "quantity": "P"
+   },
+   "name": "power MP turbine P",
+   "reference": 2370.0,
+   "unit": "kW",
+   "source": "Fig. 8 left",
+   "note": "The paper's model circulates 30.38 kg/s at the maximum operating point, 4 % more than the 29.2 kg/s of its Table 2, which are set here. The power per kg of working fluid agrees within 0.3 % there.",
+   "atol": 10.0,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "offdesign",
+   "tespy": 2276.145197405698,
+   "diff": -93.85480259430187
+  },
+  {
+   "key": {
+    "table": "power",
+    "point": "P1",
+    "item": "turbine",
+    "quantity": "P"
+   },
+   "name": "power P1 turbine P",
+   "reference": 1278.0,
+   "unit": "kW",
+   "source": "Fig. 8 left",
+   "note": "The paper's model circulates 30.38 kg/s at the maximum operating point, 4 % more than the 29.2 kg/s of its Table 2, which are set here. The power per kg of working fluid agrees within 0.3 % there.",
+   "atol": 10.0,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "offdesign",
+   "tespy": 1266.2085984736038,
+   "diff": -11.791401526396157
+  },
+  {
+   "key": {
+    "table": "power",
+    "point": "P2",
+    "item": "turbine",
+    "quantity": "P"
+   },
+   "name": "power P2 turbine P",
+   "reference": 1407.0,
+   "unit": "kW",
+   "source": "Fig. 8 left",
+   "note": "The paper's model circulates 30.38 kg/s at the maximum operating point, 4 % more than the 29.2 kg/s of its Table 2, which are set here. The power per kg of working fluid agrees within 0.3 % there.",
+   "atol": 10.0,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "offdesign",
+   "tespy": 1362.6645397218347,
+   "diff": -44.33546027816533
+  },
+  {
+   "key": {
+    "table": "power",
+    "point": "P3",
+    "item": "turbine",
+    "quantity": "P"
+   },
+   "name": "power P3 turbine P",
+   "reference": 1564.0,
+   "unit": "kW",
+   "source": "Fig. 8 left",
+   "note": "The paper's model circulates 30.38 kg/s at the maximum operating point, 4 % more than the 29.2 kg/s of its Table 2, which are set here. The power per kg of working fluid agrees within 0.3 % there.",
+   "atol": 10.0,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "offdesign",
+   "tespy": 1534.112969585712,
+   "diff": -29.887030414287892
+  },
+  {
+   "key": {
+    "table": "power",
+    "point": "P4",
+    "item": "turbine",
+    "quantity": "P"
+   },
+   "name": "power P4 turbine P",
+   "reference": 910.0,
+   "unit": "kW",
+   "source": "Fig. 8 left",
+   "note": "The paper's model circulates 30.38 kg/s at the maximum operating point, 4 % more than the 29.2 kg/s of its Table 2, which are set here. The power per kg of working fluid agrees within 0.3 % there.",
+   "atol": 10.0,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "offdesign",
+   "tespy": 896.9967572921706,
+   "diff": -13.003242707829372
+  },
+  {
+   "key": {
+    "table": "state",
+    "point": "P4",
+    "item": "1",
+    "quantity": "m"
+   },
+   "name": "state P4 1 m",
+   "reference": 15.38,
+   "unit": "kg/s",
+   "source": "Fig. 8 right",
+   "note": "The paper's model circulates 30.38 kg/s at the maximum operating point, 4 % more than the 29.2 kg/s of its Table 2, which are set here. The power per kg of working fluid agrees within 0.3 % there.",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "offdesign",
+   "tespy": 15.012728800703071,
+   "diff": -0.36727119929692975
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:35:58+00:00"
+}

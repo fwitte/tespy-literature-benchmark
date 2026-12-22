@@ -1,0 +1,1160 @@
+{
+ "name": "zoder_ccgt",
+ "family": "zoder",
+ "title": "Combined cycle with district heating, without reference values",
+ "source": "M. Zoder, J. Balke, M. Hofmann, G. Tsatsaronis (2018), Simulation and exergy analysis of energy conversion processes using a free and open-source framework - Python-based object-oriented programming for gas- and steam turbine cycles, Energies 11, 2609, doi:10.3390/en11102609",
+ "notes": [
+  "The paper publishes no stream table and no plant results besides shares of exergy, so there are no values to compare. The table shows the results of the model."
+ ],
+ "converged": true,
+ "validated": false,
+ "size": {
+  "components": 81,
+  "connections": 119,
+  "variables": 130
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "## Results of the base case\n\n| result | value |\n|---|---:|\n| net power in MW | 582.6 |\n| gas turbine power (electric) in MW | 398 |\n| steam turbine power (electric) in MW | 187.9 |\n| district heat in MW | 180 |\n| fuel heat input (LHV) in MW | 1041 |\n| net efficiency in % | 55.97 |\n| fuel utilisation in % | 73.26 |\n| live steam mass flow in kg/s | 111.5 |\n| stack temperature in degC | 94.8 |\n| condenser pressure in bar | 0.02986 |\n| COT - TIT in K | 180.3 |\n",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "AC",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "value": 19.0,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "AC",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.875,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "AC losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.990025,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "CON",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "CON",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "CON",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "CPH1",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "CPH1",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "CPH1",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "CPH2",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "CPH2",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "ECO1",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "ECO1",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "ECO1",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "ECO2",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "ECO2",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "ECO2",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "ECO3",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "ECO3",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "ECO4",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "ECO4",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "EVAP1",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "EVAP1",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.997,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "EVAP1",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "EVAP2",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "EVAP2",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.997,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "EVAP2",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "EVAP3",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "EVAP3",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.997,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "EVAP3",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.97,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "EXP",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.89,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "EXP losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.990025,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "FPH",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "FPH",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "FPH",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "GT generator",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.995,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "HC1",
+     "parameter": "Q",
+     "unit": "MW",
+     "description": "heat transfer from hot side",
+     "value": -60.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "HC1",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "HC1",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "HC1",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "HC2",
+     "parameter": "Q",
+     "unit": "MW",
+     "description": "heat transfer from hot side",
+     "value": -60.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "HC2",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "HC2",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "HC2",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "HC3",
+     "parameter": "Q",
+     "unit": "MW",
+     "description": "heat transfer from hot side",
+     "value": -60.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "HC3",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "HC3",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "HC3",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "P1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "P2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "P3",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "P4",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "RH1",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "RH1",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "RH2",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "RH2",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "RH3",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "RH3",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "SC",
+     "parameter": "lamb",
+     "unit": "",
+     "description": "available oxygen to stoichiometric oxygen ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "SC",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet 0 to inlet 0 pressure ratio",
+     "value": 0.95,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "SC",
+     "parameter": "eta",
+     "unit": "",
+     "description": "heat dissipation ratio relative to thermal input",
+     "value": 0.98,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH1",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH1",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH2",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH2",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH3",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH3",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH4",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH4",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH5",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH5",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH5",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH6",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH6",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.998,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "SH6",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.99,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "ST generator",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.995,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "ST1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "ST2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "ST3",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "ST4",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "ST5",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "motor P1",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.995,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "motor P2",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.995,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "motor P3",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.995,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "motor P4",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.995,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Ar 0.0127751, CO2 0.000454, H2O 0.00402806, N2 0.752226, O2 0.230517"
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "p",
+     "unit": "",
+     "description": "equation for linear relationship between two pressure values",
+     "value": null,
+     "text": "1 · 2 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "T",
+     "unit": "",
+     "description": "equation for linear relationship between two temperature values",
+     "value": null,
+     "text": "1 · 9 + 190"
+    },
+    {
+     "class": "Connection",
+     "label": "13",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 1340.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "31",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "33",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "43",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "44",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "45",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 420.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "46",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 480.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "47",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 540.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "48",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 170.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "48",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 600.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "48",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.9 · 4 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "51",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "53",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "56",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "57",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "60",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 440.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "61",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 520.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "62",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 34.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "62",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 600.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "65",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 4.5,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "67",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 2.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "69",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "71",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "71",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 65.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "71",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "74",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 130.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "9",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "9",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CH4 0.718635, CO2 0.0425587, N2 0.155014, butane 0.00624508, ethane 0.0581551, nHexane 0.00324076, nPentane 0.00193805, propane 0.0142139"
+    },
+    {
+     "class": "Connection",
+     "label": "91",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "91",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 8.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "91",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "92",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 2.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "93",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 14.0,
+     "text": ""
+    },
+    {
+     "class": "PowerConnection",
+     "label": "e_gt_net",
+     "parameter": "E",
+     "unit": "MW",
+     "description": "energy flow (system variable)",
+     "value": 400.0,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:42:57+00:00"
+}

@@ -1,0 +1,548 @@
+{
+ "name": "co2_hthp_steinberg_versions",
+ "family": "co2_hthp",
+ "title": "Three versions for two steam demands (Table 2)",
+ "source": "L. Steinberg, S. Glos et al. (2025), Analysis and design of an ultra-high temperature heat pump using CO2 providing carbon-neutral industrial heat, 6th European sCO2 Conference for Energy Systems, Delft, 2025-sCO2.eu-191, doi:10.17185/duepublico/83312",
+ "notes": [
+  "LP steam is process steam at 6 bar and 200 degC, MP steam at 31 bar and 300 degC.",
+  "The paper prints neither the pressure losses of the heat exchangers nor the mechanical efficiency. The model uses a pressure loss of 4.4 % per passage of the working fluid and a mechanical efficiency of 0.976. Both are fitted to the COP and the high pressure of version 1 with MP steam, so these two values are not compared.",
+  "The same pressure loss does not fit both steam demands: the high pressure of version 1 with LP steam is met with 6.8 %.",
+  "In versions 2 and 3 the paper varies the temperature differences for the highest COP. The model takes the best of five temperature differences between the working fluid and the boiling water at the cold end of the steam evaporator (5, 8, 11, 15 and 20 K)."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 14,
+  "connections": 17,
+  "variables": 14
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [
+    "LP steam, version 1",
+    "LP steam, version 2",
+    "LP steam, version 3",
+    "MP steam, version 2",
+    "MP steam, version 3"
+   ],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.833,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.956,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "evaporator",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "feed water pump",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.88,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "internal heat exchanger",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 0.956,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "internal heat exchanger",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 0.956,
+     "text": ""
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "internal heat exchanger",
+     "parameter": "td_pinch",
+     "unit": "Δ°C",
+     "description": "equation for minimum pinch",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CO2 1"
+    },
+    {
+     "class": "Connection",
+     "label": "sink in",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "sink in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "sink in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "sink in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "source in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 2.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "source in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 33.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "source in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "source out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 23.0,
+     "text": ""
+    }
+   ],
+   "changing": [
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "heat sink",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "values": [
+      0.956,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "heat sink",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "values": [
+      0.0,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "heat sink",
+     "parameter": "td_pinch",
+     "unit": "Δ°C",
+     "description": "equation for minimum pinch",
+     "values": [
+      5.0,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "class": "Turbine",
+     "label": "turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "values": [
+      0.825,
+      0.825,
+      null,
+      0.825,
+      null
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "values": [
+      0.6,
+      0.6,
+      null,
+      0.6,
+      null
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "sink out",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "values": [
+      6.0,
+      6.0,
+      6.0,
+      31.0,
+      31.0
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "sink out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "values": [
+      200.0,
+      200.0,
+      200.0,
+      300.0,
+      300.0
+     ]
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "economizer",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "values": [
+      null,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "steam evaporator and superheater",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "values": [
+      null,
+      5.0,
+      5.0,
+      8.0,
+      15.0
+     ]
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "steam evaporator and superheater",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "values": [
+      null,
+      0.956,
+      0.956,
+      0.956,
+      0.956
+     ]
+    },
+    {
+     "class": "SectionedHeatExchanger",
+     "label": "steam evaporator and superheater",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "values": [
+      null,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "boiling water",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "values": [
+      null,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "economizer pinch",
+     "parameter": "pinch",
+     "unit": "",
+     "description": "",
+     "values": [
+      null,
+      5.0,
+      5.0,
+      5.0,
+      5.0
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "2",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "values": [
+      null,
+      null,
+      300.0,
+      null,
+      300.0
+     ]
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "LP steam",
+    "item": "version 1",
+    "quantity": "COP"
+   },
+   "name": "LP steam version 1 COP",
+   "reference": 1.773,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "The paper estimates the pressure losses of every heat exchanger but does not print them. The model uses 4.4 % for all of them. With 6.8 % instead, the COP of version 1 with LP steam changes by 0.044.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 1.800474712651318,
+   "diff": 0.02747471265131818
+  },
+  {
+   "key": {
+    "table": "LP steam",
+    "item": "version 1",
+    "quantity": "p_high"
+   },
+   "name": "LP steam version 1 p_high",
+   "reference": 209.3,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The paper estimates the pressure losses of every heat exchanger but does not print them. The model uses 4.4 % for all of them. The high pressure of version 1 with LP steam is met with 6.8 %.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 202.93972695848095,
+   "diff": -6.360273041519065
+  },
+  {
+   "key": {
+    "table": "LP steam",
+    "item": "version 2",
+    "quantity": "COP"
+   },
+   "name": "LP steam version 2 COP",
+   "reference": 1.912,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "The paper estimates the pressure losses of every heat exchanger but does not print them. The model uses 4.4 % for all of them. With 6.8 % instead, the COP of version 1 with LP steam changes by 0.044.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 1.9255288983967493,
+   "diff": 0.013528898396749423
+  },
+  {
+   "key": {
+    "table": "LP steam",
+    "item": "version 2",
+    "quantity": "p_high"
+   },
+   "name": "LP steam version 2 p_high",
+   "reference": 154.3,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The paper estimates the pressure losses of every heat exchanger but does not print them. The model uses 4.4 % for all of them. The high pressure of version 1 with LP steam is met with 6.8 %.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 153.13775283153564,
+   "diff": -1.1622471684643756
+  },
+  {
+   "key": {
+    "table": "LP steam",
+    "item": "version 3",
+    "quantity": "COP"
+   },
+   "name": "LP steam version 3 COP",
+   "reference": 1.79,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "The paper estimates the pressure losses of every heat exchanger but does not print them. The model uses 4.4 % for all of them. With 6.8 % instead, the COP of version 1 with LP steam changes by 0.044.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 1.8053556750494175,
+   "diff": 0.015355675049417483
+  },
+  {
+   "key": {
+    "table": "MP steam",
+    "item": "version 2",
+    "quantity": "COP"
+   },
+   "name": "MP steam version 2 COP",
+   "reference": 1.76,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "The paper estimates the pressure losses of every heat exchanger but does not print them. The model uses 4.4 % for all of them. With 6.8 % instead, the COP of version 1 with LP steam changes by 0.044.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 1.7483819861825611,
+   "diff": -0.011618013817438877
+  },
+  {
+   "key": {
+    "table": "MP steam",
+    "item": "version 2",
+    "quantity": "p_high"
+   },
+   "name": "MP steam version 2 p_high",
+   "reference": 153.2,
+   "unit": "bar",
+   "source": "Table 2",
+   "note": "The paper estimates the pressure losses of every heat exchanger but does not print them. The model uses 4.4 % for all of them. The high pressure of version 1 with LP steam is met with 6.8 %.",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 153.21233047803787,
+   "diff": 0.012330478037881676
+  },
+  {
+   "key": {
+    "table": "MP steam",
+    "item": "version 3",
+    "quantity": "COP"
+   },
+   "name": "MP steam version 3 COP",
+   "reference": 1.685,
+   "unit": "-",
+   "source": "Table 2",
+   "note": "The paper estimates the pressure losses of every heat exchanger but does not print them. The model uses 4.4 % for all of them. With 6.8 % instead, the COP of version 1 with LP steam changes by 0.044.",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 1.6723395343940073,
+   "diff": -0.012660465605992766
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:36:12+00:00"
+}

@@ -1,0 +1,1596 @@
+{
+ "name": "hp18_hen2",
+ "family": "heat_pumps",
+ "title": "Heat exchanger network 2",
+ "source": "Jørgensen, Ommen, Markussen, Rothuizen, Hoffmann, Elmegaard (2018), Design and optimization of the heat exchanger network for district heating ammonia heat pumps connected in series, 13th IIR Gustav Lorentzen Conference, pp. 1225-1235, doi:10.18462/iir.gl.2018.1400",
+ "notes": [
+  "The paper gives no properties of the oil. The heat capacity of the oil in the model is fitted to the published duties and temperatures of the oil coolers.",
+  "The model splits the compressor power differently between the two stages. The low stages need more and the high stages less power than published, while the sum agrees within 0.3 %. The discharge temperatures and the duties of the desuperheaters deviate accordingly. The cause is unknown: lower intermediate temperatures (by 0.3 to 0.4 K) reproduce the published power of the low stage only.",
+  "In this network groups of heat exchangers are connected in parallel on the water side (Fig. 6a)."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 75,
+  "connections": 117,
+  "variables": 84
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 cond",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 cond",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 cond",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 dshh",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 dshl",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 dshl",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 evaporator_evaporator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 evaporator_evaporator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "hp1 hp compressor_compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.75,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "hp1 hp compressor_motor",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "ParallelFlowHeatExchanger",
+     "label": "hp1 hp compressor_oil contact",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side outlet",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "ParallelFlowHeatExchanger",
+     "label": "hp1 hp compressor_oil contact",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "ParallelFlowHeatExchanger",
+     "label": "hp1 hp compressor_oil contact",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "hp1 lp compressor_compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.75,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "hp1 lp compressor_motor",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "ParallelFlowHeatExchanger",
+     "label": "hp1 lp compressor_oil contact",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side outlet",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "ParallelFlowHeatExchanger",
+     "label": "hp1 lp compressor_oil contact",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "ParallelFlowHeatExchanger",
+     "label": "hp1 lp compressor_oil contact",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 och",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 ocl",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 sc",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 sc",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp1 sc",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 cond",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side inlet to cold side outlet",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 cond",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 cond",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 dshh",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 dshh",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 dshl",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 dshl",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 evaporator_evaporator",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 evaporator_evaporator",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "hp2 hp compressor_compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.75,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "hp2 hp compressor_motor",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "ParallelFlowHeatExchanger",
+     "label": "hp2 hp compressor_oil contact",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side outlet",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "ParallelFlowHeatExchanger",
+     "label": "hp2 hp compressor_oil contact",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "ParallelFlowHeatExchanger",
+     "label": "hp2 hp compressor_oil contact",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Compressor",
+     "label": "hp2 lp compressor_compressor",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.75,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "hp2 lp compressor_motor",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "ParallelFlowHeatExchanger",
+     "label": "hp2 lp compressor_oil contact",
+     "parameter": "ttd_u",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side outlet",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "ParallelFlowHeatExchanger",
+     "label": "hp2 lp compressor_oil contact",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "ParallelFlowHeatExchanger",
+     "label": "hp2 lp compressor_oil contact",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 och",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 ocl",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 ocl",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 sc",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 3.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "hp2 sc",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 cond_in",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 cond_out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 evaporator_evaporator out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 hp compressor_oil in",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 1.4500000000000002,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 hp compressor_oil in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 hp compressor_oil in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 70.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 hp compressor_oil in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "oil 1"
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 hp_oil_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 70.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 lp compressor_oil in",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 1.2325000000000002,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 lp compressor_oil in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 lp compressor_oil in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 70.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 lp compressor_oil in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "oil 1"
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 lp_oil_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 70.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp1 sc_out",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "NH3 1"
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 cond_in",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 cond_out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 evaporator_evaporator out",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.7,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 hp compressor_oil in",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 2.61,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 hp compressor_oil in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 hp compressor_oil in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 70.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 hp compressor_oil in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "oil 1"
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 hp_oil_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 70.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 lp compressor_oil in",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 1.2325000000000002,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 lp compressor_oil in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 lp compressor_oil in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 70.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 lp compressor_oil in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "oil 1"
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 lp_oil_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 70.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "hp2 sc_out",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "NH3 1"
+    },
+    {
+     "class": "Connection",
+     "label": "src_hp1_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 0.5,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "src_hp2_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 0.5,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "src_in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "src_in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 4.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "src_in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "w_hp1_dshh_m2",
+     "parameter": "T",
+     "unit": "",
+     "description": "equation for linear relationship between two temperature values",
+     "value": null,
+     "text": "1 · w_hp2_ocl_m2 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "w_hp1_dshl_m1",
+     "parameter": "T",
+     "unit": "",
+     "description": "equation for linear relationship between two temperature values",
+     "value": null,
+     "text": "1 · w_hp1_sc_m1 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "w_hp1_och_m3",
+     "parameter": "T",
+     "unit": "",
+     "description": "equation for linear relationship between two temperature values",
+     "value": null,
+     "text": "1 · w_hp2_dshh_m3 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "w_hp1_ocl_m2",
+     "parameter": "T",
+     "unit": "",
+     "description": "equation for linear relationship between two temperature values",
+     "value": null,
+     "text": "1 · w_hp2_ocl_m2 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "w_hp2_dshl_m1",
+     "parameter": "T",
+     "unit": "",
+     "description": "equation for linear relationship between two temperature values",
+     "value": null,
+     "text": "1 · w_hp1_sc_m1 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "w_hp2_och_m3",
+     "parameter": "T",
+     "unit": "",
+     "description": "equation for linear relationship between two temperature values",
+     "value": null,
+     "text": "1 · w_hp2_dshh_m3 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "w_hp2_sc_m1",
+     "parameter": "T",
+     "unit": "",
+     "description": "equation for linear relationship between two temperature values",
+     "value": null,
+     "text": "1 · w_hp1_sc_m1 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "w_in",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 39.80564758082967,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w_in",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w_in",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 50.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "w_in",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "w_out",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 80.0,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hp1 intermediate pressure",
+     "parameter": "p_fixed",
+     "unit": "",
+     "description": "",
+     "value": 1259393.058660796,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hp2 intermediate pressure",
+     "parameter": "p_fixed",
+     "unit": "",
+     "description": "",
+     "value": 1311661.3988356956,
+     "text": ""
+    },
+    {
+     "class": "UserDefinedEquation",
+     "label": "hp1 load share",
+     "parameter": "Q",
+     "unit": "",
+     "description": "",
+     "value": 2250000.0,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "compressor",
+    "unit": "1",
+    "item": "high",
+    "quantity": "PR"
+   },
+   "name": "compressor 1 high PR",
+   "reference": 2.5,
+   "unit": "-",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 2.4747384624202997,
+   "diff": -0.02526153757970029
+  },
+  {
+   "key": {
+    "table": "compressor",
+    "unit": "1",
+    "item": "high",
+    "quantity": "W"
+   },
+   "name": "compressor 1 high W",
+   "reference": 297.0,
+   "unit": "kW",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 293.6337222365922,
+   "diff": -3.3662777634078225
+  },
+  {
+   "key": {
+    "table": "compressor",
+    "unit": "1",
+    "item": "low",
+    "quantity": "PR"
+   },
+   "name": "compressor 1 low PR",
+   "reference": 3.2,
+   "unit": "-",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 3.2245856780199427,
+   "diff": 0.024585678019942492
+  },
+  {
+   "key": {
+    "table": "compressor",
+    "unit": "1",
+    "item": "low",
+    "quantity": "W"
+   },
+   "name": "compressor 1 low W",
+   "reference": 321.0,
+   "unit": "kW",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 325.4747238477408,
+   "diff": 4.4747238477407905
+  },
+  {
+   "key": {
+    "table": "compressor",
+    "unit": "2",
+    "item": "high",
+    "quantity": "PR"
+   },
+   "name": "compressor 2 high PR",
+   "reference": 3.2,
+   "unit": "-",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 3.244760938276297,
+   "diff": 0.04476093827629679
+  },
+  {
+   "key": {
+    "table": "compressor",
+    "unit": "2",
+    "item": "high",
+    "quantity": "W"
+   },
+   "name": "compressor 2 high W",
+   "reference": 465.0,
+   "unit": "kW",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 455.6522532260218,
+   "diff": -9.347746773978201
+  },
+  {
+   "key": {
+    "table": "compressor",
+    "unit": "2",
+    "item": "low",
+    "quantity": "PR"
+   },
+   "name": "compressor 2 low PR",
+   "reference": 3.3,
+   "unit": "-",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 3.3584150174646754,
+   "diff": 0.05841501746467559
+  },
+  {
+   "key": {
+    "table": "compressor",
+    "unit": "2",
+    "item": "low",
+    "quantity": "W"
+   },
+   "name": "compressor 2 low W",
+   "reference": 391.0,
+   "unit": "kW",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 396.23053222636264,
+   "diff": 5.230532226362641
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "1",
+    "item": "cond",
+    "quantity": "Q"
+   },
+   "name": "heat_exchanger 1 cond Q",
+   "reference": 1633.0,
+   "unit": "kW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 1634.40449917561,
+   "diff": 1.404499175609999
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "1",
+    "item": "cond",
+    "quantity": "dT_in"
+   },
+   "name": "heat_exchanger 1 cond dT_in",
+   "reference": 12.8,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 12.813733892092955,
+   "diff": 0.013733892092954392
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "1",
+    "item": "dshh",
+    "quantity": "Q"
+   },
+   "name": "heat_exchanger 1 dshh Q",
+   "reference": 207.8,
+   "unit": "kW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 205.35351599958312,
+   "diff": -2.4464840004168877
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "1",
+    "item": "dshh",
+    "quantity": "dT_out"
+   },
+   "name": "heat_exchanger 1 dshh dT_out",
+   "reference": 33.2,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 32.67232669517807,
+   "diff": -0.5276733048219313
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "1",
+    "item": "dshl",
+    "quantity": "Q"
+   },
+   "name": "heat_exchanger 1 dshl Q",
+   "reference": 140.7,
+   "unit": "kW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 142.26626123293644,
+   "diff": 1.566261232936455
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "1",
+    "item": "dshl",
+    "quantity": "dT_out"
+   },
+   "name": "heat_exchanger 1 dshl dT_out",
+   "reference": 33.8,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 34.161584729078584,
+   "diff": 0.3615847290785865
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "1",
+    "item": "och",
+    "quantity": "dT_out"
+   },
+   "name": "heat_exchanger 1 och dT_out",
+   "reference": 19.6,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 19.18171716386655,
+   "diff": -0.4182828361334501
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "1",
+    "item": "ocl",
+    "quantity": "dT_in"
+   },
+   "name": "heat_exchanger 1 ocl dT_in",
+   "reference": 5.7,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 5.63244985511227,
+   "diff": -0.06755014488773003
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "1",
+    "item": "ocl",
+    "quantity": "dT_out"
+   },
+   "name": "heat_exchanger 1 ocl dT_out",
+   "reference": 21.9,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 22.20601051556048,
+   "diff": 0.3060105155604802
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "1",
+    "item": "sc",
+    "quantity": "Q"
+   },
+   "name": "heat_exchanger 1 sc Q",
+   "reference": 128.4,
+   "unit": "kW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 128.67359621607304,
+   "diff": 0.273596216073031
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "1",
+    "item": "sc",
+    "quantity": "dT_out"
+   },
+   "name": "heat_exchanger 1 sc dT_out",
+   "reference": 12.8,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 12.813733888357206,
+   "diff": 0.013733888357204904
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "2",
+    "item": "cond",
+    "quantity": "Q"
+   },
+   "name": "heat_exchanger 2 cond Q",
+   "reference": 1714.0,
+   "unit": "kW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 1718.727938452271,
+   "diff": 4.727938452271019
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "2",
+    "item": "cond",
+    "quantity": "dT_in"
+   },
+   "name": "heat_exchanger 2 cond dT_in",
+   "reference": 14.8,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 14.753458788696264,
+   "diff": -0.046541211303736674
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "2",
+    "item": "dshh",
+    "quantity": "Q"
+   },
+   "name": "heat_exchanger 2 dshh Q",
+   "reference": 258.8,
+   "unit": "kW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 254.29925870497758,
+   "diff": -4.500741295022436
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "2",
+    "item": "dshh",
+    "quantity": "dT_out"
+   },
+   "name": "heat_exchanger 2 dshh dT_out",
+   "reference": 31.6,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 30.89805860767268,
+   "diff": -0.7019413923273206
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "2",
+    "item": "dshl",
+    "quantity": "Q"
+   },
+   "name": "heat_exchanger 2 dshl Q",
+   "reference": 183.1,
+   "unit": "kW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 185.08610697972787,
+   "diff": 1.9861069797278788
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "2",
+    "item": "dshl",
+    "quantity": "dT_out"
+   },
+   "name": "heat_exchanger 2 dshl dT_out",
+   "reference": 37.6,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 37.8975777851864,
+   "diff": 0.2975777851863981
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "2",
+    "item": "ocl",
+    "quantity": "dT_out"
+   },
+   "name": "heat_exchanger 2 ocl dT_out",
+   "reference": 25.6,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 25.942003571675343,
+   "diff": 0.3420035716753418
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "2",
+    "item": "sc",
+    "quantity": "Q"
+   },
+   "name": "heat_exchanger 2 sc Q",
+   "reference": 300.7,
+   "unit": "kW",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 301.87795226080425,
+   "diff": 1.1779522608042612
+  },
+  {
+   "key": {
+    "table": "heat_exchanger",
+    "unit": "2",
+    "item": "sc",
+    "quantity": "dT_out"
+   },
+   "name": "heat_exchanger 2 sc dT_out",
+   "reference": 26.7,
+   "unit": "K",
+   "source": "Table 4",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 26.709033000721263,
+   "diff": 0.009033000721263562
+  },
+  {
+   "key": {
+    "table": "kpi",
+    "unit": "0",
+    "item": "plant",
+    "quantity": "COP"
+   },
+   "name": "kpi plant COP",
+   "reference": 3.39,
+   "unit": "-",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 3.399068527945331,
+   "diff": 0.009068527945331084
+  },
+  {
+   "key": {
+    "table": "state",
+    "unit": "1",
+    "item": "cond_in",
+    "quantity": "T"
+   },
+   "name": "state 1 cond_in T",
+   "reference": 67.3,
+   "unit": "degC",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 67.36755014726339,
+   "diff": 0.0675501472633897
+  },
+  {
+   "key": {
+    "table": "state",
+    "unit": "1",
+    "item": "cond_in",
+    "quantity": "p"
+   },
+   "name": "state 1 cond_in p",
+   "reference": 31.1,
+   "unit": "bar",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 31.166684415730167,
+   "diff": 0.06668441573016537
+  },
+  {
+   "key": {
+    "table": "state",
+    "unit": "1",
+    "item": "hp_dis",
+    "quantity": "T"
+   },
+   "name": "state 1 hp_dis T",
+   "reference": 99.6,
+   "unit": "degC",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 99.181717163867,
+   "diff": -0.4182828361329882
+  },
+  {
+   "key": {
+    "table": "state",
+    "unit": "1",
+    "item": "lp_dis",
+    "quantity": "T"
+   },
+   "name": "state 1 lp_dis T",
+   "reference": 88.3,
+   "unit": "degC",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 88.71540098424936,
+   "diff": 0.41540098424935934
+  },
+  {
+   "key": {
+    "table": "state",
+    "unit": "2",
+    "item": "cond_in",
+    "quantity": "T"
+   },
+   "name": "state 2 cond_in T",
+   "reference": 81.2,
+   "unit": "degC",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 81.26284925589204,
+   "diff": 0.06284925589203283
+  },
+  {
+   "key": {
+    "table": "state",
+    "unit": "2",
+    "item": "cond_in",
+    "quantity": "p"
+   },
+   "name": "state 2 cond_in p",
+   "reference": 42.5,
+   "unit": "bar",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 42.56027671186912,
+   "diff": 0.06027671186912187
+  },
+  {
+   "key": {
+    "table": "state",
+    "unit": "2",
+    "item": "hp_dis",
+    "quantity": "T"
+   },
+   "name": "state 2 hp_dis T",
+   "reference": 112.0,
+   "unit": "degC",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 110.89805860767399,
+   "diff": -1.1019413923260117
+  },
+  {
+   "key": {
+    "table": "state",
+    "unit": "2",
+    "item": "lp_dis",
+    "quantity": "T"
+   },
+   "name": "state 2 lp_dis T",
+   "reference": 92.1,
+   "unit": "degC",
+   "source": "Table 5",
+   "note": "",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 92.45139404035717,
+   "diff": 0.35139404035717803
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:27:21+00:00"
+}

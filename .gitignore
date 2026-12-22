@@ -1,0 +1,28 @@
+# publications and supplementary files of the publishers
+*.pdf
+*.PDF
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.pptx
+*.epub
+*.html
+1-s2.0-*
+paper_sources/
+OD/
+new/
+
+# drawing scripts of the flowsheets, they need the unpublished tespy-gui
+flowsheet.py
+
+# models that are not part of the benchmark
+parked/
+
+# generated
+__pycache__/
+.venv/
+*.log
+benchmark_status.json
+docs/_build/
+docs/_static/gen/

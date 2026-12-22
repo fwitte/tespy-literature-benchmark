@@ -1,0 +1,957 @@
+{
+ "name": "hellisheidi_design",
+ "family": "hellisheidi",
+ "title": "Design point of Tables A4 and A6",
+ "source": "G. Manfrida, L. Talluri, P. Ungar, C. Zuffi, M. Díaz-Ramírez, H. Leiva, M. D. Mainar-Toledo, S. Jokull (2023), Exergo-economic and exergo-environmental assessment of two large CHP geothermal power plants, Geothermics 113, 102758, doi:10.1016/j.geothermics.2023.102758, supplementary material",
+ "notes": [
+  "The geothermal fluid is pure water, the non-condensable gases of the plant are not part of the stream table.",
+  "The paper gives no power of the cooling tower fans. The net power of Table A6 is the power of the turbines minus that of the four pumps, the same balance is used here.",
+  "Table A6 lists one heat flow for the condenser HP. It is the heat of the DH condenser HP and the condenser HP together, which the states of Table A4 confirm.",
+  "The paper does not name its property data."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 30,
+  "connections": 34,
+  "variables": 42
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "HeatExchanger",
+     "label": "DH condenser HP",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "DH condenser HP",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HE for DH",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "HE for DH",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "HP turbines",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.7808,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "LP turbine",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.8805,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "condenser HP",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "condenser HP",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "condenser LP",
+     "parameter": "pr1",
+     "unit": "",
+     "description": "hot side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Condenser",
+     "label": "condenser LP",
+     "parameter": "pr2",
+     "unit": "",
+     "description": "cold side outlet to inlet pressure ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "pump 1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "pump 2",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "pump 3",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Pump",
+     "label": "pump 4",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 1148.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 158.81,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "x",
+     "unit": "",
+     "description": "vapor mass fraction/quality of the two-phase fluid",
+     "value": 0.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "13",
+     "parameter": "m",
+     "unit": "kg/s",
+     "description": "mass flow of the fluid (system variable)",
+     "value": 387.4,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "13",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.01,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "13",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "13",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "water 1"
+    },
+    {
+     "class": "Connection",
+     "label": "14",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 41.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "15",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 87.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "18",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "18",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "19",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 33.98,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "2",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 10.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "20",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "20",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "21",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 27.97,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "24",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.993,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "25",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.993,
+     "text": ""
+    },
+    {
+     "class": "HAConnection",
+     "label": "28",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "HAConnection",
+     "label": "28",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "HAConnection",
+     "label": "28",
+     "parameter": "r",
+     "unit": "",
+     "description": "relative humidity",
+     "value": 0.5,
+     "text": ""
+    },
+    {
+     "class": "HAConnection",
+     "label": "28",
+     "parameter": "fluid_balance",
+     "unit": "",
+     "description": "apply an equation which closes the fluid balance with at least two unknown fluid mass fractions",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "HAConnection",
+     "label": "29",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 27.5,
+     "text": ""
+    },
+    {
+     "class": "HAConnection",
+     "label": "29",
+     "parameter": "r",
+     "unit": "",
+     "description": "relative humidity",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HAConnection",
+     "label": "29",
+     "parameter": "fluid_balance",
+     "unit": "",
+     "description": "apply an equation which closes the fluid balance with at least two unknown fluid mass fractions",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "HAConnection",
+     "label": "30",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "HAConnection",
+     "label": "30",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 15.0,
+     "text": ""
+    },
+    {
+     "class": "HAConnection",
+     "label": "30",
+     "parameter": "r",
+     "unit": "",
+     "description": "relative humidity",
+     "value": 0.5,
+     "text": ""
+    },
+    {
+     "class": "HAConnection",
+     "label": "30",
+     "parameter": "fluid_balance",
+     "unit": "",
+     "description": "apply an equation which closes the fluid balance with at least two unknown fluid mass fractions",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "HAConnection",
+     "label": "31",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 27.5,
+     "text": ""
+    },
+    {
+     "class": "HAConnection",
+     "label": "31",
+     "parameter": "r",
+     "unit": "",
+     "description": "relative humidity",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "HAConnection",
+     "label": "31",
+     "parameter": "fluid_balance",
+     "unit": "",
+     "description": "apply an equation which closes the fluid balance with at least two unknown fluid mass fractions",
+     "value": null,
+     "text": "active"
+    },
+    {
+     "class": "Connection",
+     "label": "4",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.1,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "7",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 2.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "9",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 0.068,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "performance",
+    "item": "DH condenser HP and condenser HP",
+    "quantity": "Q"
+   },
+   "name": "performance DH condenser HP and condenser HP Q",
+   "reference": 1029000.0,
+   "unit": "kW",
+   "source": "Table A6",
+   "note": "property data: Table A4 has a well enthalpy of 1645.2 kJ/kg, CoolProp 1644.96 kJ/kg, which gives 0.03 % less steam in the HP separator and 0.03 % more in the LP separator",
+   "atol": 500.0,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 1028314.7340842979,
+   "diff": -685.2659157020971
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "HE for DH",
+    "quantity": "Q"
+   },
+   "name": "performance HE for DH Q",
+   "reference": 74631.0,
+   "unit": "kW",
+   "source": "Table A6",
+   "note": "property data: the enthalpy rise of the water between the input temperatures differs by 0.005 %",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 74635.05091660547,
+   "diff": 4.050916605468956
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "HP turbines",
+    "quantity": "W"
+   },
+   "name": "performance HP turbines W",
+   "reference": 271787.0,
+   "unit": "kW",
+   "source": "Table A6",
+   "note": "property data: Table A4 has a well enthalpy of 1645.2 kJ/kg, CoolProp 1644.96 kJ/kg, which gives 0.03 % less steam in the HP separator and 0.03 % more in the LP separator",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 271712.05736915744,
+   "diff": -74.9426308425609
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "LP turbine",
+    "quantity": "W"
+   },
+   "name": "performance LP turbine W",
+   "reference": 33005.0,
+   "unit": "kW",
+   "source": "Table A6",
+   "note": "property data: Table A4 has a well enthalpy of 1645.2 kJ/kg, CoolProp 1644.96 kJ/kg, which gives 0.03 % less steam in the HP separator and 0.03 % more in the LP separator",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 33012.4121341925,
+   "diff": 7.412134192498343
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "condenser LP",
+    "quantity": "Q"
+   },
+   "name": "performance condenser LP Q",
+   "reference": 159236.0,
+   "unit": "kW",
+   "source": "Table A6",
+   "note": "property data: Table A4 has a well enthalpy of 1645.2 kJ/kg, CoolProp 1644.96 kJ/kg, which gives 0.03 % less steam in the HP separator and 0.03 % more in the LP separator",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 159272.973505317,
+   "diff": 36.97350531700067
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "district heating",
+    "quantity": "Q"
+   },
+   "name": "performance district heating Q",
+   "reference": 133000.0,
+   "unit": "kW",
+   "source": "Table A6",
+   "note": "",
+   "atol": 500.0,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 133006.8642646803,
+   "diff": 6.864264680305496
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "plant",
+    "quantity": "W_net"
+   },
+   "name": "performance plant W_net",
+   "reference": 303009.0,
+   "unit": "kW",
+   "source": "Table A6",
+   "note": "property data: Table A4 has a well enthalpy of 1645.2 kJ/kg, CoolProp 1644.96 kJ/kg, which gives 0.03 % less steam in the HP separator and 0.03 % more in the LP separator",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 302942.5520045579,
+   "diff": -66.44799544208217
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "pump 1",
+    "quantity": "W"
+   },
+   "name": "performance pump 1 W",
+   "reference": 51.56,
+   "unit": "kW",
+   "source": "Table A6",
+   "note": "the pressures of the pump are inputs with three decimals, which leaves its power open by up to 0.1 %",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 51.53456972584028,
+   "diff": -0.02543027415972432
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "pump 2",
+    "quantity": "W"
+   },
+   "name": "performance pump 2 W",
+   "reference": 1394.0,
+   "unit": "kW",
+   "source": "Table A6",
+   "note": "the pressures of the pump are inputs with three decimals, which leaves its power open by up to 0.1 %",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 1393.2845924293345,
+   "diff": -0.7154075706655476
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "pump 3",
+    "quantity": "W"
+   },
+   "name": "performance pump 3 W",
+   "reference": 7.991,
+   "unit": "kW",
+   "source": "Table A6",
+   "note": "",
+   "atol": 0.0005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 7.990512459359949,
+   "diff": -0.00048754064005063213
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "pump 4",
+    "quantity": "W"
+   },
+   "name": "performance pump 4 W",
+   "reference": 329.6,
+   "unit": "kW",
+   "source": "Table A6",
+   "note": "the rounding of the input pressures explains up to 0.1 %, the cause of the rest is not known",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 329.1078241774819,
+   "diff": -0.49217582251810654
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "12",
+    "quantity": "T"
+   },
+   "name": "states 12 T",
+   "reference": 89.17,
+   "unit": "degC",
+   "source": "Table A4",
+   "note": "follows from the mass flows and from input temperatures with two decimals",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 89.17542174024925,
+   "diff": 0.005421740249246909
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "17",
+    "quantity": "T"
+   },
+   "name": "states 17 T",
+   "reference": 34.45,
+   "unit": "degC",
+   "source": "Table A4",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 34.44770073934677,
+   "diff": -0.002299260653231272
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "18",
+    "quantity": "m"
+   },
+   "name": "states 18 m",
+   "reference": 12222.0,
+   "unit": "kg/s",
+   "source": "Table A4",
+   "note": "the cooling water outlet temperatures are inputs with two decimals, which leaves the flow open by up to 0.04 %, and the steam flow differs by 0.03 %",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 12218.957154194168,
+   "diff": -3.0428458058322576
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "2",
+    "quantity": "x"
+   },
+   "name": "states 2 x",
+   "reference": 0.4381,
+   "unit": "-",
+   "source": "Table A4",
+   "note": "property data: Table A4 has a well enthalpy of 1645.2 kJ/kg, CoolProp 1644.96 kJ/kg, which gives 0.03 % less steam in the HP separator and 0.03 % more in the LP separator",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.4380251242660182,
+   "diff": -7.487573398179403e-05
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "20",
+    "quantity": "m"
+   },
+   "name": "states 20 m",
+   "reference": 2934.0,
+   "unit": "kg/s",
+   "source": "Table A4",
+   "note": "the cooling water outlet temperatures are inputs with two decimals, which leaves the flow open by up to 0.04 %, and the steam flow differs by 0.03 %",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 2935.3560711631326,
+   "diff": 1.356071163132583
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "23",
+    "quantity": "T"
+   },
+   "name": "states 23 T",
+   "reference": 28.24,
+   "unit": "degC",
+   "source": "Table A4",
+   "note": "follows from the mass flows and from input temperatures with two decimals",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 28.233321592398738,
+   "diff": -0.006678407601260261
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "26",
+    "quantity": "m"
+   },
+   "name": "states 26 m",
+   "reference": 178.4,
+   "unit": "kg/s",
+   "source": "Table A4",
+   "note": "the blowdown is the condensate minus the evaporated water, which is 0.3 % higher than in Table A4 because of the property data of the humid air",
+   "atol": 0.05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 177.48031796992655,
+   "diff": -0.91968203007346
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "27",
+    "quantity": "m"
+   },
+   "name": "states 27 m",
+   "reference": 23.24,
+   "unit": "kg/s",
+   "source": "Table A4",
+   "note": "the blowdown is the condensate minus the evaporated water, which is 0.3 % higher than in Table A4 because of the property data of the humid air",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 23.102354603907315,
+   "diff": -0.13764539609268311
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "28",
+    "quantity": "m"
+   },
+   "name": "states 28 m",
+   "reference": 17938.0,
+   "unit": "kg/s",
+   "source": "Table A4",
+   "note": "property data: the enthalpy rise of the humid air is 58.92 kJ/kg in Table A4 and 59.13 kJ/kg (0.36 % more) with CoolProp",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 17868.850048663113,
+   "diff": -69.14995133688717
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "3",
+    "quantity": "m"
+   },
+   "name": "states 3 m",
+   "reference": 503.0,
+   "unit": "kg/s",
+   "source": "Table A4",
+   "note": "",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 502.8528426573889,
+   "diff": -0.14715734261108082
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "30",
+    "quantity": "m"
+   },
+   "name": "states 30 m",
+   "reference": 2890.0,
+   "unit": "kg/s",
+   "source": "Table A4",
+   "note": "property data: the enthalpy rise of the humid air is 58.92 kJ/kg in Table A4 and 59.13 kJ/kg (0.36 % more) with CoolProp",
+   "atol": 0.5,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 2880.3421855957354,
+   "diff": -9.657814404264627
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "4",
+    "quantity": "x"
+   },
+   "name": "states 4 x",
+   "reference": 0.8549,
+   "unit": "-",
+   "source": "Table A4",
+   "note": "",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.8548981959049802,
+   "diff": -1.804095019819485e-06
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "7",
+    "quantity": "x"
+   },
+   "name": "states 7 x",
+   "reference": 0.1171,
+   "unit": "-",
+   "source": "Table A4",
+   "note": "",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.11710550753523268,
+   "diff": 5.507535232679439e-06
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "8",
+    "quantity": "m"
+   },
+   "name": "states 8 m",
+   "reference": 75.53,
+   "unit": "kg/s",
+   "source": "Table A4",
+   "note": "property data: Table A4 has a well enthalpy of 1645.2 kJ/kg, CoolProp 1644.96 kJ/kg, which gives 0.03 % less steam in the HP separator and 0.03 % more in the LP separator",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 75.55028529551909,
+   "diff": 0.020285295519087754
+  },
+  {
+   "key": {
+    "table": "states",
+    "item": "9",
+    "quantity": "x"
+   },
+   "name": "states 9 x",
+   "reference": 0.8749,
+   "unit": "-",
+   "source": "Table A4",
+   "note": "",
+   "atol": 5e-05,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 0.874884649481234,
+   "diff": -1.5350518765999688e-05
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:35:39+00:00"
+}

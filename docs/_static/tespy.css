@@ -1,0 +1,23 @@
+/* rules of the TESPy documentation (docs/_static/css/custom.css of TESPy) */
+
+article p {
+    text-align: justify;
+}
+
+figure figcaption p {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Let the content of the page (usually 46em) use the right sidebar space (15em) */
+
+.page:has(.toc-drawer.no-toc) .content {
+    width: 61em;
+}
+
+/* Add the color of the logo */
+
+:root {
+  --color-logo-main: #1f567d;
+  --color-logo-main-transparent: #1f567d0d;
+}

@@ -1,0 +1,27 @@
+[project]
+name = "tespy-literature-benchmark"
+version = "0.1.0"
+description = "Published models of thermal plants rebuilt with TESPy and compared with the published results"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "tespy>=0.12.4",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "scipy",
+    "teqp",
+]
+
+[dependency-groups]
+docs = [
+    "furo",
+    "myst-parser",
+    "sphinx",
+    "sphinx-copybutton",
+    "sphinxcontrib-bibtex",
+]
+
+[tool.uv]
+# scripts and results, nothing to install
+package = false

@@ -1,0 +1,2222 @@
+{
+ "name": "zoder_gt",
+ "family": "zoder",
+ "title": "Open cycle gas turbine, characteristic maps of Fig. 6",
+ "source": "M. Zoder, J. Balke, M. Hofmann, G. Tsatsaronis (2018), Simulation and exergy analysis of energy conversion processes using a free and open-source framework - Python-based object-oriented programming for gas- and steam turbine cycles, Energies 11, 2609, doi:10.3390/en11102609",
+ "notes": [
+  "The reference values are the corner points of the curves in the vector graphics of Fig. 6. TIT is the turbine inlet temperature after ISO 2314 in degC, pr the compressor pressure ratio.",
+  "The specific work is 1.3 to 6.2 % and the efficiency 1.3 to 3.0 % above the paper, most at 900 degC and high pressure ratios. The cause is not known. Table 1 gives a mechanical and a volumetric efficiency of 0.995 without saying where they apply, the model applies both to the shaft power of the compressor and of the expander.",
+  "Other ways to apply the two efficiencies do not explain the difference over the whole map. Only one of them on each machine: specific work 2.4 to 10.3 % above the paper. Both on the net shaft power only: 2.4 to 13.2 %. Both on each machine and again on the net shaft power: 0.3 to 5.2 %. Both squared on each machine: 0.7 to 1.9 % below the paper, with an efficiency 0.7 to 4.9 % below.",
+  "The paper does not say whether the specific work refers to the inlet air or to the exhaust gas. The model uses the inlet air. This is an indication only: with constant loss factors for compressor and expander, the inlet air reproduces the curves within 0.7 %, the exhaust gas within 1.9 %.",
+  "The exhaust temperature is 0.1 to 0.5 K below the paper, the cause is not known. Real gas mixture properties (REFPROP) instead of the ideal mixture of the model change it by less than 0.1 K.",
+  "The point at 1400 degC and pressure ratio 5 is left out: with the air ratio of 1.9 the combustion chamber outlet is colder than the turbine inlet, so no cooling air could be added.",
+  "In the design point the combustion chamber outlet is 169 K hotter than the turbine inlet. The paper quotes 150 to 200 K from the literature."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 16,
+  "connections": 18,
+  "variables": 48
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [
+    "design",
+    "TIT 900 pr 20",
+    "TIT 900 pr 15",
+    "TIT 900 pr 25",
+    "TIT 900 pr 10",
+    "TIT 900 pr 30",
+    "TIT 900 pr 5",
+    "TIT 1000 pr 20",
+    "TIT 1000 pr 15",
+    "TIT 1000 pr 25",
+    "TIT 1000 pr 10",
+    "TIT 1000 pr 30",
+    "TIT 1000 pr 5",
+    "TIT 1100 pr 20",
+    "TIT 1100 pr 15",
+    "TIT 1100 pr 25",
+    "TIT 1100 pr 10",
+    "TIT 1100 pr 30",
+    "TIT 1100 pr 5",
+    "TIT 1200 pr 20",
+    "TIT 1200 pr 15",
+    "TIT 1200 pr 25",
+    "TIT 1200 pr 10",
+    "TIT 1200 pr 30",
+    "TIT 1200 pr 5",
+    "TIT 1300 pr 20",
+    "TIT 1300 pr 15",
+    "TIT 1300 pr 25",
+    "TIT 1300 pr 10",
+    "TIT 1300 pr 30",
+    "TIT 1300 pr 5",
+    "TIT 1400 pr 20",
+    "TIT 1400 pr 15",
+    "TIT 1400 pr 25",
+    "TIT 1400 pr 10",
+    "TIT 1400 pr 30"
+   ],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "AC",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.875,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "AC losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.990025,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "EXP",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.89,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "EXP losses",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.990025,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "SC",
+     "parameter": "lamb",
+     "unit": "",
+     "description": "available oxygen to stoichiometric oxygen ratio",
+     "value": 1.0,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "SC",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet 0 to inlet 0 pressure ratio",
+     "value": 0.95,
+     "text": ""
+    },
+    {
+     "class": "DiabaticCombustionChamber",
+     "label": "SC",
+     "parameter": "eta",
+     "unit": "",
+     "description": "heat dissipation ratio relative to thermal input",
+     "value": 0.98,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "Ar 0.0127751, CO2 0.000454, H2O 0.00402806, N2 0.752226, O2 0.230517"
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CH4 0.718635, CO2 0.0425587, N2 0.155014, butane 0.00624508, ethane 0.0581551, nHexane 0.00324076, nPentane 0.00193805, propane 0.0142139"
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "p",
+     "unit": "",
+     "description": "equation for linear relationship between two pressure values",
+     "value": null,
+     "text": "1 · 2 + 0"
+    },
+    {
+     "class": "Connection",
+     "label": "14",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 1.013,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "5",
+     "parameter": "m",
+     "unit": "",
+     "description": "equation for linear relationship between two mass flows",
+     "value": null,
+     "text": "0.9 · 4 + 0"
+    },
+    {
+     "class": "PowerConnection",
+     "label": "e_net",
+     "parameter": "E",
+     "unit": "MW",
+     "description": "energy flow (system variable)",
+     "value": 400.0,
+     "text": ""
+    }
+   ],
+   "changing": [
+    {
+     "class": "Compressor",
+     "label": "AC",
+     "parameter": "pr",
+     "unit": "",
+     "description": "outlet to inlet pressure ratio",
+     "values": [
+      19.0,
+      20.0,
+      15.0,
+      25.0,
+      10.0,
+      30.0,
+      5.0,
+      20.0,
+      15.0,
+      25.0,
+      10.0,
+      30.0,
+      5.0,
+      20.0,
+      15.0,
+      25.0,
+      10.0,
+      30.0,
+      5.0,
+      20.0,
+      15.0,
+      25.0,
+      10.0,
+      30.0,
+      5.0,
+      20.0,
+      15.0,
+      25.0,
+      10.0,
+      30.0,
+      5.0,
+      20.0,
+      15.0,
+      25.0,
+      10.0,
+      30.0
+     ]
+    },
+    {
+     "class": "Connection",
+     "label": "13",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "values": [
+      1340.0,
+      900.0,
+      900.0,
+      900.0,
+      900.0,
+      900.0,
+      900.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1100.0,
+      1100.0,
+      1100.0,
+      1100.0,
+      1100.0,
+      1100.0,
+      1200.0,
+      1200.0,
+      1200.0,
+      1200.0,
+      1200.0,
+      1200.0,
+      1300.0,
+      1300.0,
+      1300.0,
+      1300.0,
+      1300.0,
+      1300.0,
+      1400.0,
+      1400.0,
+      1400.0,
+      1400.0,
+      1400.0
+     ]
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 5",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 900 pr 5 w",
+   "reference": 206.52,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 210.96095388518467,
+   "diff": 4.440953885184655
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 5",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 900 pr 5 eta",
+   "reference": 24.07,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 24.437501587723176,
+   "diff": 0.36750158772317576
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 5",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 900 pr 5 T_exhaust",
+   "reference": 570.3,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 570.089191480378,
+   "diff": -0.21080851962199176
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 10",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 900 pr 10 w",
+   "reference": 222.99,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 229.64679437111386,
+   "diff": 6.656794371113847
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 10",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 900 pr 10 eta",
+   "reference": 30.4,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 30.956957184260965,
+   "diff": 0.5569571842609662
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 10",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 900 pr 10 T_exhaust",
+   "reference": 453.6,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 453.44445493881983,
+   "diff": -0.15554506118019162
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 15",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 900 pr 15 w",
+   "reference": 210.22,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 218.2683819274929,
+   "diff": 8.048381927492898
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 15",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 900 pr 15 eta",
+   "reference": 32.42,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 33.11434291090847,
+   "diff": 0.6943429109084676
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 15",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 900 pr 15 T_exhaust",
+   "reference": 392.9,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 392.76362888476945,
+   "diff": -0.13637111523053136
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 20",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 900 pr 20 w",
+   "reference": 191.06,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 200.02431921077167,
+   "diff": 8.964319210771663
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 20",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 900 pr 20 eta",
+   "reference": 32.82,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 33.63925000678315,
+   "diff": 0.8192500067831503
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 20",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 900 pr 20 T_exhaust",
+   "reference": 353.0,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 352.87647568369664,
+   "diff": -0.12352431630336014
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 25",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 900 pr 25 w",
+   "reference": 170.53,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 179.9638281393154,
+   "diff": 9.433828139315409
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 25",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 900 pr 25 eta",
+   "reference": 32.36,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 33.266914626536526,
+   "diff": 0.9069146265365262
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 25",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 900 pr 25 T_exhaust",
+   "reference": 323.8,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 323.66947754345756,
+   "diff": -0.13052245654245098
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 30",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 900 pr 30 w",
+   "reference": 150.3,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 159.6850275231273,
+   "diff": 9.385027523127292
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 30",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 900 pr 30 eta",
+   "reference": 31.35,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 32.28122025274735,
+   "diff": 0.9312202527473517
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 900 pr 30",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 900 pr 30 T_exhaust",
+   "reference": 301.0,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 300.8907680473584,
+   "diff": -0.10923195264160768
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 5",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1000 pr 5 w",
+   "reference": 244.36,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 248.89703778666703,
+   "diff": 4.537037786667014
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 5",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1000 pr 5 eta",
+   "reference": 24.44,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 24.792204264369012,
+   "diff": 0.35220426436901064
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 5",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1000 pr 5 T_exhaust",
+   "reference": 648.1,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 647.8452611379873,
+   "diff": -0.2547388620126867
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 10",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1000 pr 10 w",
+   "reference": 273.99,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 280.80715289362905,
+   "diff": 6.817152893629043
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 10",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1000 pr 10 eta",
+   "reference": 31.35,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 31.86566939180083,
+   "diff": 0.5156693918008273
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 10",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1000 pr 10 T_exhaust",
+   "reference": 522.9,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 522.6264926915887,
+   "diff": -0.27350730841124005
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 15",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1000 pr 15 w",
+   "reference": 267.94,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 276.19558660694696,
+   "diff": 8.255586606946963
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 15",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1000 pr 15 eta",
+   "reference": 33.99,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 34.62504766009177,
+   "diff": 0.6350476600917645
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 15",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1000 pr 15 T_exhaust",
+   "reference": 457.5,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 457.2420187798498,
+   "diff": -0.25798122015021363
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 20",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1000 pr 20 w",
+   "reference": 253.02,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 262.33161685885733,
+   "diff": 9.31161685885732
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 20",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1000 pr 20 eta",
+   "reference": 35.08,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 35.81341842608646,
+   "diff": 0.7334184260864589
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 20",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1000 pr 20 T_exhaust",
+   "reference": 414.4,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 414.15036162961314,
+   "diff": -0.24963837038683323
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 25",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1000 pr 25 w",
+   "reference": 235.33,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 245.4323883346212,
+   "diff": 10.102388334621196
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 25",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1000 pr 25 eta",
+   "reference": 35.36,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 36.183216378952245,
+   "diff": 0.823216378952246
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 25",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1000 pr 25 T_exhaust",
+   "reference": 382.7,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 382.53309078947746,
+   "diff": -0.16690921052253316
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 30",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1000 pr 30 w",
+   "reference": 216.95,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 227.58561762014892,
+   "diff": 10.635617620148935
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 30",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1000 pr 30 eta",
+   "reference": 35.13,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 36.03673025114528,
+   "diff": 0.9067302511452766
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1000 pr 30",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1000 pr 30 T_exhaust",
+   "reference": 358.0,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 357.83422195277353,
+   "diff": -0.1657780472264676
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 5",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1100 pr 5 w",
+   "reference": 282.78,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 287.43187340581,
+   "diff": 4.651873405810022
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 5",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1100 pr 5 eta",
+   "reference": 24.66,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 25.003610263270076,
+   "diff": 0.34361026327007593
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 5",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1100 pr 5 T_exhaust",
+   "reference": 726.4,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 726.1018294324833,
+   "diff": -0.2981705675166495
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 10",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1100 pr 10 w",
+   "reference": 325.9,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 332.85667756735893,
+   "diff": 6.956677567358952
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 10",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1100 pr 10 eta",
+   "reference": 31.96,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 32.45777375952783,
+   "diff": 0.4977737595278313
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 10",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1100 pr 10 T_exhaust",
+   "reference": 592.8,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 592.5101959451301,
+   "diff": -0.2898040548698191
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 15",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1100 pr 15 w",
+   "reference": 326.76,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 335.1885181769138,
+   "diff": 8.428518176913826
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 15",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1100 pr 15 eta",
+   "reference": 35.02,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 35.61838823072744,
+   "diff": 0.5983882307274371
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 15",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1100 pr 15 T_exhaust",
+   "reference": 522.8,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 522.5304371516027,
+   "diff": -0.2695628483972996
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 20",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1100 pr 20 w",
+   "reference": 316.3,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 325.83209429834,
+   "diff": 9.532094298339985
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 20",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1100 pr 20 eta",
+   "reference": 36.55,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 37.23058193653573,
+   "diff": 0.6805819365357308
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 20",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1100 pr 20 T_exhaust",
+   "reference": 476.6,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 476.304285856447,
+   "diff": -0.2957141435530275
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 25",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1100 pr 25 w",
+   "reference": 301.79,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 312.19357832005613,
+   "diff": 10.403578320056113
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 25",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1100 pr 25 eta",
+   "reference": 37.29,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 38.05363481870517,
+   "diff": 0.7636348187051709
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 25",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1100 pr 25 T_exhaust",
+   "reference": 442.6,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 442.3258207153391,
+   "diff": -0.27417928466093144
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 30",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1100 pr 30 w",
+   "reference": 285.76,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 296.86000598417087,
+   "diff": 11.100005984170878
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 30",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1100 pr 30 eta",
+   "reference": 37.57,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 38.396563479093814,
+   "diff": 0.8265634790938137
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1100 pr 30",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1100 pr 30 T_exhaust",
+   "reference": 416.0,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 415.7428594157559,
+   "diff": -0.25714058424409814
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 5",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1200 pr 5 w",
+   "reference": 321.82,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 326.5809404988858,
+   "diff": 4.760940498885816
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 5",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1200 pr 5 eta",
+   "reference": 24.78,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 25.116639816616715,
+   "diff": 0.3366398166167137
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 5",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1200 pr 5 T_exhaust",
+   "reference": 805.1,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 804.8165528931964,
+   "diff": -0.2834471068035782
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 10",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1200 pr 10 w",
+   "reference": 378.7,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 385.80864386164825,
+   "diff": 7.108643861648261
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 10",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1200 pr 10 eta",
+   "reference": 32.36,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 32.840764221871396,
+   "diff": 0.48076422187139656
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 10",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1200 pr 10 T_exhaust",
+   "reference": 663.4,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 663.0293386757488,
+   "diff": -0.3706613242511594
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 15",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1200 pr 15 w",
+   "reference": 386.67,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 395.2566116981874,
+   "diff": 8.586611698187369
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 15",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1200 pr 15 eta",
+   "reference": 35.71,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 36.28280809201318,
+   "diff": 0.572808092013176
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 15",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1200 pr 15 T_exhaust",
+   "reference": 588.9,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 588.5505297435274,
+   "diff": -0.349470256472614
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 20",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1200 pr 20 w",
+   "reference": 380.83,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 390.5317564397978,
+   "diff": 9.701756439797805
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 20",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1200 pr 20 eta",
+   "reference": 37.53,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 38.184297145385244,
+   "diff": 0.6542971453852431
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 20",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1200 pr 20 T_exhaust",
+   "reference": 539.6,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 539.2533325607619,
+   "diff": -0.3466674392381037
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 25",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1200 pr 25 w",
+   "reference": 369.64,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 380.25063095024893,
+   "diff": 10.610630950248947
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 25",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1200 pr 25 eta",
+   "reference": 38.59,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 39.3075079273064,
+   "diff": 0.7175079273064
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 25",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1200 pr 25 T_exhaust",
+   "reference": 503.3,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 502.9592486475718,
+   "diff": -0.34075135242818533
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 30",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1200 pr 30 w",
+   "reference": 356.15,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 367.50926824215094,
+   "diff": 11.35926824215096
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 30",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1200 pr 30 eta",
+   "reference": 39.19,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 39.964570473344395,
+   "diff": 0.7745704733443972
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1200 pr 30",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1200 pr 30 T_exhaust",
+   "reference": 474.8,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 474.52657232072306,
+   "diff": -0.2734276792769492
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 5",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1300 pr 5 w",
+   "reference": 361.51,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 366.3639484212816,
+   "diff": 4.853948421281586
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 5",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1300 pr 5 eta",
+   "reference": 24.83,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 25.159806652051202,
+   "diff": 0.32980665205120374
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 5",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1300 pr 5 T_exhaust",
+   "reference": 884.3,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 883.961659515645,
+   "diff": -0.33834048435494424
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 10",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1300 pr 10 w",
+   "reference": 432.46,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 439.684824507281,
+   "diff": 7.224824507281028
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 10",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1300 pr 10 eta",
+   "reference": 32.6,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 33.07923778943152,
+   "diff": 0.4792377894315152
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 10",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1300 pr 10 T_exhaust",
+   "reference": 734.5,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 734.1391117901943,
+   "diff": -0.3608882098056938
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 15",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1300 pr 15 w",
+   "reference": 447.71,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 456.42065196738935,
+   "diff": 8.710651967389367
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 15",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1300 pr 15 eta",
+   "reference": 36.17,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 36.726032531521156,
+   "diff": 0.5560325315211543
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 15",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1300 pr 15 T_exhaust",
+   "reference": 655.7,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 655.2476935084925,
+   "diff": -0.45230649150755653
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 20",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1300 pr 20 w",
+   "reference": 446.66,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 456.4498792107519,
+   "diff": 9.789879210751849
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 20",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1300 pr 20 eta",
+   "reference": 38.21,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 38.834595947843205,
+   "diff": 0.6245959478432042
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 20",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1300 pr 20 T_exhaust",
+   "reference": 603.3,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 602.9368406838827,
+   "diff": -0.3631593161172759
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 25",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1300 pr 25 w",
+   "reference": 438.98,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 449.6213548706612,
+   "diff": 10.64135487066119
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 25",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1300 pr 25 eta",
+   "reference": 39.49,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 40.16829320918052,
+   "diff": 0.6782932091805165
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 25",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1300 pr 25 T_exhaust",
+   "reference": 564.8,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 564.3688720091603,
+   "diff": -0.4311279908396273
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 30",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1300 pr 30 w",
+   "reference": 428.24,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 439.5499403728693,
+   "diff": 11.309940372869278
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 30",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1300 pr 30 eta",
+   "reference": 40.32,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 41.04089650266152,
+   "diff": 0.7208965026615175
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1300 pr 30",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1300 pr 30 T_exhaust",
+   "reference": 534.5,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 534.1184344786009,
+   "diff": -0.3815655213991249
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 10",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1400 pr 10 w",
+   "reference": 487.16,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 494.5130684421481,
+   "diff": 7.353068442148071
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 10",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1400 pr 10 eta",
+   "reference": 32.75,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 33.21421599598978,
+   "diff": 0.46421599598978247
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 10",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1400 pr 10 T_exhaust",
+   "reference": 806.3,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 805.8088894005335,
+   "diff": -0.491110599466424
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 15",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1400 pr 15 w",
+   "reference": 509.85,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 518.709696924368,
+   "diff": 8.859696924367995
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 15",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1400 pr 15 eta",
+   "reference": 36.46,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 37.01398596918792,
+   "diff": 0.5539859691879201
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 15",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1400 pr 15 T_exhaust",
+   "reference": 723.1,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 722.5840649753139,
+   "diff": -0.5159350246860868
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 20",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1400 pr 20 w",
+   "reference": 513.63,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 523.6156244879645,
+   "diff": 9.985624487964515
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 20",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1400 pr 20 eta",
+   "reference": 38.66,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 39.27606273853747,
+   "diff": 0.6160627385374724
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 20",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1400 pr 20 T_exhaust",
+   "reference": 667.8,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 667.312087193908,
+   "diff": -0.4879128060919129
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 25",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1400 pr 25 w",
+   "reference": 509.47,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 520.3346392040032,
+   "diff": 10.864639204003197
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 25",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1400 pr 25 eta",
+   "reference": 40.1,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 40.76371486434702,
+   "diff": 0.6637148643470212
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 25",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1400 pr 25 T_exhaust",
+   "reference": 627.0,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 626.5085971231197,
+   "diff": -0.49140287688032913
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 30",
+    "quantity": "w"
+   },
+   "name": "fig6 TIT 1400 pr 30 w",
+   "reference": 501.4,
+   "unit": "kJ/kg",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.03,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 513.0105277332939,
+   "diff": 11.610527733293907
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 30",
+    "quantity": "eta"
+   },
+   "name": "fig6 TIT 1400 pr 30 eta",
+   "reference": 41.08,
+   "unit": "%",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.007,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 41.79158246474141,
+   "diff": 0.7115824647414115
+  },
+  {
+   "key": {
+    "table": "fig6",
+    "item": "TIT 1400 pr 30",
+    "quantity": "T_exhaust"
+   },
+   "name": "fig6 TIT 1400 pr 30 T_exhaust",
+   "reference": 595.0,
+   "unit": "degC",
+   "source": "Fig. 6, vertices of the vector graphics",
+   "note": "",
+   "atol": 0.1,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 594.4699837997405,
+   "diff": -0.5300162002595243
+  },
+  {
+   "key": {
+    "table": "design",
+    "item": "SC",
+    "quantity": "LHV"
+   },
+   "name": "design SC LHV",
+   "reference": 39.89,
+   "unit": "MJ/kg",
+   "source": "Table 1",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "component",
+   "mode": "design",
+   "tespy": 39.89189459168014,
+   "diff": 0.0018945916801413887
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:37:35+00:00"
+}

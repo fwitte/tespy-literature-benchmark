@@ -1,0 +1,299 @@
+{
+ "name": "penkuhn_reheating",
+ "family": "sco2_penkuhn",
+ "title": "Reheating cycle (b)",
+ "source": "M. Penkuhn, G. Tsatsaronis (2018), Exergoeconomic analyses of different sCO2 cycle configurations, The 6th International Symposium - Supercritical CO2 Power Cycles, March 27-29, 2018, Pittsburgh, Pennsylvania, https://sco2symposium.com/papers2018/cycles/052_Paper.pdf",
+ "notes": [
+  "The exergy values of Tables 5 and 6 are not compared.",
+  "Table 2 prints the turbine inlet pressure as 250 degC, which is read as 250 bar as in Table 5.",
+  "The minimum temperature difference of the recuperators of 5 K is applied at their cold end, as in the states of Table 5."
+ ],
+ "converged": true,
+ "validated": true,
+ "size": {
+  "components": 13,
+  "connections": 16,
+  "variables": 10
+ },
+ "error": null,
+ "traceback": null,
+ "extra": "",
+ "inputs": {
+  "design": {
+   "points": [],
+   "rows": [
+    {
+     "class": "Compressor",
+     "label": "C-1",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.85,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "E-1a",
+     "parameter": "dp",
+     "unit": "bar",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 7.0,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "E-1b",
+     "parameter": "dp",
+     "unit": "bar",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 7.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "E-2",
+     "parameter": "ttd_l",
+     "unit": "Δ°C",
+     "description": "terminal temperature difference at hot side outlet to cold side inlet",
+     "value": 5.0,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "E-2",
+     "parameter": "dp1",
+     "unit": "bar",
+     "description": "hot side inlet to outlet absolute pressure change",
+     "value": 2.8,
+     "text": ""
+    },
+    {
+     "class": "HeatExchanger",
+     "label": "E-2",
+     "parameter": "dp2",
+     "unit": "bar",
+     "description": "cold side inlet to outlet absolute pressure change",
+     "value": 1.4,
+     "text": ""
+    },
+    {
+     "class": "SimpleHeatExchanger",
+     "label": "E-3",
+     "parameter": "dp",
+     "unit": "bar",
+     "description": "inlet to outlet absolute pressure change",
+     "value": 0.15,
+     "text": ""
+    },
+    {
+     "class": "Generator",
+     "label": "G-1",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.9801,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "T-1a",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Turbine",
+     "label": "T-1b",
+     "parameter": "eta_s",
+     "unit": "",
+     "description": "isentropic efficiency",
+     "value": 0.9,
+     "text": ""
+    },
+    {
+     "class": "Motor",
+     "label": "motor C-1",
+     "parameter": "eta",
+     "unit": "",
+     "description": "efficiency",
+     "value": 0.9506,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 75.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 35.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "1",
+     "parameter": "fluid",
+     "unit": "",
+     "description": "mass fractions of the fluid composition (system variable)",
+     "value": null,
+     "text": "CO2 1"
+    },
+    {
+     "class": "Connection",
+     "label": "10",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 161.82,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "11",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 600.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "4",
+     "parameter": "p",
+     "unit": "bar",
+     "description": "absolute pressure of the fluid (system variable)",
+     "value": 250.0,
+     "text": ""
+    },
+    {
+     "class": "Connection",
+     "label": "4",
+     "parameter": "T",
+     "unit": "°C",
+     "description": "temperature of the fluid",
+     "value": 600.0,
+     "text": ""
+    },
+    {
+     "class": "PowerConnection",
+     "label": "e3",
+     "parameter": "E",
+     "unit": "MW",
+     "description": "energy flow (system variable)",
+     "value": 100.0,
+     "text": ""
+    }
+   ],
+   "changing": []
+  }
+ },
+ "rows": [
+  {
+   "key": {
+    "table": "streams",
+    "item": "2",
+    "quantity": "T"
+   },
+   "name": "streams 2 T",
+   "reference": 123.23,
+   "unit": "degC",
+   "source": "Table 5 (b), p. 9",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 123.23451697202199,
+   "diff": 0.004516972021988863
+  },
+  {
+   "key": {
+    "table": "streams",
+    "item": "3",
+    "quantity": "T"
+   },
+   "name": "streams 3 T",
+   "reference": 440.16,
+   "unit": "degC",
+   "source": "Table 5 (b), p. 9",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 440.15847785860547,
+   "diff": -0.0015221413945596396
+  },
+  {
+   "key": {
+    "table": "streams",
+    "item": "5",
+    "quantity": "T"
+   },
+   "name": "streams 5 T",
+   "reference": 514.44,
+   "unit": "degC",
+   "source": "Table 5 (b), p. 9",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 514.4410833840626,
+   "diff": 0.001083384062553705
+  },
+  {
+   "key": {
+    "table": "streams",
+    "item": "10",
+    "quantity": "T"
+   },
+   "name": "streams 10 T",
+   "reference": 543.67,
+   "unit": "degC",
+   "source": "Table 5 (b), p. 9",
+   "note": "",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "connection",
+   "mode": "design",
+   "tespy": 543.6668847686722,
+   "diff": -0.003115231327797119
+  },
+  {
+   "key": {
+    "table": "performance",
+    "item": "cycle",
+    "quantity": "eta_th"
+   },
+   "name": "performance cycle eta_th",
+   "reference": 38.31,
+   "unit": "%",
+   "source": "Table 4 (b), p. 8",
+   "note": "The states of Table 5 and the efficiencies of Table 2 give 38.34 % with Eq. (1)",
+   "atol": 0.005,
+   "rtol": 0.0,
+   "kind": "network",
+   "mode": "design",
+   "tespy": 38.33615734505514,
+   "diff": 0.026157345055139558
+  }
+ ],
+ "versions": {
+  "tespy": "0.12.4",
+  "tespy_commit": null,
+  "CoolProp": "8.1.0",
+  "python": "3.13.15"
+ },
+ "date": "2026-12-22T13:36:54+00:00"
+}
